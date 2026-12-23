@@ -1,0 +1,185 @@
+\subsection{The interval between the two roots}\label{sec:int}
+\noindent\textbf{(3)} We return to $P(v)=v(v/H-1)$
+with $H\ge6$, $b\ge1$, $0\le r\le H$.
+Let $Q=q(r)=r(1-r/H)$, $n=1+r$, $m=1+Q$. We prove
+\begin{equation}\label{eq:inside}
+ \begin{array}{ll}
+ D_r<0 &\text{at an upper contact if } Q\ge4,\\
+ D_r>0 &\text{at a lower contact if } Q\ge8 .
+ \end{array}
+\end{equation}
+At a section $T$, write $d=L-T$, $z_i=Z_i(T)$, $U$ as in
+\eqref{eq:prefix} with $T_0=T$, and
+$n_i=\partial_r\log Z_i|_t$, $\beta_i=n_i(T)-1/j_i(T)^2$.
+We hold the section fixed in space during differentiation.
+At a zero of $D$ we subtract the multiple $\beta_i\sqrt d\,D$ from
+the differentiated identity. For the other index $j$ this gives
+\begin{equation}\label{eq:both}
+ \sqrt d\,D_r=\sum_k z_k^2 (R_k)_y+
+    (\beta_j-\beta_i)z_jR_j-(U_r-\beta_i U)/(2d).
+\end{equation}
+Here and in the appendix $y$ in $(R_k)_y$ denotes that branch's
+own entrance value.
+
+\step{Position of the upper contacts}
+Take $T=r+8n$. If $D_+\ge0$ and $(Q\ge4\ \text{or}\ r\ge10)$, then
+$L>2T$. In fact for $\delta=1/(2m^2)$,
+$a(\delta)\le1/m$ and \eqref{eq:pressure} yields
+\[
+             4m^2 L\ge X(\delta)/X_e\ge
+                    \exp\left(\int_\delta^r a^{-2}\dd t\right).
+\]
+For $r\ge10$ the exponent is at least
+$(r^2/6-3/2)^2/r>r^3/44$ by Cauchy--Schwarz applied to
+$1/a=a'+q(r-t)$, and $e^{r^3/44}>72(1+r)^3$.
+For $4\le Q\le r\le10$ we have $q(r-t)\ge Q-t$ on $[0,Q]$.
+Integrating $a^{-2}\ge2(Q-t)(a'+q(r-t))-(Q-t)^2$ from $\delta$ to
+$Q$ by parts gives the required lower bound $Q^3/3-1/2-2$. In
+particular $b>17r$.
+
+For $L\ge2T$ and $r\ge4$ we can use part of the proof of
+Lemma~\ref{lem:remote} without assuming $b\ge20n$. Indeed, $|P|\le r$
+up to $r$, $r/H\le1$, $n\ge5$, and $d\ge T$ suffices for
+$K_L(T)\le\sqrt2$. We use only
+$X(T)\ge e^{-6n^3}$, \eqref{eq:remoteY} and \eqref{eq:smallloss}.
+
+\step{Upper direction}
+Assume $Q\ge4$. For $t\le Q/2$, $a\le1/(Q-t)\le2/Q$ by comparison
+and $X(t)\le t^{-1/2}e^{-Q^2t/8}$ by integrating from $t/2$ to $t$.
+From $1/(4Q^2)$ to $Q/2$ integrate $(Q-t)^2$ to obtain
+$X(Q/2)\le\sqrt2 Qe^{1/2-7Q^3/24}<10^{-6}$.
+Up to $r$ we have $a\le5$. To see this, $q(v)\ge\min(v,H-v)/2$,
+so the parts with $q<2$ have total length at most eight. On
+$q\ge2$ the constant three is an upper barrier and before this
+interval $a^2\le8$ by $(a^2)'\le2$. Thus
+$\int_0^r X\le\sqrt{8\pi}/Q+25\cdot10^{-6}<1.3$.
+The last unit has $q\le1$, so $a(r)\ge1/2$. By \eqref{eq:schwform}
+at $t=r$ and $\partial_t\beta[X]=2X/a^3$ from there to $T$,
+\[
+                -Q^2-2\le\beta_+\le -Q^2+2\le-14 .
+\]
+Here the increment is at most $2X(r)/a(r)$ by $a'\ge1/a$.
+
+On $[0,T]$, $n_+\ge\beta_+$, $n_-\ge-3/Q$.
+Indeed $v_i=\partial_r j_i|_t$ satisfies
+$v_i'=\sigma_i P'(r-t)-v_i/j_i^2$, $n_i'=2v_i/j_i^3$.
+Since $P'(r-t)$ decreases, $n_+$ is minimal at an endpoint.
+For $r\le H/2$, $n_-\ge0$. Otherwise put $t_2=2r-H$.
+Up to $t_2$, $q(r-t)\ge Q$ and $-P'(r-t)$ is increasing with
+integral zero. Since the integrating factor is positive and
+increasing, the weighted integral is nonnegative. Hence $v_-(t_2)\ge0$
+and it stays nonnegative thereafter. The possible earlier loss is bounded by
+$\int_0^{t_2}2t/\max(\sqrt{2t},Qt)^3\dd t\le3/Q$.
+
+We have $Y(1)\ge m/5$ by comparison with $Q-1$.
+On $[0,r]$, $f\ge\max(\sqrt{2t},t^2/6)$ by the integral of $q$.
+Thus $\int_1^r f^{-2}\le\log(5)/2+12/125<1$ by splitting at five,
+so $Y\ge m/15$ up to $r$. It follows that
+$U_-\ge mr/45$, $U_+\le1.3+9n\cdot10^{-6}$, hence $U_-\ge U/6$.
+Differentiating at fixed $t$ and bounding the positive endpoint term
+from below by zero, we obtain
+\[
+              U_r-\beta_+U\ge(14-3/Q)U_--3U/(2d)>2U .
+\]
+At a zero, \eqref{eq:split} and \eqref{eq:smallloss} give
+$U/(2d)\ge .95X(T)$. Thus in \eqref{eq:both} the last term
+is less than $-1.9X(T)$.
+
+For the other terms use $c=8n$ and $(R_i)_y\le2J_{i,3}$ with
+$J_{i,k}$ bounding the weighted integral of $\en_i/j_i^k$.
+We may take $J_{+,3}=16/(5c^5)$ since $a(r+s)\ge s^2/2$.
+For the lower branch use
+\[
+ J_{-,k}=2(2c^2)^k/(c^2/4-2k/c),\qquad k=2,3,
+\]
+by $f\le2/c$, \eqref{eq:remoteY} and \eqref{eq:decrease}.
+Also $|\beta_-|\le10^4 n^5$ by \eqref{eq:schwform}, since
+$|P'|\le4n$, $p(c)\le20n^2$ and $\int_0^T Y\le60mn$
+by comparison on the first unit and monotonicity.
+Using $X(T)\le1$, the errors involving $Y(T)$ divided by $X(T)$
+are bounded by $10^{12}n^{14}e^{-26n^3}<.01$.
+This proves the first row of \eqref{eq:inside}.
+
+\step{Lower direction}
+When $r\ge8$ and $D_-\ge0$, \eqref{eq:yarea} gives
+$(b-r)L/2<\sqrt{3L}$ and hence $b<r+2\sqrt{3/L}<6r/5$.
+In particular this holds for a lower contact with $Q\ge8$.
+Here we take $T=r/2$, so $T\le d\le17r/10$, and set
+$z=Y(T)$, $U_0=TQ^2\ge256$. By concavity $Q/2\le q(r-t)\le Q+t$
+up to $T$. Comparison with constant forcing gives
+\[
+ z\ge Q/2,\quad f\ge\max(\sqrt{2t},Qt/2),\quad
+ Y\le2Q+1/\sqrt{2t},\quad Y\le2Q\quad(t\ge Q^{-2}).
+\]
+For the last bound compare with $Q+Q^{-2}$ up to $Q^{-2}$.
+Since $a\le2/Q$, $X(T)\le2Q e^{-Q^2 r/8}$ and
+$\int_0^T X\le 5/Q$ by integration from $Q^{-2}$.
+The section remainder has $|P|\le10r$, $1/a(T)\le2r$,
+so $1/a\le10r$ from then on. Therefore
+\[
+ |R_+|\le1+2d(10r)^2,\qquad
+ (R_+)_y\ge-4d(10r)^3\cdot2d(10r)^2 .
+\]
+From \eqref{eq:schwform}, $|\beta_+|\le10r^2$. The bound
+$|v_-|\le t$ gives $|n_-|\le6/Q$, $|\beta_-|\le7/Q$.
+Consequently $|X(T)R_+|/z<.001$ and the terms of
+\eqref{eq:both} involving $X(T)$ after multiplication by $2d/z$
+exceed $-.001$, using $10^7r^8e^{-8r}<.001$.
+
+From $Y(t)-z=\int_t^T Y/f^2$,
+\[
+ \int_0^T(Y-z)\le\int_0^T tY/f^2\le(5/4+8\log U_0)/Q .
+\]
+Use $Y\le Q+Q^{-2}+1/\sqrt{2t}$ before $Q^{-2}$ and $2Q$
+thereafter. It follows that
+\[
+ 0\le U/(2dz)-(1-\sqrt{d/L})
+           \le(25/4+8\log U_0)/(Q^2d)\le .20 .
+\]
+Since $5/22\le T/L\le1/2$, at a zero $.11\le R_-\le.51$.
+Hence $(R_-)_y\ge.27/\sqrt d$ by \eqref{eq:holder}.
+
+We detail the bound $\int_0^T X|n_+|\le150/Q^2$ to account for
+the large inverse speed. In $u=Q^2t$ one has $Q|n_+|\le F_0(u)$,
+where
+\[
+ F_0(u)=
+ \begin{cases}
+ 22\sqrt u,&u\le1,\\
+ 22+\displaystyle\sum_{j=0}^3
+ \frac{2\binom3j(1.71)^{3-j}u^{j+2}}{(j+2)512^j},&u>1 .
+ \end{cases}
+\]
+Integrate $2u(1+u/512+1/\sqrt{2u})^3$ using $|v_+|\le t$
+and $1/a\le Q+t+1/\sqrt{2t}$. For $u\le1$ the bracket is at most
+$1.71/\sqrt u$. There $X/Q\le1/\sqrt{2u}$, and for $u\ge1$,
+\[
+ X/Q\le .71(e^{-(u-1)/2}+.001e^{-(u-1)/4}).
+\]
+Up to $Q^3/2$ the integrated rate is at least
+$\int_1^u(1-v/Q^3)^2\dd v\ge(u-1)/2$ by $a\le1/(Q-t)$.
+After that point the rate is at least $1/4$, with a surplus larger
+than seven at the join. The integral of the product of the stated
+bounds is less than 150 by factorial moments, verified in A,
+\file{src/algebra.py}.
+
+Finally, using $f\ge\max(\sqrt{2t},Qt/2)$ with a split at $8/Q^2$,
+\begin{align*}
+ \int_0^T Y(t)|n_-(t)-n_-(T)|\dd t
+ &\le\int_0^T \frac{2t}{f(t)^3}(2Qt+\sqrt{2t})\dd t\\
+ &\le(30+40\log(U_0/8))/Q^2 .
+\end{align*}
+Also $\int_0^T Y/(zf(T)^2)\le20/U_0$. The moving endpoint
+contributes $1+X(T)/z$ and the weight derivative is negative. Combining
+the estimates gives
+\[
+ \frac{U_r-\beta_- U}{z}\le1.001+
+ \frac{2(215+40\log(U_0/8))}{Q^3}+\frac{20}{U_0}
+ <.27Q\sqrt d-.001 .
+\]
+The last inequality holds at $U_0=256$ and follows thereafter by
+differentiation using $Q\ge8$, $Q\sqrt d\ge\sqrt{U_0}$. Applying
+\eqref{eq:both} with $i=-$ proves the second row of \eqref{eq:inside}.
+The last assertion of Proposition~\ref{prop:boundary}(3) follows
+from row U as explained after the proposition.
+

@@ -1,0 +1,234 @@
+\section{Endpoint estimates for the sextic comparison}\label{app:support}
+We derive the estimates used in Sections~\ref{sec:red}--\ref{sec:outer}
+to restrict the turn and control the error at a distant section.
+In the distance coordinate of \eqref{eq:finalP} we first allow
+general forcing at $\eps=1$ and a moving axis. The restrictions
+on $H$ enter only in the exterior estimates.
+
+\subsection{A moving endpoint and a one-sided estimate}
+Let $Z=X+Y$ and $h=-Z'=X/a^2+Y/f^2$. At fixed turn, $Z,h$ are
+independent of $L=b+r$ as functions of $t$. We hold the spatial
+forcing and the turn fixed, so $\partial_b=\partial_L$.
+The same convention applies to the vertex coordinates with
+$(x,B)$ in place of $(r,b)$. For $0<T_0<L$, changing
+the order of integration in \eqref{eq:D} yields
+\begin{equation}\label{eq:endmove}
+ \sqrt L D= Z(T_0)-\int_0^{T_0}(K_L-1)h\dd t
+                        -\int_{T_0}^L K_L h\dd t .
+\end{equation}
+If $(th)'\le0$ on the last interval, then at $D=0$
+\begin{equation}\label{eq:endtrans}
+ L\partial_b(\sqrt L D)\ge
+ Z(T_0)-\int_{T_0}^L K_L h\dd t-K_L(T_0)T_0 h(T_0).
+\end{equation}
+Indeed $-L\partial_L(K_L-1)=tK_L'\ge K_L-1$. In the last integral
+we first substitute $t=Ls$. The integral remaining after
+differentiation is $-\int_{T_0}^L K_L(th)'$, so the assertion follows
+from \eqref{eq:endmove}.
+
+Suppose $P(r-t)\ge m>0$ on $[0,T_0]$, and $a\ge m_1t$ for $t\ge T_0$.
+The constant-force comparison in \eqref{eq:out1} with $\lambda/2$
+replaced by $m$ gives $X(T_0)\ge m$,
+$X(t)/X(T_0)\le1+1/(m\sqrt{2t})$ and $Y(t)\le1/\sqrt{2t}$
+for $t\le T_0$. Integrating the constant $X(T_0)$ exactly gives
+\begin{equation}\label{eq:outside}
+ \frac{\sqrt L D}{X(T_0)}\ge
+ 1-\frac{\sqrt{2T_0}}{m\sqrt{L(L-T_0)}}
+ -\frac2{T_0}\left(m_1^{-2}+
+       \sup_{T_0\le t\le L}\frac{t^2Y(t)}{X(T_0)f(t)^2}\right).
+\end{equation}
+For the last term substitute $s=T_0/t$ to obtain
+\[
+ \int_{T_0}^L K_L(t)t^{-2}\dd t
+ =T_0^{-1}\int_{T_0/L}^1\sqrt{\frac{s}{s-T_0/L}}\,\dd s
+ \le 2/T_0 .
+\]
+
+We now specialize to the quadratic in \eqref{eq:finalP}.
+
+\begin{lemma}\label{lem:endpoints}
+Suppose $H\ge6$, $b>0$ and $r>-b$.
+If $r\le-4$ or $r\ge2H+8$, then $D>0$.
+If $D_-\ge0$, then $b<H/2+13/H$.
+\end{lemma}
+
+\begin{proof}
+\step{Left exterior}
+Suppose $r\le-4$ and set $m=|r|+r^2/H$. For $L\le1$,
+$P(v)+2(v+b)P'(v)\ge0$ since
+$|v|+v^2/H\ge2(1+2|v|/H)$ for $v\le-4$.
+The sign follows from \eqref{eq:scale}. For $L\ge1$ we take $T_0=1/2$ and $m_1=m$.
+On $t\ge T_0$, $Y\le m\exp(1-m^2t)$ since $f\le1/m$.
+Also $1/f\le m(1+t/4)^2+1$, using constant forcing up to $t$.
+The supremum in \eqref{eq:outside} is at most
+$\tfrac14e^{-7}(4(1+1/8)^2+1)^2<1/100$.
+Indeed the bound $t^2e^{1-m^2t}(m(1+t/4)^2+1)^2$ decreases
+separately in $m,t$ in the stated range. This proves the first sign.
+
+\step{Right exterior}
+If $r\ge2H+8$, take $T_0=1$, $m=r/2\ge10$. The polynomial on the
+initial segment is at least $m$, and on the entire orbit
+\[
+ \frac{a(t)}t\ge\frac1t\int_0^t P(r-s)\dd s
+ =\frac{(t-3r/2+3H/4)^2}{3H}
+     +\frac{r(r-H)}{4H}-\frac{3H}{16}\ge4 .
+\]
+Use $Y(1)\le m e^{1-m^2}$ and $1/f(t)\le2(r+t)^2$ for $t\ge1$.
+With $T=r+8(1+r)$, the supremum in \eqref{eq:outside} up to $T$
+is at most $4T^2(r+T)^4e^{1-m^2}<10^{-3}$, by evaluation at
+$r=20$ and logarithmic differentiation. Beyond $T$, $f\le1$ by
+\eqref{eq:after}, so $Y$ gains a factor
+$e^{-(t-T)}$ and the same upper bound applies. Equation
+\eqref{eq:outside} gives $D>0$.
+
+We prove the barrier estimate used here in a form that also applies
+below. For $r>0$, $n=1+r$,
+\begin{equation}\label{eq:after}
+ f(r+s)\le\sqrt{2(r+s)}+r^2/2,\,\,
+ f(r+s)\le1\ (s\ge4n),\,\, f(r+s)\le2/s\ (s\ge5n).
+\end{equation}
+For the first bound integrate only the positive part of $-P$ in
+the difference with the unforced solution. If $f>1$ at $4n$ in
+the $s$ coordinate, then on $[2n,4n]$ it stays above one and has
+derivative at most $1-2n$. This contradicts
+$2n(2n-1)\ge\sqrt{2(3n-1)}+(n-1)^2/2$.
+While $f>2/s$, its derivative is at most $-s/2$, and $2/s$ is a
+supersolution here. This proves \eqref{eq:after}.
+
+\step{Lower branch}
+For $r\le0$ the forced lower velocity is smaller than the unforced
+one, so $D_-<0$ by dividing the single-branch functional by $Y_e$
+and comparing the variation ratios. Assume $r>0$ and $b>H/2$.
+We claim that $f(r+H/2)<7$. If $r\ge H$, the speed at the second
+root is at most $1+\sqrt2$. Indeed, until one unit before the root
+the opposing force is at least one, and on the last unit we compare
+with the unforced equation. If $r<H$ we may still compare with the
+solution that has speed three at the second root.
+Writing $w=H-v$, this comparison solution is bounded below by
+$3+w^2/2-w^3/(3H)$ up to $3H/2$. The integral of the forcing
+vanishes over this full interval. Thus its final speed is at most
+\[
+ \begin{aligned}
+ &3+\int_0^H\frac{dw}{3+w^2/6}
+   +\int_H^{3H/2}\frac{dw}{3+H(3H/2-w)/3}\\
+ &\le3+\frac{\pi}{\sqrt2}+\frac3H\log(1+H^2/18)<7 .
+ \end{aligned}
+\]
+On the remaining length $d=b-H/2$ the opposing force is at least
+$3H/4$. By \eqref{eq:pressure}, the integral of $1/f^2$ on that
+segment is at most $\log(2+4d/H)$.
+Consequently $3Hd/4<7+\sqrt{d\log(2+4d/H)}$. The right hand side
+divided by $d$ decreases. At $d=13/H$ the inequality fails already
+for $H=6$, and hence for all $H\ge6$.
+\end{proof}
+
+\subsection{A remote section and its error}
+At a distant section both variations can be small. We estimate them
+separately to avoid taking a quotient of intervals containing zero.
+
+\begin{lemma}\label{lem:remote}
+Suppose $H\ge6$, $4\le r<2H+8$, $n=1+r$, $b\ge20n$,
+$T=r+8n$. At this section,
+\begin{equation}\label{eq:remote}
+ \begin{gathered}
+ X(T)\ge e^{-6n^3},\quad Y(T)\le n e^{-32n^3},\quad
+ X(T)R_{+,8n}+Y(T)R_{-,8n}\ge0.95X(T).
+ \end{gathered}
+\end{equation}
+If $D=0$ then $D_b>0$, $b\le e^{7n^3}$ and, evaluating the
+derivatives at the fixed spatial position $-8n$,
+\begin{equation}\label{eq:tinyuniv}
+ b\sum_{j=0}^2|\partial_r^j(Y(T)R_{-,8n})|
+      \le10^{65} n^{50}e^{-25n^3}<10^{-60}.
+\end{equation}
+In \eqref{eq:window} and \eqref{eq:boxup} this gives \eqref{eq:tiny}.
+At the section $v=0$ in that range the coefficients in
+\eqref{eq:triple} satisfy $|C_1|+|B_1|+e_1\le10^{12}$ and
+$|S_*|\le10^{25}$.
+\end{lemma}
+
+\begin{proof}
+\step{The two variations}
+On $[0,r]$, $-r\le P(r-t)\le4r$, since $r/H\le2+8/H$.
+Let $\delta=1/(4n^2)$. The subsolution estimate
+$a\ge\sqrt{2t}-(2/3)rt$ holds up to $\delta$, so $a(\delta)>1/(2n)$.
+This last lower bound persists up to $r+1$.
+Integrating $1/a^2-1/(2t)$ and using
+$(1-u)^{-2}\le1+4u$ for $0\le u\le1/\sqrt8$ gives
+$X(\delta)\ge e^{-3}/\sqrt{2\delta}$.
+The subsequent logarithmic loss to $r+1$ is at most $4n^3$,
+and from there to infinity at most $4/3$ by $a(r+s)\ge s^2/2$.
+This proves the first bound, also for $X(\infty)$.
+By constant comparison $Y(r)\le n$. From \eqref{eq:after},
+for $s\ge8n$,
+\begin{equation}\label{eq:remoteY}
+ Y(r+s)\le n e^{-(s^3-(5n)^3)/12},\qquad
+ 1/f(r+s)\le p(s)+1/\sqrt{2s}\le2s^2.
+\end{equation}
+The reciprocal bound compares from $v=0$ with zero initial velocity
+and the constant opposing force $p(s)$.
+In particular the second estimate of \eqref{eq:remote} follows.
+
+\step{Motion of the endpoint}
+Let $c=8n$, $d=b-c$. On $s\ge c$ the two densities $X/a^2,Y/f^2$
+are bounded respectively by $4 X(T)s^{-4}$ and
+$4ns^4\exp(-(s^3-(5n)^3)/12)$.
+The second bound has logarithmic derivative at most $-10n^2$.
+Consequently
+\begin{equation}\label{eq:smallloss}
+ \sum_{i=+,-} Z_i(T)\big(1-R_{i,c}+T/j_i(T)^2\big)
+                  < X(T)/40 .
+\end{equation}
+Indeed the upper contribution divided by $X(T)$ is bounded by
+$8/(3c^3)+4T/c^4$. For the lower contribution use
+$4nc^4 e^{-32n^3}(T+1/(5n^2))e^{6n^3}$. Here $n\ge5$.
+These bounds prove the last assertion in \eqref{eq:remote}.
+
+Both densities $h_i$ satisfy $(th_i)'<0$ from $T$ on.
+For $a$ use $a\le\sqrt{2t}+4r^2+J(s)<2tp(s)$.
+For $f$, $5/(4p)$ is a supersolution for $s\ge5n$ since
+$25p'\le4p^3$. While $f$ is above this barrier, its derivative is
+at most $-p/5$. Hence by \eqref{eq:after} it reaches the barrier
+by $c$ if it starts above it. The sign now follows from
+$(th_i)'/h_i=1-t(3+2\sigma_i p j_i)/j_i^2$.
+As $K_L(T)\le\sqrt2$, \eqref{eq:endtrans} and
+\eqref{eq:smallloss} yield $D_b>0$ at each zero.
+The integral before $T$ is at most $200n^2$ by
+$Z_i(t)\le4r+1/\sqrt{2t}$ up to the first unit and monotonicity
+thereafter. At a zero \eqref{eq:split} gives
+$b\le8n+200n^2e^{6n^3}/1.9\le e^{7n^3}$.
+
+\step{Derivative errors}
+For any fixed section from $v=0$ through $-c$ we have
+$t\le9n$, $|P|\le20n^2$, $|P'|\le4n$ on the way to it.
+By comparison with constant opposing forcing, the reciprocal speeds
+at the section are at most $21n^2$. There $Z_i\le5n$ and
+$j_i\le200 n^3$. Formula \eqref{eq:schwform} gives
+\[
+       |\beta[Z_i]|\le2000n^3,\qquad |\Sf[Z_i]|\le10^7n^8 .
+\]
+For the integral of $j_i Z_i^2$ use
+$j_i\le\sqrt{2t}+4nt$, $Z_i\le4n+1/\sqrt{2t}$ up to the first unit,
+then $j_i\le200n^3$ and $Z_i\le5n$. The first unit has
+$|P|\le4n$ since $r<2H+8$. In \eqref{eq:window} one has $n\le105$.
+At $v=0$, $a\ge1/(2n)$, so these bounds also imply the coefficient
+estimates for \eqref{eq:triple}.
+
+On the remaining tail, $\int_0^d K_d\en_- f^{-k}$ for $k=2,3,4$
+is bounded by
+\[
+              2(2c^2)^k/((c/2)^2-2k/c)<10^8 n^6 .
+\]
+Indeed $1/f\le2(c+s)^2$ from \eqref{eq:remoteY} and $f\le2/c$ on
+the tail, where $s$ is distance from $-c$. Thus $|g|\le2\cdot10^8n^6$
+and $|g_y|\le(2\cdot10^8n^6)^2+6\cdot10^8n^6$.
+The absolute values of $R_{-,c}$ and its first two entrance
+derivatives are less than $10^{35} n^{24}$ by the identities
+for $h_y,h_{yy}$ in the proof of Lemma~\ref{lem:plusR}, with
+$y$ in place of $a$ and the tail bounds just obtained. Differentiating $Y(T)R_{-,c}$
+twice at fixed spatial $-c$ uses $f(T)'=Y(T)$ and
+$Y(T)''=Y(T)(\Sf[Y(T)]+3\beta[Y(T)]^2/2)$.
+Substituting $b\le e^{7n^3}$ and $Y(T)\le n e^{-32n^3}$ proves
+\eqref{eq:tinyuniv}. The factor $2\sqrt{b/(b-c)}<3$ in
+\eqref{eq:EY} gives the indicated special case.
+\end{proof}

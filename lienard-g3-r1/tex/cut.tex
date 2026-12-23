@@ -1,0 +1,27 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.72cm,y=.5cm,font=\small,>=Latex]
+\fill[ink!7] (-4,-2.15) rectangle (0,6.15);
+\fill[sea!6] (0,-2.15) rectangle (9.5,6.15);
+\draw[->] (-4.6,0) -- (10.5,0) node[right] {$v$};
+\draw[ink,line width=.9pt] (-4,-2.15) -- (-4,6.15);
+\draw[ink,dashed] (0,-2.15) -- (0,6.15) (9.5,-2.15) -- (9.5,6.15);
+\draw[accent,very thick] plot[domain=-4:9.5,samples=100] (\x,{\x*(\x/8-1)});
+\draw[->,ink,line width=.85pt] (9.4,5.4) -- (.12,5.4)
+ node[midway,below] {$t=r-v$};
+\draw[->,ink,line width=.85pt] (-.12,3.9) -- (-3.9,3.9)
+ node[pos=.36,below] {$s=-v$};
+\foreach \x/\lab in {-4/{-b},0/0,8/H,9.5/r}
+ {\draw (\x,.10)--(\x,-.10);}
+\node[below left] at (-4,0) {$-b$};
+\node[below left] at (0,0) {$0$};
+\node[below right] at (8,0) {$H$};
+\node[below right] at (9.5,0) {$r$};
+\node[accent] at (4,1.6) {$P(v)=v(v/H-1)$};
+\node[above] at (-4,6.15) {axis};
+\node[above] at (0,6.15) {section};
+\node[above] at (9.5,6.15) {turn};
+\end{tikzpicture}
+\caption{Passage through $v=0$ for $H=8$, $b=4$, $r=19/2$.}
+\label{fig:cut}
+\end{figure}

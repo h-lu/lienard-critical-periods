@@ -1,0 +1,11 @@
+C1 and final segment inequalities passed
+weak root in 3/25 121/1000 type 1
+weak root in 87/250 349/1000 type -1
+weak root in 449/250 1797/1000 type -1
+weak root in 2621/1000 1311/500 type 1
+outer wings passed
+G13 upper bound 3699244645872715971/26214400000000000 < 150
+G and H rational margins passed
+Shape and right wing rational margins passed
+Entrance and Schwarzian rational margins passed
+Q: terminal density, velocity and derivative margins passed

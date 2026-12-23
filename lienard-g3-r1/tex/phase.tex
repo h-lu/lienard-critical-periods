@@ -1,0 +1,275 @@
+\section{The two curves of double critical periods}\label{sec:phase}
+To classify sextics by the number and order of their critical orbits,
+we vary the shape at fixed strength for $\rho\le32$. For $\rho\ge32$
+and two positive roots we hold the normalized separation $H$ fixed
+and move the axis. The two descriptions agree at $\rho=32$.
+
+We write $+$ for the upper type of Section~\ref{sec:red} and $-$ for
+the lower type. We list these types in order of increasing amplitude,
+repeating the sign at a double zero. For example, in $+--+$ the two
+middle entries are of lower type. Each sign identifies the arc that
+contributes positively. In Table~\ref{tab:phase} a double zero counts
+twice towards $\nu$. At the corresponding stationary point of $T$,
+the derivative $T'$ does not change sign.
+
+\begin{theorem}[Sextic classification]\label{thm:phase}
+Normalize the leading coefficient of $P$ to be positive in sign and
+take $\eps=1$ as in Section~\ref{sec:red}. In the chart $d_1<0$,
+$d_2>0$ of \eqref{eq:oldshape} the following rules determine the count.
+\begin{enumerate}
+\item For each $0<\rho\le32$ there are unique thresholds
+\[
+ 40/121<\alpha_-(\rho)<7/8<\alpha_+(\rho)<9/5.
+\]
+For $\alpha$ increasing, apply Table~\ref{tab:phase} with
+$t=\alpha$, $t_\pm=\alpha_\pm(\rho)$. One has $\alpha_+(32)<1$.
+\item For $\rho\ge32$ and $\alpha\ge1$ there is no critical period.
+For $0<\alpha\le40/121$ there are four simple critical periods at
+every strength. In the two-root region set
+\[
+ b_0(H)=\max\{H/9,B_0H^{2/5}-H/2\},\qquad
+ H_\pm=\big(2B_0\sqrt{1-\alpha_\pm(32)}\big)^{5/3}.
+\]
+Then $0<H_+<H_-$. On $b\ge b_0(H)$ there is a unique threshold
+$b_+(H)$ of upper type for $H\ge H_+$ and a unique threshold
+$b_-(H)$ of lower type for $H\ge H_-$. Each starts at
+$b_\pm(H_\pm)=b_0(H_\pm)$ and lies strictly above $b_0(H)$
+thereafter. For $H\ge H_-$ one has $b_-(H)<b_+(H)$ and
+Table~\ref{tab:phase} applies with $t=b$,
+$t_\pm=b_\pm(H)$. At $H=H_-$ the second row applies at $b=b_0$.
+For $H_+\le H<H_-$ replace the range in the third row by
+$b_0\le b<b_+$, use the fourth row at $b=b_+$ and the last for
+$b>b_+$. At $H=H_+$ the third row is empty and the fourth
+applies at $b=b_0$. For $H<H_+$ there are no zeros on $b\ge b_0$.
+\item All the thresholds are real analytic on their domains, with
+local analytic extensions at finite included endpoints. Each is
+specified by $D=D_r=0$ in the two-root chart, or by $T'=T''=0$
+in the original coordinates, with the indicated type. The graphs
+of each type join analytically across $\rho=32$ in the
+$(\rho,\alpha)$ plane. Their inverse images determine the
+corresponding loci in coefficient space.
+\end{enumerate}
+Outside the chart, a single positive simple root gives two simple
+critical periods. In all other cases outside it there are none.
+\end{theorem}
+
+\begin{table}[htbp]
+\caption{Sextic critical orbits in order of increasing amplitude.}\label{tab:phase}
+\centering
+\begin{tabular}{@{}lclc@{}}
+\toprule
+Range&Types&Critical orbits&$\nu$\\ \midrule
+$t<t_-$&$+--+$&maximum, minimum, maximum, minimum&4\\
+$t=t_-$&$+--+$&maximum, double zero, minimum&4\\
+$t_-<t<t_+$&$++$&maximum, minimum&2\\
+$t=t_+$&$++$&double zero&2\\
+$t>t_+$&$\varnothing$&none&0\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\textbf{(1) Fixed strength.} Write $\Phi=T'(z)/\rho^2$ for the normalized
+derivative extended to $\rho=0$ in Section~\ref{sec:finite}. Its two common
+zeros with $\Phi_z$ at $\rho=0$ continue uniquely on their respective
+sides of $\alpha=7/8$ by \eqref{eq:p3}. For $0<\rho\le32$ these account for
+all multiple zeros in the chart. Simplicity at $\alpha=40/121$ and positivity
+at $\alpha=9/5$ follow from Section~\ref{sec:apply}.
+At $\rho=32$ positivity already holds for $\alpha\ge1$
+by Section~\ref{sec:finite}.
+
+At $\alpha=40/121$ the expansion of $\log(X_e/Y_e)$ in
+Section~\ref{sec:axis} gives the list $+--+$ for small positive
+strength. By simplicity and Lemma~\ref{lem:gap}, the list persists
+at this shape for all positive strengths and as the shape decreases.
+As $\alpha$ increases at fixed $0<\rho\le32$, a pair disappears at
+each threshold by Section~\ref{sec:finite}. Since $T'$ starts
+positive, $\Phi_{zz}<0$ at the first threshold identifies the
+merging zeros as the middle pair. The remaining upper zeros
+merge at the second threshold, where $\Phi_{zz}>0$.
+Outside the chart, Section~\ref{sec:apply} covers the case of
+one positive simple root. Otherwise both nonleading coefficients
+are nonnegative and \eqref{eq:scale} gives $T'>0$.
+
+\textbf{(2) Fixed separation.} Fix $H>0$. At $b=b_0(H)$ we start
+either at $b=H/9$, with four simple zeros of types $+--+$, or at
+$B=B_0$, with
+\[
+             \alpha=1-\frac{H^{6/5}}{4B_0^2}.
+\]
+This last expression decreases from one to $40/121$ along the
+curved part of the initial edge, passing the two thresholds in
+reverse order. This specifies the starting list, including the
+two possible equalities.
+
+\step{Signs at a multiple zero}
+Throughout $b\ge b_0(H)$, at a multiple zero both $D_b$ and $D_{rr}$
+are strictly positive for the upper type and strictly negative for
+the lower type. For $H\le3^{5/3}$ we use the vertex coordinate in
+Section~\ref{sec:axis}. Only the upper type is possible there, and
+$x,B$ depend on $r,b$ by separate positive affine changes at fixed $H$.
+For $3^{5/3}<H<48$ the signs follow from Theorem~\ref{thm:fold}.
+
+For $H\ge48$, by Sections~\ref{sec:wleft} and~\ref{sec:match} every
+upper multiple zero satisfies
+$-A_2\le\lambda\le4$ with $A_2$ as in Section~\ref{sec:wide}.
+At the start of Section~\ref{sec:wup} we obtain $b>20(1+r)$
+and hence $D_b>0$ by Lemma~\ref{lem:remote}. At its end,
+\eqref{eq:woptions}, \eqref{eq:wwerr} and \eqref{eq:wint} give
+$\Sf[E]>\Sf[N_*]$, hence $D_{rr}>0$. For lower multiple zeros,
+\eqref{eq:wlcv} and the inverse square root comparison at the
+end of Section~\ref{sec:wlow} give $D_{rr}<0$. We need
+Appendix~\ref{app:loweraxis} here for the further sign $D_b<0$.
+
+\step{Eventual positivity}
+We show that $D>0$ for all turns when $b$ is large. At fixed $H$
+the turns of critical orbits remain in a compact interval as
+$b\to\infty$. For $H\ge6$ this follows from Lemma~\ref{lem:endpoints}.
+For $H<6$ we use the outer estimates of Section~\ref{sec:axis} in
+vertex coordinates. In the short left range $L<5/2$ the sign
+test applies for large $B$, since $v^2-A+4(v+B)v>0$
+on $[-B,-B+5/2]$. The affine changes have fixed scale for fixed $H$.
+
+On a compact turn interval the force $P(r-t)$ grows quadratically
+with $t$. Uniformly for large $t$, $a\ge c t^3$, $f\le1$ and
+$1/f\le C t^2$. For the second bound, once $P\ge2$, any value
+above one decreases at speed at least one. Constant comparison
+from the turn gives the third bound. Since $X(1)$ has a positive
+minimum and $\int_1^\infty a^{-2}\dd t$ is uniformly bounded,
+$X(t)$ has a uniformly positive lower bound for $t\ge1$. Also
+$Y(t)\le C e^{-t}$ and $h(t)=X/a^2+Y/f^2\le C t^{-6}$ for large $t$.
+In \eqref{eq:endmove} the last integral is then at most $2CT_0^{-5}$
+by $t^{-6}\le T_0^{-4}t^{-2}$ and the integral estimate in the
+proof of \eqref{eq:outside}. Choose $T_0$ large and keep it fixed.
+The first integral tends uniformly to zero as $L\to\infty$ since
+$K_L-1=O(t/L)$ there and $h=O(t^{-3/2})$ near zero.
+This gives the required positivity.
+
+\step{Order of the thresholds}
+At finite $b$ the signs at the endpoints are positive locally
+uniformly by Section~\ref{sec:ends}. By the local graph argument of
+Section~\ref{sec:motion}, each multiple zero removes exactly two
+adjacent entries of its own type as $b$ increases. Starting from
+$+--+$ only the middle entries can therefore disappear first.
+Indeed if the first and fourth turns coalesced while the
+middle pair persisted up to that parameter, all four limits would
+coincide by order. This would contradict Lemma~\ref{lem:gap}.
+Eventual positivity now gives the existence, uniqueness and
+strict order of the thresholds, including the cases where the
+initial list is shorter or starts at a fold.
+
+\textbf{(3) Analyticity.} The Jacobian determinants for $(\Phi,\Phi_z)$ in
+$(\alpha,z)$ and $(D,D_r)$ in $(b,r)$ at the respective multiple
+zeros are $\Phi_\alpha\Phi_{zz}>0$ and $D_bD_{rr}>0$.
+The implicit function theorem gives the claimed analyticity.
+At $H=H_\pm$ the two graphs locally describe the same analytic
+zero set in different analytic coordinates. On the edge $\rho=32$ we differentiate
+the zero equation with the turn following the fixed-$z$ parametrization.
+At a multiple zero the turn term vanishes. The derivative
+in $H$ there has the opposite sign
+to $D_b$, by \eqref{eq:p3}, the type signs and the strictly decreasing
+$\alpha$ on the edge. All normalizing factors at a zero are positive.
+Consequently $b_\pm'(H_\pm)-b_0'(H_\pm)>0$. This also verifies
+that the extension enters the prescribed half-line.
+\end{proof}
+
+For example, let $P(u)=\kappa(u-1)^2$ with $\kappa>0$ and $\eps=1$.
+The root of $P$ remains double as $\kappa$ varies. Here $\alpha=1$
+and $\rho=\sqrt2\,\kappa$. By the isolating intervals in
+Section~\ref{sec:finite} and continuity, $\alpha_-(\rho)<1<\alpha_+(\rho)$
+for all sufficiently small $\rho>0$. Thus $T'$ has two simple zeros
+at these strengths and none for $\rho\ge32$. Since $\alpha_+(32)<1$,
+there is at least one $\rho\in(0,32)$ with $\alpha_+(\rho)=1$.
+At each such strength $T'$ has just one zero, of order two,
+by Table~\ref{tab:phase}.
+
+\subsection{Intervals separating successive critical orbits}
+Where the direction tests overlap, we can locate critical orbits
+without solving for the thresholds. We return to the original
+amplitude $L$, defined as $\max x^2/2$, and state the intervals in terms of the
+roots of $P$, which are unchanged by normalization of $\eps$.
+
+\begin{corollary}[Separating intervals]\label{cor:separate}
+The following signs hold for every $\eps>0$.
+\begin{enumerate}
+\item If $P$ is affine with a positive root $d$, then $T'<0$ on
+$[16d/13,4d/3]$.
+\item If $P$ is quadratic with roots $0<d<e$, $10d\le e$, put
+\[
+ a_*=\frac{3(d+e)-\sqrt{9(d+e)^2-32de}}{4}.
+\]
+Then $13d/10<a_*<4d/3$, and in order of increasing amplitude
+\[
+\begin{array}{c|c}
+ \text{closed interval}& \sgn T'\\\hline
+ {[16d/13,a_*]}&-\\
+ {[\max(e/4,5d),e/2]}&+\\
+ {[11e/10,16e/13]}&-
+\end{array}
+\]
+Exactly one of the four critical orbits lies in each component
+of the complement of these intervals in $(0,\infty)$.
+\item If the roots of a quadratic $P$ are $e>0$ and $-e\le d\le0$,
+then $T'<0$ on $[11e/10,16e/13]$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Scale the chosen turn to one as in Section~\ref{sec:dir}.
+We keep the scaled polynomial fixed when differentiating, retaining
+the positive multiplier $k$ in $P(1-t)=kp(t)$ up to a common sign.
+In \eqref{eq:four}, U and R require $D'>0$ at a zero and D and L
+require $D'<0$. Overlap of opposite directions thus excludes zeros.
+
+\textbf{(1)} For an affine polynomial we take $s=1-d/L$, $h=0$. Rows U and L
+overlap for $3/16\le s\le1/4$. At $L=4d/3$ we have $b_0=3/4$ in
+Section~\ref{sec:quartic}, where the strict negative sign follows
+from the large forcing estimates and Section~\ref{sec:qcompact}.
+
+\textbf{(2)} We first consider $16d/13\le L\le4d/3$.
+With $s_0=1-d/L$, the representation centered at the first root
+has the form of U with $s=s_0$, $h=-L/(e-L)$. Normalizing instead
+the coefficient of $t$ to $-1$ gives the form of L with
+\[
+ h_1=\frac{L}{d+e-2L}\le\frac4{25},\qquad s_1=s_0+h_1s_0^2 .
+\]
+Both $s_0$ and $h_1$ increase. At $L=13d/10$,
+$s_1\le3/13+(4/25)(3/13)^2<1/4$, and at $4d/3$ it exceeds
+$1/4$. The first equality $s_1=1/4$ is the smaller root of
+$2L^2-3(d+e)L+4de=0$. This gives the first interval.
+On the second interval the same U representation still applies.
+Centering at the other root instead gives row D with $s=1-e/L$
+and $h=L/(L-d)$, since $-3\le s\le-1$ and $h\le5/4$.
+
+For the final interval allow $-e\le d\le e/10$. The representation
+in D has $s_0=1-e/L\in[1/11,3/16]$ and $0<h=L/(L-d)\le5/4$.
+Normalizing the coefficient of $t$ to $-1$ gives row R with
+\[
+ h_2=\frac{L}{2L-d-e}\in[1/2,1],\qquad
+ 5/64<10/121\le s_0-h_2s_0^2\le3/16 .
+\]
+Thus rows D and R exclude zeros on the last interval. For $d>0$ the signs
+at $16d/13,e/2,16e/13$ are $-,+,-$ by \eqref{eq:weak} and the
+connectedness argument in Section~\ref{sec:apply}. They persist on
+the three intervals, respectively. The positive endpoint signs in
+Section~\ref{sec:ends} and Theorem~\ref{thm:sextic}(2) give one
+zero in each complementary interval.
+
+\textbf{(3)} For $-e\le d\le0$ the same overlap of D and R applies.
+Section~\ref{sec:apply} gives the negative sign at $16e/13$ by
+continuation from $d=0$ in \eqref{eq:weak}.
+\end{proof}
+
+
+The middle interval in Corollary~\ref{cor:separate}(2) can reduce
+to one amplitude.
+\begin{example}
+Take $P(u)=(u-1)(u-10)$, so that
+$G(x)=5x^2-11x^4/8+x^6/24$. For every $\eps>0$ the four simple
+critical periods occur one apiece in the amplitude intervals
+\[
+ \left(0,\frac{16}{13}\right),\quad
+ \left(\frac{33-\sqrt{769}}4,5\right),\quad
+ (5,11),\quad \left(\frac{160}{13},\infty\right).
+\]
+\end{example}
+

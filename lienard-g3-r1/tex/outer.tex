@@ -1,0 +1,211 @@
+\section{The exterior of the second root}\label{sec:outer}
+For turns beyond the second root we choose a section halfway back
+to that root. The increase in the logarithmic derivative after this
+section allows us to treat the remaining amplitudes analytically,
+even near the large outer orbit.
+
+\begin{lemma}\label{lem:outer}
+For $H\ge6$, $b\ge1$, any upper contact with $\lambda\ge4$ satisfies
+$D_r>0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:endpoints} we may impose $r<2H+8$. Thus
+$4\le\lambda<H+8$, $n=1+r$ and
+$d=b+H+\lambda/2\ge\lambda$. Set $t_0=\lambda/2$, keeping the
+corresponding spatial section fixed when differentiating.
+Subscript zero denotes a value at $t_0$, and
+$B_1=\beta[X_0]$, $C_1=\beta[Y_0]$ in this proof.
+
+\step{Initial segment}
+Throughout this segment $P(r-t)\ge\lambda/2$ and $0<P'(r-t)\le6$.
+We need the following bounds.
+\begin{equation}\label{eq:out1}
+ \begin{gathered}
+ X_0\ge5\lambda/6,\qquad a_0\ge3\lambda^2/8,\qquad
+ Y_0\le\lambda e^{1-7\lambda^3/24},\\
+ X(t)/X_0\le1+2/(\lambda\sqrt{2t}),\qquad
+ Y(t)\le1/\sqrt{2t}\qquad(0<t\le t_0).
+ \end{gathered}
+\end{equation}
+Indeed, $a$ is at least $\sqrt{2t}$. The difference $X-a_t$
+satisfies the linear variational equation with additional source $P'$,
+and its ratio to $X$ tends to zero at the turn. Thus
+\[
+ X_0\ge\lambda/2+\int_0^{t_0}\sqrt{t/t_0}\dd t=5\lambda/6.
+\]
+Integrating the forcing gives the estimate on $a_0$. For $Y_0$, use
+$f\le1/P(r-t)$ and integrate from $1/\lambda^2$ to $t_0$,
+as in Lemma~\ref{lem:window}. The ratio estimate follows by comparison
+with the constant forcing $\lambda/2$ from zero. The constant-force
+variation is the time derivative of its velocity.
+
+Write $n_i(t)=\partial_r\log Z_i(t)|_t$, where $Z_i=X,Y$. The
+fixed-time velocity derivative $v_i$ solves
+$v_i'=\sigma_i P'-v_i/j_i^2$, $v_i(0)=0$, and
+$n_i'=2v_i/j_i^3$. Hence $n_+\ge0$ is increasing and $n_-\le0$
+on this segment. Since $B_1=n_+(t_0)-1/a_0^2$,
+\begin{equation}\label{eq:out2}
+ \frac{U}{X_0}\le\lambda/2+3.2/\sqrt\lambda,\qquad
+ \frac{V-B_1 U}{X_0}\le1+Y_0/X_0+U/(X_0a_0^2)<1.11.
+\end{equation}
+Here we differentiated \eqref{eq:prefix} at fixed $t$ and included the
+upper limit. The derivative of the weight is nonpositive. Moreover
+\begin{equation}\label{eq:out3}
+ \lambda^2-1\le B_1-C_1\le 16\lambda^2 .
+\end{equation}
+For clarity, $0\le n_+(t_0)\le6\sqrt{\lambda}$ follows by integrating
+$2(6t)/(2t)^{3/2}$. Formula \eqref{eq:schwform} below gives
+\[
+ C_1=-P(r)^2-\int_0^{t_0} P'(r-t)Y(t)\dd t
+             -(P(r-t_0)+1/f_0)Y_0 .
+\]
+The bounds follow from $P(r)\le(1+1+8/6)\lambda$,
+$1/f_0\le P(r)+1/\sqrt\lambda$ by comparison with constant forcing,
+and \eqref{eq:out1}.
+
+\step{Reduction to entrance derivatives}
+Write $\Delta=B_1-C_1$ and put
+\[
+ \mathcal L_-=\frac{2d}{X_0}
+       \left(Y_0^2(R_-)_y-\Delta Y_0R_-\right).
+\]
+By \eqref{eq:split} we have at the zero
+\begin{equation}\label{eq:out4}
+ \frac{2d\sqrt d}{X_0}D_r=
+       2dX_0(R_+)_a+\mathcal L_--(V-B_1U)/X_0.
+\end{equation}
+For both ranges of axis distances we shall prove
+$\mathcal L_->-.04$ and $2dX_0(R_+)_a>1.4$. In either range
+$R_+> U_+/(2dX_0)\ge1-\sqrt{d/L}$ because $D_+>0$.
+
+For later use, when $H\ge48$ and $H\ge4\lambda$ the net opposing
+area up to $v=0$ is at least
+\[
+ H^2/6-\lambda^2/2-\lambda^3/(3H)\ge H^2/6-7\lambda^2/12>H^2/8 .
+\]
+Since $D_+>0$, \eqref{eq:pressure} gives $L>H^4/192$ and thus
+$b>20n$, using $r\le5H/4$.
+
+\step{Moderate axis distance}
+Suppose $b\le20n$. On the tail from $t_0$ put $z_-=Y(t)/Y_0$,
+$h_-=z_-/f^2$. We bound $h_-\le M^2$. If $H\le48$, use $M=400$.
+Up to $v=0$ one has $1/f\le P(r)+1/\sqrt\lambda$ by constant
+comparison. At $v=0$ the speed $y$ is at least $\sqrt{2H}$
+and at most $\sqrt{2r}+H^2/6<400$.
+Equations~\eqref{eq:mstar}--\eqref{eq:capstar} apply with
+$c_*\le42$, $p(c_*)\le42+42^2/6$ and initial variation at most one.
+In this case $d<2200$, $d/\lambda\le320$.
+For $H>48$ we must have $H<4\lambda$, hence $\lambda>12$.
+Here $d\le110\lambda$ and $|v|\le110\lambda$ on the full interval.
+Take $M=1000\lambda^2$ by constant comparison from zero.
+
+Now $g_-(d)\le2M\int_0^d(-z_-')/\sqrt{z_-}\dd s\le4M$,
+where $s=t-t_0$. Since $4M Y_0<\Delta$, \eqref{eq:order} gives
+\[
+      \mathcal L_-\ge-2d\Delta Y_e/X_0>-.04 .
+\]
+Also $\int h_-\le1$ and $h_-\le M^2$ give
+$\int K_d h_-\le2M\sqrt d$ by placing the mass at the right end.
+Consequently $|Y_0 R_-/X_0|<.0011$.
+For both numerical bounds we evaluate \eqref{eq:out1}--\eqref{eq:out3}
+at $\lambda=4,12$ in the respective cases, since
+$\lambda^j e^{1-7\lambda^3/24}$ decreases for $0\le j\le6$ here.
+In \eqref{eq:prefix} we integrate the constant $X_0$ exactly and
+apply \eqref{eq:out1} to the excess. This gives
+\[
+ 1-\sqrt{d/L}<R_+\le
+ 1-\sqrt{d/L}+\frac{1.6}{d\sqrt\lambda}+0.0011.
+\]
+Writing $k=d/\lambda$, we have $1\le k\le320$ and
+$1-\sqrt{d/L}\ge0.18/k$. Also $1-R_+>0.60$.
+Use \eqref{eq:holder} to obtain
+\[
+ 2dX_0(R_+)_a\ge
+ 2\sqrt2\,\frac56\lambda^{3/2}(0.18)^{5/8}(0.60)^{3/2}k^{-1/8}
+ >1.4 .
+\]
+
+\step{Large axis distance}
+Suppose $b\ge20n$ and let $T_1=r+8n$, $d_1=b-8n$. We hold the
+second section at $-8n$ fixed in all derivatives. As in
+\eqref{eq:EY}, we split only the lower branch at this section. With
+\[
+ I_-=\int_{t_0}^{T_1}\left(\frac{d}{L-t}\right)^{3/2}Y(t)\dd t,
+ \quad B_-=2d\sqrt{d/d_1}\,Y(T_1)R_{-,8n},
+\]
+we have $2dY_0R_-=B_--I_-$.
+Here $d/d_1<2$ and $d<2b$. By \eqref{eq:tinyuniv} the absolute
+contribution of $(B_-'-B_1 B_-)/X_0$ is less than $10^{-20}$,
+using $|B_1|\le6\sqrt\lambda+1$ and $\lambda<n$.
+In the derivative of $I_-$ both endpoints and the weight are fixed
+in space. The integrand multiplier in $I_-'-B_1 I_-$ is
+$-\Delta+Y_0g_-$ by \eqref{eq:fixed}. Up to $v=-H/4$,
+$1/f\le4\lambda$ by comparison up to the right root, increase of
+$f$ between the roots and the integrated lower bound
+$(5H/4)^2/12$ between $0$ and $-H/4$. Thus
+$g_-\le8\lambda$ so far, and $8\lambda Y_0<\Delta$.
+
+Thereafter $P\ge5H/16$ and is increasing along the trajectory.
+For a new entrance variation $\en$ and its logarithmic derivative
+$g$ on this part, $(f\en)'=-P\en$ gives
+$\int_s^{s_{\rm end}}\en\le16 f(s)\en(s)/(5H)$.
+Reversing the integrals for $g$ shows that
+\begin{equation}\label{eq:restart}
+             \int\en g\le\frac{32}{5H}\int\en^2/f^2\le16/(5H).
+\end{equation}
+The initial multiplier of $\en$ and the multiplier of the new
+increment of $g_-$ are both at most one. The weight is less than
+three. Hence $I_-'-B_1 I_-\le48Y_0^2/(5H)$, which proves
+$\mathcal L_->-.04$ in this case as well.
+
+We next estimate the decrease of the upper variation. By
+Lemma~\ref{lem:remote}, the sum of the two entrance terms in
+\eqref{eq:split} at the second section is at least $0.95X(T_1)$.
+For $t\ge r+2$ up to $T_1$ we have
+$X(t)\le e^{1/6} X(T_1)$ by $a(r+s)\ge s^2/2$.
+The zero equation there therefore gives
+\[
+ 1.9(12n)X(T_1)
+ \le X_0(r+2+2/\sqrt\lambda)+\sqrt\lambda+T_1Y_0
+                       +8n e^{1/6}X(T_1).
+\]
+Since $n\ge11$, it follows that $X(r+2)<0.13X_0$.
+If $H\le48$ or $H<4\lambda$, the fall to $.13X_0$ takes place
+within $13\lambda$ of $t_0$. In the other case it occurs by $4\lambda$.
+Indeed $a(\lambda)\le\sqrt{2\lambda}+\lambda^2/2+\lambda^3/(3H)$
+and $a(\lambda+2)\le a(\lambda)+2$. As long as $a>1$ for
+$u=t-\lambda\in[2,2\lambda]$, its derivative is at most
+$1-\gamma u$ with $\gamma=2/3$ for $\lambda\le8$ and $\gamma=1/2$
+otherwise, since in the first case $H\ge6\lambda$. The bound
+\[
+ \sqrt{2\lambda}+\eta\lambda^2+2+
+              \int_2^{2\lambda}(1-\gamma u)\dd u<1
+\]
+holds with $\eta=5/9,7/12$ respectively, by evaluation at $4,8$
+and differentiation. Thus $a\le1$ by $u=2\lambda$ and up to
+$3\lambda$ by comparison, so $X(4\lambda)\le e^{-\lambda}X_0$.
+
+Let $z_+=X/X_0$ from $t_0$ onwards. We apply H\"older's inequality to
+$\int z_+/a^2$ up to the first time the ratio reaches $.13$.
+Since $\int z_+\le13\lambda$ on this interval,
+\[
+                 g_+(d)\ge2(.87)^{3/2}/\sqrt{13\lambda}.
+\]
+As $2d(1-\sqrt{d/L})\ge0.98\,t_0$ for $d\ge20n$, we obtain
+\[
+ 2dX_0(R_+)_a\ge 2dX_0g_+(d)R_+
+       \ge0.98\,\frac{\lambda}{2}\frac{5\lambda}{6}
+                  \frac{2(0.87)^{3/2}}{\sqrt{13\lambda}}>1.4 .
+\]
+Substituting both estimates into \eqref{eq:out4} proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:fold}]
+Section~\ref{sec:lower} gives the assertion for the lower contact.
+For the upper contact, Lemma~\ref{lem:left}, the exclusion
+$q(r)\ge4$ in Proposition~\ref{prop:boundary}, \eqref{eq:boxup} and
+Lemma~\ref{lem:outer} cover the entire range in Lemma~\ref{lem:window}.
+Only the distant axis case of Section~\ref{sec:upper} allows a
+multiple zero. Both derivatives there are positive.
+\end{proof}

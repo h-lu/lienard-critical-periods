@@ -1,0 +1,244 @@
+\section{The upper contact}\label{sec:upper}
+Near the second root the upper variation can be exponentially small.
+We can still estimate its logarithmic derivatives at a fixed section.
+We first treat turns near the first root and then use these derivatives
+to compare the two contributions according to the distance of the axis.
+
+\subsection{Turns near the first root}
+In \eqref{eq:window} we use the left root as origin for $r\le4$ and
+for $4<r\le8$ with $H-r>8$. On $H-r=8$ we have $\lambda=-8$ and
+$q(r)-4=4(r-8)/(r+8)$. Thus \eqref{eq:boxup} holds on this boundary
+exactly for $4<r<8$. On the part with $r\ge8$ we have $q(r)\ge4$,
+so Proposition~\ref{prop:boundary}(3) excludes upper multiple zeros.
+
+A section at $v=-c$ has $d=b-c$. In the formulas of this
+subsection $a,y,X,Y,B_1,C_1$ are taken at this section, and $U,V$
+use $T_0=r+c$. The new positive forcing is $p(c+s)$.
+
+\begin{lemma}[Left section test]\label{lem:left}
+There is no upper multiple zero in \eqref{eq:window} with $-4\le r\le4$
+or with $4<r\le8$ and $H-r>8$.
+\end{lemma}
+
+\begin{proof}
+We can discard $q(r)\ge4$ for $0\le r\le H$.
+The rows below specify the outer boxes in \file{proof/left.cpp}.
+At $r=4$ the closed leaves approaching from below include the endpoint.
+The last column bounds $1/d$ for $c>0$, and bounds $b$ for $c=0$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r$&$H$&$c$&upper bound\\ \midrule
+$[-4,-2]$&$[99/16,48]$&6&1\\
+$[-2,2]$&$[99/16,10]$&$7/2$&8\\
+$[-2,3/2]$&$[10,13]$&$13/4$&8\\
+$[-2,3/2]$&$[13,48]$&4&4\\
+$[3/2,2]$&$[10,48]$&$11/2$&2\\
+$[2,9/4]$&$[99/16,48]$&0&5\\
+$[2,9/4]$&$[99/16,48]$&$9/2$&2\\
+$[9/4,8]$&$[99/16,48]$&0&9\\
+$[9/4,8]$&$[99/16,48]$&8&1\\ \bottomrule
+\end{tabular}
+\end{center}
+We check coverage row by row. On the first row $b>H/2-2r$,
+and on the second $b>29/8$ by \eqref{eq:window}. On the third
+and fourth rows either
+$r<3b/13$, which gives $b>13H/38$, or $b>H-2r\ge H-3$ by
+Proposition~\ref{prop:boundary}. On the fifth row the alternatives
+give $b>13r/3\ge13/2$ or $b>H-4\ge6$. The last two pairs cover the
+whole half-line $b\ge2$.
+
+\step{Section at the root}
+When $c=0$, the test gives $U_+/(2b)>X$ for $2\le b\le b_{\max}$.
+For each step in the integral, the minimum of
+$\sqrt b/[2(b+T_0-t)^{3/2}]$ in $b$ is at one of the two endpoints,
+as follows by differentiation. This test contradicts $D_+>0$.
+
+\step{Section to the left of the root}
+When $c>0$, let $p_c=p(c)$, $M=\max(p_c,1/y)$ and
+$m=\min(p_c,1/y)$. We use the bounds
+\[
+ J_k^-=\frac{2M^k}{m^2-2k/c}\quad(k=2,3).
+\]
+The test requires $m^2>6/c$. On the lower branch,
+$m\le1/j\le M(1+s/c)^2$ by constant barriers up to each $s$.
+Thus $\en\le e^{-m^2s}$ and $\int_0^d K_d\en j^{-k}\le J_k^-$.
+On the upper branch, $j\ge a+p_cs$ gives bounds $2/(p_ca)$
+and $1/(p_ca^2)$ for these integrals with $k=2,3$.
+Consequently, with $R_-\in[1-J_2^-,1]$, form
+\[
+ L_0=X(1-2/(p_ca))+YR_-,\qquad
+ M_0=2X^2/(p_ca^2)+2Y^2J_3^-+Y(C_1-B_1)R_- .
+\]
+The first quantity bounds $X R_++Y R_-$ from below and the second
+bounds its $r$ derivative minus $B_1$ times its value from above.
+The latter follows by differentiating \eqref{eq:R} and discarding
+$-\int K_d h g$. The finite checks give $L_0>0$ and at least one of
+\begin{equation}\label{eq:leftcheck}
+ L_0>U/(2d),\qquad X+Y<U/(2d),\qquad
+ V>\big(B_1+(M_0/L_0)_+\big)U .
+\end{equation}
+In the last case \eqref{eq:split} gives $D_r<0$ whenever $D=0$.
+The other cases exclude a zero. The nine rows together have 11,668
+outer leaves, certified by \file{left.tree} using Section~\ref{sec:cert}.
+\end{proof}
+
+\subsection{Return to the section at the first root}
+If $r>4$ and $H-r>8$, then $r\ge8$ would give $q(r)\ge4$.
+Consequently Lemma~\ref{lem:left} and Proposition~\ref{prop:boundary}
+leave, apart from the exterior treated in Section~\ref{sec:outer},
+only
+\begin{equation}\label{eq:boxup}
+ 4<r,\qquad -8\le\lambda\le4,\qquad
+ q(r)<4\ \text{if } r\le H .
+\end{equation}
+We return to the section $v=0$ and write $n=1+r$, $\Delta=B_1-C_1$.
+We derive the tests for \eqref{eq:boxup} here and verify them
+together at the end of this section.
+
+First let $b\le20n$. At an upper contact, one must have
+\begin{align}
+ &U_+<2bX,\quad U<2b(X+Y),\quad U\le2b(X+YZ_*),\notag\\
+ &\frac{U/(2b)-YZ_*}{X}\le R_+\le
+     \frac{U/(2b)+2bYM_*^2}{X},\qquad 0<R_+<1.\label{eq:medineq}
+\end{align}
+These follow from \eqref{eq:split}, \eqref{eq:minusR} and
+\eqref{eq:capstar}. A further lower bound on $R_+$ is
+\eqref{eq:shortplus} with $l=2$. For $\Delta\ge2M_*Y$,
+\begin{equation}\label{eq:medium}
+ 2b\sqrt b\,D_r\ \ge\
+ B_1U-V+2b\left[X^2\sqrt{2/b}\,R_+^{5/8}(1-R_+)^{3/2}
+                    -Y\Delta Z_*\right].
+\end{equation}
+Indeed, we differentiate \eqref{eq:split} and subtract $B_1$ times
+the same identity at the zero. We then use
+\eqref{eq:holder} on the upper branch and
+\[
+ Y(R_-)_y-\Delta R_-\ge (Yg(b)-\Delta)R_-\ge-\Delta Z_*
+\]
+on the lower branch, which works for both signs of $R_-$.
+The first test on the remaining candidates is strict positivity of
+the right hand side of \eqref{eq:medium}.
+
+\subsection{The distant axis}
+For $b\ge20n$ we choose $c=8n$ at the point of evaluation.
+We hold the section $v=-c$ fixed during differentiation, so
+no term in $c'$ occurs. Define
+\begin{equation}\label{eq:EY}
+ \begin{aligned}
+ E&=X R_+,\qquad N=U+Y I-\mathcal B,\\
+ I&=\int_0^c (1-s/b)^{-3/2}\en_-(s)\dd s,\\
+ \mathcal B&=2b\sqrt{\frac{b}{b-c}}\,Y\en_-(c)R_{-,c}.
+ \end{aligned}
+\end{equation}
+The last entrance function starts at $v=-c$ and ends at the axis.
+Splitting the lower branch alone at the second section gives
+\begin{equation}\label{eq:farG}
+ \sqrt b\,D=E-N/(2b).
+\end{equation}
+All derivatives of $I$ below are with respect to $y$.
+
+\begin{lemma}\label{lem:I}
+Let $b\ge20n$. Then $I_{yy}\le0$ and $I_y>0$. For $0<t\le 3b/8$
+with $t<c$ and $y>J(t)$ set $\eta=(1-t/b)^{-3/2}$. Then
+\begin{align}
+ t\left(1-\frac{t}{y(y-J(t))}\right)&\le I
+         \le\eta\left(t+\frac{y}{p(t)}\right),\label{eq:Ibd}\\
+ I_y&\le\eta\left(\frac{t^2}{(y-J(t))^3}+\frac1{p(t)}\right).
+ \label{eq:Iybd}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $w=(1-s/b)^{-3/2}$ one has
+$w'/w=3/(2(b-s))\le1/s\le p'/p$ up to $c$, since $c\le2b/5$.
+Lemma~\ref{lem:tail}(2) gives the curvature. Up to $t$,
+$j\ge y-sJ(t)/t$, by convexity of $J$. Hence
+$\int_0^t j^{-2}\le t/[y(y-J(t))]$, giving the lower bound.
+On the same interval $\en\le1$ and
+$\en_y\le 2s/(y-J(t))^3$. On the remaining interval, bound $w/p$
+by its value at $t$ and use
+\[
+ \int_0^c p\en\dd s=y-j(c)\en(c)\le y,\quad
+ \int_0^c p\en_y\dd s=1-\en(c)^2-j(c)\en_y(c)\le1 .
+\]
+These identities follow from $(j\en)'=-p\en$.
+\end{proof}
+
+We also need the sign of the derivative with respect to the axis
+position and an estimate for the error. In Appendix~\ref{app:support},
+Lemma~\ref{lem:remote}, we prove both by scalar barriers.
+Under \eqref{eq:window} and \eqref{eq:boxup}, if $b\ge20n$ and $D=0$,
+then $D_b>0$ and
+\begin{equation}\label{eq:tiny}
+ |\mathcal B|+|\mathcal B_r|+|\mathcal B_{rr}|<10^{-50}.
+\end{equation}
+This is an estimate for a finite axis distance. Sending the axis to
+infinity before differentiating would lose a term in the zero equation.
+
+By Lemma~\ref{lem:plusR}, when $a\ge1/2$ and $b\ge79$,
+\[
+ B_1\le\beta[E]\le B_1+e_1,\qquad \Sf[E]\ge S_*,
+\]
+where $e_1=16X/a$ and $S_*=S_1-640(X/a)^2$.
+Here \eqref{eq:chain} gives the last estimate. For the comparison at a multiple zero, define
+\begin{align}
+ L_1&=V-(B_1+e_1)U+(-\Delta-e_1)YI,\notag\\
+ L_2&=V-B_1U-\Delta YI+Y^2 I_y,\notag\\
+ L_3&=W-3C_1V+(\tfrac32 C_1^2-S_*)U+(S_2-S_*)YI .
+ \label{eq:triple}
+\end{align}
+Up to errors of absolute value at most $10^{-10}$,
+$L_1$ bounds $N_r-\beta[E]N$ from below, $L_2$ bounds it from above
+and $L_3$ bounds $\Qf_{C_1,S_*}[N]$ from above.
+For the first two bounds expand $(Y I)'=C_1Y I+Y^2 I_y$.
+For the third, cancellation of the terms in $I_y$ gives
+\[
+ \Qf_{C_1,S_*}[YI]=(S_2-S_*)Y I+Y^3 I_{yy}.
+\]
+The last term is nonpositive by Lemma~\ref{lem:I}. For the error we use $|C_1|+|B_1|+e_1\le10^{12}$ and $|S_*|\le10^{25}$
+from Lemma~\ref{lem:remote}. We can now state the tests for the
+two ranges of axis distances.
+
+\begin{lemma}[Upper contact test]\label{lem:poscert}
+Under \eqref{eq:window}, \eqref{eq:boxup} and $z>1/2$, the following
+statements hold at an upper contact.
+\begin{enumerate}
+\item If $b\le20n$, $\Delta\ge 2M_*Y$ and the right hand side of
+\eqref{eq:medium} is positive.
+\item If $b\ge20n$, $a,y>1/2$ and at least one of
+$L_1>10^{-10}$, $L_2<-10^{-10}$, $L_3<-10^{-10}$ holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Finite verification]
+The 6,611 outer leaves of \file{proof/positive.tree} cover
+$99/16\le H\le48$, $-8\le\lambda\le4$ before exclusions.
+Use $z>1/2$ in the form $r+b/2>H/4$.
+
+\noindent\textbf{(1)} The check in \file{proof/positive.cpp} uses
+\eqref{eq:medineq} and \eqref{eq:shortplus} to discard impossible
+contacts. It first tries \eqref{eq:medium} without its positive
+entrance term.
+
+\noindent\textbf{(2)} The weights use $1/b\in[0,1/(20n)]$. In addition to
+\eqref{eq:triple} the test can discard
+$X/8>(U+YI+10^{-10})/(2b)$ by \eqref{eq:farG}.
+We start with $I\le18n$ and $I_y\le10^{12}$, since
+$w\le(5/3)^{3/2}$ and $g\le2\max(1/y,p(c))$ up to $c$.
+We intersect these bounds with \eqref{eq:Ibd}--\eqref{eq:Iybd} for
+admissible values $t=i\sqrt y/8$, $4\le i\le11$. These satisfy $t<c$ since
+$y\le\sqrt{2r}+r^2/2\le n^2$ by comparison with the unforced velocity
+and integration of the positive part of the force. The algorithm
+for the contributions before the section is in Section~\ref{sec:cert}.
+\end{proof}
+
+\begin{proof}[Conclusion for \eqref{eq:boxup}]
+Lemma~\ref{lem:poscert}(1) and \eqref{eq:medium} give $D_r>0$
+at an upper contact for $b\le20n$. At a multiple zero with $b\ge20n$,
+$N_r-\beta[E]N=0$, so the first two alternatives of
+Lemma~\ref{lem:poscert}(2) are impossible. Thus $L_3<-10^{-10}$
+and hence $\Sf[N]<S_*\le\Sf[E]$ by \eqref{eq:Q}.
+Applying \eqref{eq:diffscale} to \eqref{eq:farG} with factor $1/(2b)$,
+we obtain $D_{rr}>0$. Lemma~\ref{lem:remote} gives $D_b>0$.
+\end{proof}

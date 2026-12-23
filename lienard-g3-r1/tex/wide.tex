@@ -1,0 +1,590 @@
+\subsection{Large separations and the section inequalities}\label{sec:wide}
+\noindent\textbf{(2), continued.} It remains to prove the count for
+$H\ge48$. We use a common argument for the ranges
+\[
+ \text{I}:\ 48\le H\le128,\qquad
+ \text{II}:\ H\ge128 .
+\]
+A pair of constants separated by a comma in a column labelled I, II
+will be used in this order. Define
+\[
+\begin{array}{c|cccccc}
+ &A_1&A_2&J&\Lambda&k_0&c_0\\ \hline
+ {\rm I}&21/2&9/2&12&4&24&10\\
+ {\rm II}&9&17/4&H/3&H/16&64&12
+\end{array}
+\]
+Write $w=H-v$ and $\lambda=r-H$. We need four short transitions.
+On the right we use the coordinate $v-H$, turn $x=\lambda$ and
+section $-c$ in that coordinate. On the left we use $v$ with
+$x=r$. In both cases $h=1/H$, $\tau=x+c$, and $P$ in local
+coordinates is $\eta v_{\rm loc}+hv_{\rm loc}^2$ with $\eta=1,-1$,
+respectively. We use $U,V,W$ from \eqref{eq:prefix} with $T_0=\tau$
+and $\nu=1/d$, allowing $\nu=0$. Let
+\begin{gather*}
+ a_s=a(\tau),\quad f_s=f(\tau),\quad X_s=X(\tau),\quad Z=Y(\tau),\\
+ B=\beta[X_s],\quad C=\beta[Z],\quad\Delta=B-C,\quad
+ S=\Sf[X_s],\quad S_-=\Sf[Z],\quad \delta=1/1024 .
+\end{gather*}
+These letters refer to the indicated section only.
+
+For the four finite tests in I we use the full $h$ interval
+$[1/128,\allowbreak 43/2048]$, which contains $[1/128,1/48]$.
+In II we use $[0,1/128]$. Each interval of $\nu$ starts at zero.
+In the table $\mu=1/32,1/64$ in I and II, respectively.
+\begin{equation*}\tag{B.10a}\label{eq:widejobs}
+\begin{array}{cclccc}
+ \text{row}&\text{root}&x&c&\max\nu&\text{leaves I, II}\\ \hline
+ 0&\text{right}&[-A_1,-1]&12&\mu&360,\ 65\\
+ 1&\text{right}&[-1,4]&3&\mu&82,\ 37\\
+ 2&\text{right}&[-A_2,4]&12&\mu&110,\ 44\\
+ 3&\text{left}&[-4,A_2]&c_0&3/2,\ 1/16&411,\ 26
+\end{array}
+\end{equation*}
+In Sections~\ref{sec:wide}--\ref{sec:match}, row numbers refer to
+\eqref{eq:widejobs}. Row 0 gives the left part of the lower-contact
+comparison and row 1 gives its curvature estimate in
+Section~\ref{sec:wlow}. Row 2 controls the transfer in
+Section~\ref{sec:wtransfer} and the upper contacts in
+Section~\ref{sec:wup}. Row 3 treats the left end in
+Section~\ref{sec:wleft}. Each row is checked throughout its own box,
+including overlaps.
+
+Rows 0--2 satisfy $1/2<U<100$, strengthened to $1<U<100$ in II.
+In I they have $|V|\le4096$. Rows 0 and 2 satisfy
+\begin{equation}\label{eq:wcommon}
+ X_s\le2^{-96},\quad 1/16\le a_s\le a_*,
+ \quad |B|,|C|\le128,\quad |S|,|S_-|\le8192,
+\end{equation}
+where $a_*=3/16,1/8$. The other tests are as follows.
+\begin{enumerate}
+\item[(0)] $.75<Z<12$, $U<32Z$, $V-CU<\theta Z^2$ with
+$\theta=17/8,3$.
+\item[(1)] $\Sf[U]>S_-+1/16$.
+\item[(2)] $Z\le6$ and at least one row of
+\begin{equation}\label{eq:woptions}
+ \begin{array}{ll}
+ \Delta<-1/64,&V-(B+\delta)U+k_0(-\Delta-\delta)Z>1/8,\\
+ \Delta>\theta_1,&V-(B-\delta)U-k_0(\Delta-\theta_2)Z<-1/8,\\
+ Z<\theta_3,\ S-S_->\theta_4,&
+             \Qf_{C,S-\delta}[U]-k_0 Z/4<-1/8
+ \end{array}
+\end{equation}
+holds. Here $(\theta_1,\theta_2,\theta_3,\theta_4)$ equals
+$(1/8,1/16,9/4,11/8)$ in I and $(1/64,4\delta,2,3/4)$ in II.
+\item[(3)] $X_s\le8$, $Z\le2^{-96}$, $1/16\le f_s\le1/8$,
+$|B|,|C|\le256$. In I, $X_s\ge2^{-64}$, $a_s\ge38$ and
+either $.98 X_s>\nu U/2$ or $V>(B+1/64)U$.
+In II, $X_s\ge2^{-70}$, $a_s\ge60$ and either $.98 X_s>U/32$
+or $V>(B+1/64)U$.
+\end{enumerate}
+{\raggedright The finite proofs are \file{intermediate.tree}, \file{section.tree}
+in A and the checkers \file{intermediate.cpp},
+\file{section.cpp} in \file{proof/boundary}. They use precisely \eqref{eq:field},
+\eqref{eq:fixed}, \eqref{eq:schwform} and the splitting rule of
+Section~\ref{sec:cert}, with $|P|\le14$, $\tau\le17$ and thus
+$m<6$ in \eqref{eq:field}. They bisect $x$ in both intervals and
+$h=1/H$ in I. In II the quadratic evaluation uses the full
+interval $[0,1/128]$ for $h$ without division by $h$. A digit $j$
+specifies $64\cdot2^j$ steps. We apply the weight separately at
+each step. In I we cover the $\nu$ interval by eight equal closed
+pieces for rows 0 and 1, by 96 pieces of length $1/64$ for row 3,
+and in one piece for row 2. In II the whole
+interval is used. The machine constant for $.98$ is rounded below
+the stated number, giving the stronger test.
+\par}
+
+\subsection{Localization and the left end for large separations}\label{sec:wleft}
+We first assume $b\ge2H/9$ and later extend the count down to $H/9$.
+The two outer ranges follow from Lemma~\ref{lem:endpoints}.
+For $r\le A_1$ there can be no lower contact. For $r\le0$ this follows
+by comparison. For $0\le r\le A_1$ the inequality
+\[
+          (1/2+2/27)b^2-r^2/2>\sqrt{3(b+r)}
+\]
+holds even at $b=32/3,r=21/2$ and contradicts \eqref{eq:yarea}.
+On $[A_1,H-A_1]$ one has $Q\ge8$. On $[A_2,H-A_2]$ one has
+$Q\ge4$. Hence \eqref{eq:inside} gives the interior directions.
+All upper contacts with $\lambda\ge4$ are upward by
+Lemma~\ref{lem:outer}.
+
+On $[-4,A_2]$ use row 3. The distance $d=b-c_0$ is at least
+$2/3$ in I and exceeds 16 in II. With $a_0=38,60$ respectively,
+comparison from the section gives
+\[
+ a\ge a_0+c_0 u,\qquad
+       1/[16(1+u/c_0)^2]\le f\le1/8
+\]
+for distance $u\ge0$ from it. In fact $8\le P(-c_0-u)\le
+16(1+u/c_0)^2$. As in \eqref{eq:axmom}, use
+\[
+ J_{+,k}=\frac2{c_0(k-1)a_0^{k-1}},\qquad
+ J_{-,k}=\frac{2\cdot16^k}{64-2k/c_0},\quad k=2,3.
+\]
+Then $X_s R_++ZR_->.99X_s$ since $Z/X_s\le2^{-26}$.
+At a zero, $U/(2d)>.99X_s$ and row 3 gives $V-BU>U/64$.
+In \eqref{eq:both} divide by $X_s$. The upper entrance term is at
+most $16J_{+,3}<.002$, and the two lower terms have combined
+absolute value below $.001$ using $|C-B|\le512$,
+$|R_-|\le1+J_{-,2}$ and $|(R_-)_y|\le2J_{-,3}(1+J_{-,2})$.
+Thus each such contact is strictly downward.
+
+\subsection{Transfer to a common section near the right root}\label{sec:wtransfer}
+For lower contacts we now allow $b\ge H/9$. By
+Lemma~\ref{lem:endpoints}, $b<H/2+13/H$ and $r<2H+8$, so $L<5H$.
+For $\lambda\ge4$ we can use the supersolution estimate in the proof
+of Lemma~\ref{lem:window}, which needs only $D_-\ge0$ and $\lambda\ge3$.
+It gives $e^{\lambda^3/3-1}\le2L\lambda^2<10H\lambda^2$.
+This is impossible for $\lambda\ge\Lambda$
+in either interval, by testing at 4 with $H\le128$ in I and at
+$H/16$ with $H\ge128$ in II, then differentiating. We shall use
+the same section $w=J$ on the entire range $-A_1\le\lambda\le\Lambda$.
+Put
+\[
+ T_c=J+\lambda,\quad d=b+H-J,\quad X_c=X(T_c),\quad Y_c=Y(T_c).
+\]
+Let $N_0$ denote the integral in \eqref{eq:prefix} up to $T_c$
+with this $d$. Write
+\begin{equation}\label{eq:wlower}
+ N=N_0-2d X_c R_+,\qquad M=N/(2d Y_c),\qquad
+ \sqrt d\,D=Y_c(R_- -M).
+\end{equation}
+The entrance functions here start at $w=J$.
+
+In I, $124/3\le d\le181$ and $N_0=U$ at $c=12$.
+In II, $7H/9\le d\le7H/6+13/H$.
+For both intervals
+\begin{equation}\label{eq:werror}
+ \sum_{i=0}^2|\partial_r^i(N-N_0)|<
+ \begin{cases}10^{-13}&\text{in I},\\ H^{-130}&\text{in II}.\end{cases}
+\end{equation}
+\step{Error in I}
+We use rows 0 and 2. On the rest of the upper branch $1/a\le128$
+by comparison since the opposing force is at most
+$H/4$. With $J_{+,k}=362\cdot128^k$ the bounds in
+\eqref{eq:axjets} give $|R_+|\le7\cdot10^6$,
+$|(R_+)_y|\le2\cdot10^{16}$ and
+$|(R_+)_{yy}|\le5\cdot10^{25}$. Substitute \eqref{eq:wcommon}
+and $a_c'=X_c$ in the product derivatives of \eqref{eq:wlower}.
+
+\step{Error in II}
+We first show that
+\begin{equation}\label{eq:wx}
+                         X_c\le H^{-200}.
+\end{equation}
+At $w=H/8$, $a\le\sqrt{3H/8}+(1/2+1/48)H^2/256<3H^2/1024$.
+On $[H/8,H/3]$ while $a>16/H$ its derivative is below $-3H/64$,
+so on the last $7H/48$ we have $a\le16/H$. By constant comparison
+up to the first unit and monotonicity $X\le3H$ from there.
+Hence $X_c\le3H\exp(-7H^3/12288)\le H^{-200}$.
+The bounds are strict at $128$ and improve by logarithmic
+differentiation. These estimates do not use $b$.
+
+For the error in II the following coarse polynomial bounds suffice.
+Up to $T_c\le2H$ we have $|P|\le2H$, $|P'|\le2$.
+The fixed-time derivatives $v_1=j_r$, $v_2=j_{rr}$ satisfy
+\[
+ v_1'=\sigma P'-v_1/j^2,\qquad
+ v_2'=2\sigma/H-v_2/j^2+2v_1^2/j^3
+\]
+in the distance variable. Thus $|v_1|\le2t$ and
+$|v_2|\le2t/H+\int_0^t 8s^2/j^3\dd s$.
+Using $1/j\le2H+1/\sqrt{2t}$,
+$\partial_t(\log Z)_r=2v_1/j^3$ and
+$\partial_t(\log Z)_{rr}=2v_2/j^3-6v_1^2/j^4$ gives
+$|(\log Z)_r|\le H^{10}$, $|(\log Z)_{rr}|\le H^{15}$.
+For example on $[0,(8H)^{-2}]$ use $1/j\le1/\sqrt t$,
+$|v_2|\le2t/H+6t^{3/2}$ and afterwards $1/j\le8H$.
+The same estimates, or \eqref{eq:schwform} with
+$Z\le2H+1/\sqrt{2t}$, give $|\beta|,|\Sf|\le H^{20}$ at $T_c$.
+The bound for $N_0$ and its first two derivatives is $H^{30}$,
+by the fixed-time formula with the moving endpoint. On the remainder
+$1/a\le8H$, so use $J_{+,k}=4H(8H)^k$ in \eqref{eq:axjets} to bound $R_+$ and both
+entrance derivatives by $H^{20}$. Equations~\eqref{eq:wx} and
+\eqref{eq:wlower} now yield \eqref{eq:werror}.
+
+In II, rows 0 and 2 give additional estimates between $w=12$ and $J$.
+We have $1/(2w)\le a\le1/8$ by comparison since $w(1-w/H)>8$.
+Thus
+\begin{equation}\label{eq:wcarry}
+ \begin{gathered}
+ X\le2^{-96}e^{-64(w-12)},\\
+ |\beta[X]-B|+|\Sf[X]-S|<10^{-18}.
+ \end{gathered}
+\end{equation}
+For the second bound use the exact formulas
+\begin{equation}\label{eq:wdiff}
+      \partial_t\beta[Z_i]=2Z_i/j_i^3,\qquad
+      \partial_t\Sf[Z_i]=-6Z_i^2/j_i^4
+\end{equation}
+from \eqref{eq:fixed}. The integral of
+$2(2w)^3 X+6(2w)^4 X^2$ from 12 to infinity with the displayed
+majorant is less than $10^{-18}$. The integral of $X$ and its first
+two turn derivatives over these fixed spatial positions with any
+fixed weight of modulus at most one is likewise less than $10^{-18}$
+by \eqref{eq:wcommon}. In row 0,
+$f\ge w^2/2-w^3/(3H)-81/2\ge w^2/10$ on $[12,J]$.
+Thus $Y_c\ge Z\exp(-100/(3\cdot12^3))>.98Z$ and
+$0\le\beta[Y_c]-C\le2000Z/(5\cdot12^5)<.02$.
+
+
+\subsection{Lower contacts near the right root}\label{sec:wlow}
+We first prove strict upward crossing on $[-A_1,-1]$ in $\lambda$.
+In I use row 0 directly. In II the part of $N_0$ to $w=12$ is
+$\alpha_* U$ with $\alpha_*=(d/(d+J-12))^{3/2}>1/2$,
+$\nu=1/(d+J-12)$. In either interval the bound on $\nu$ holds
+already at $b=H/9$. In II the part from there to $J$ for $Y$ has
+logarithmic derivative at most $\beta[Y_c]$, by \eqref{eq:wdiff}
+and the fixed spatial weight. The part for $X$ is bounded by
+\eqref{eq:wcarry}. Hence $N>0$ and
+\begin{equation}\label{eq:rowzero}
+ 0<M<.40,\qquad
+ N'-\beta[Y_c]N<
+ \begin{cases}2.13 Z^2&\text{in I},\\3.01 Z^2&\text{in II}.\end{cases}
+\end{equation}
+For the first inequality we use
+$(32Z+10^{-10})/(2dZ)$ in I and
+$(32Z+(H/3)Z+10^{-10})/(2d\cdot.98Z)$ in II.
+For the second we use $V-CU$ or $\alpha_*(V-CU)$, respectively,
+with errors less than $10^{-10}$ by \eqref{eq:werror} and \eqref{eq:wcarry}.
+
+At a zero write $y=f(T_c)$ and $l=R_-=M$. Then
+\[
+                    (R_-)_y>\gamma/\sqrt d,\qquad
+                 \gamma=.17,\ .18\quad\text{in I, II}.
+\]
+If $l\ge.1$, the minimum of $l^{5/8}(1-l)^{3/2}$ on $[.1,.4]$
+occurs at an endpoint, since the only interior critical point
+$5/17$ is a maximum. The bound then follows from \eqref{eq:holder}.
+
+Otherwise write $K=K_d$, $\en=\en_-$. In I the initial speed at
+$w=12$ exceeds
+$(12^2-10.5^2)/2-(12^3-10.5^3)/(3H)>12$ (with the first comparison
+strict by the positive reciprocal term). On the first half of the
+remaining interval $w\le3H/4+6+13/(2H)$, hence $q(H-w)\ge5$
+by the two endpoints and $f\ge12+5u$ for distance $u$ from $J$.
+In II the first half stays in $[H/3,H]$ in $w$ and $f\ge w^2/16$
+by the bound
+$f\ge w^2/2-w^3/(3H)-81/2$ used after \eqref{eq:wdiff}. Therefore
+\[
+ \int_0^{d/2} K\en/f^2\le e_0,\qquad
+ e_0=.024,\ .01
+\]
+by $\sqrt2/(5\cdot12)$ and $\sqrt2\,256/(3J^3)$ respectively.
+On the second half the weighted mass exceeds $.9-e_0$ and
+$\en\ge1-e_0-1/\sqrt2$ since $K\ge\sqrt2$ there.
+By \eqref{eq:order}, reversing the order for $g$ as in
+\eqref{eq:holder}, and H\"older's inequality,
+\begin{align*}
+ (R_-)_y&\ge2\int_{d/2}^d(K-1)\en^2/f^3\\
+ &\ge2(1-1/\sqrt2)\sqrt{1-e_0-1/\sqrt2}\,
+                       (.9-e_0)^{3/2}/\sqrt{2d}.
+\end{align*}
+This proves the claimed lower bounds. The two final comparisons are
+\[
+ .34\sqrt{124/3}>2.13,\qquad .36\sqrt{7\cdot128/9}\cdot.98^2>3.01.
+\]
+Thus \eqref{eq:rowzero} implies $2dY_c^2(R_-)_y>N'-\beta[Y_c]N$
+and $D_r>0$.
+
+\step{Curvature on the remaining interval}
+For $-1\le\lambda\le\Lambda$ we claim
+\begin{equation}\label{eq:wlcv}
+                     N>0,\qquad \Sf[N]>\Sf[Y_c].
+\end{equation}
+For a positive sum or integral with fixed positive measure we use
+the identity
+\begin{equation*}\tag{B.19a}\label{eq:meanS}
+ \Sf\left[\int Z_\theta\dd\mu\right]
+       =\mathbb E\Sf[Z_\theta]+\tfrac32\operatorname{Var}(\beta[Z_\theta]).
+\end{equation*}
+We take the expectation with respect to the probability measure
+proportional to $Z_\theta\dd\mu$. The identity follows by expanding
+the definition whenever we can differentiate twice under the integral.
+
+In the next comparison each $\Sf$ uses derivatives in $r$ at
+fixed spatial position $w=t-\lambda$. We have
+\begin{equation}\label{eq:ssbase}
+ \Sf[Y_c]\le S_0=-P(r)^4/2-3P(r)P'(r),\qquad
+ \Sf[X(t)]\ge S_0\quad(0<t\le T_c).
+\end{equation}
+The upper correction to $S_0$ in \eqref{eq:schwform} is positive,
+since $P'>0$ before the section. For the lower correction at $w=3$,
+\[
+ \Theta=P^2/2+P/f+3/(2f^2)-f P'(H-3)<0 .
+\]
+Indeed, starting at $w_0=\max(-\lambda,0)$, we compare with the
+solution $j_0$ of initial speed zero. For $0<u=w-w_0\le1$,
+\[
+ j_0(u)\le\sqrt{2u}+2u,\qquad
+ \int_0^1\frac{\dd u}{j_0(u)}\ge\frac1{\sqrt2+2}.
+\]
+Integrating $w-w^2/H$ from $w_0$ to $3$ therefore gives
+$f\ge9/2-9/H-1/2+1/(\sqrt2+2)>4.10$.
+For $f\ge4.10$ the expression $\Theta$ decreases. At $4.10$ the
+first and last terms sum to $.4-2.4/H+40.5/H^2\le.4$ and
+the others sum to less than $-.59$. The integral term in
+\eqref{eq:schwform} is nonpositive for this sign. Now apply
+\eqref{eq:wdiff}.
+
+On $-1\le\lambda\le4$ split $N_0$ at $w=3$. The initial part is
+the row 1 integral multiplied by the fixed factor
+$(d/(d+J-3))^{3/2}>1/2$. Row 1 and \eqref{eq:wdiff} give an excess
+of more than $1/16$ in its Schwarzian over $\Sf[Y_c]$. Both
+remaining integrands at each fixed spatial position have
+Schwarzian at least $\Sf[Y_c]$ by \eqref{eq:ssbase} and
+\eqref{eq:wdiff}. Thus
+\[
+ N_0(\Sf[N_0]-\Sf[Y_c])>1/64\ \text{in I},\qquad
+ N_0(\Sf[N_0]-\Sf[Y_c])>1/32\ \text{in II}.
+\]
+In I we have $N_0=U>1/2$ by row 2. In II $N_0>1/2$ by row 1.
+
+\step{Extension beyond four in II}
+At a test point $4\le\lambda_0\le H/16$ choose the section
+$w_*=-\lambda_0/2$ and keep it fixed. The upper limit of the
+initial integral $U_1$ with weight $\omega=(1+(T_c-t)/d)^{-3/2}$ is
+\[
+ t_1(\lambda)=\lambda+w_*,\qquad
+ t_1(\lambda_0)=\lambda_0/2,\qquad t_1'=1 .
+\]
+Here $P\in[\lambda/2,13\lambda/12]$,
+$0<P'\le m=6/5$, and both speeds increase (for $f$ use $1/P$
+as increasing upper barrier). The smallest weight on the initial
+part exceeds $.51$ and is at least $.9$ times its maximum by
+$t_1/d\le3/56$. Since $X\ge\lambda/2$ there, $U_1>2$.
+
+Let $v_1,v_2$ denote the first two turn derivatives of $j_i$ at
+fixed $t$ and $n_1,n_2$ those of $\log Z_i$. Since the speeds
+increase, the variational equations give
+\[
+ |v_1|\le m\min(t,j^2),\qquad v_2\ge-2j^2/H,
+\]
+\[
+ n_2\ge-(4/H)\int_0^t j^{-1}\dd s-6m^2t\ge-6\lambda.
+\]
+Use $\int_0^{t_1}1/a\le\sqrt\lambda$,
+$\int_0^{t_1}1/f\le2/\lambda+13\lambda^2/24$.
+For $X$, $0\le n_1\le6m/\lambda$ by integrating
+$2mt/\max(\sqrt{2t},\lambda t/2)^3$, splitting at $8/\lambda^2$.
+For $Y$, $-2m\int_0^t1/f\le n_1\le0$.
+By $(fY)'=-PY$, reversal of integrals gives
+$\int_0^{t_1} Y|n_1|\le(4m/\lambda)\int_0^{t_1}Y$.
+The weighted average of $|n_1|$ is at most $8/\lambda$.
+The weight logarithmic derivative is bounded by $2/H$ in modulus
+and the endpoint term divided by $U_1$ by $1/(.9t_1)$.
+Hence $|\beta[U_1]|\le12/\lambda$.
+
+In the second derivative, the interior multiplier
+$n_2+n_1^2+2(\omega_r/\omega)n_1+\omega_{rr}/\omega$
+is at least $n_2$. The endpoint terms at $t_1$ are
+\[
+ \omega Z_i\left(2n_1-1/j_i^2-3/[2(d+T_c-t_1)]\right).
+\]
+For $X$ the bracket is at least $-16/\lambda^4-2/H$. For $Y$
+use $|n_1|\le2\lambda^2$, $1/f\le2\lambda$ by constant comparison
+and $Y/X\le4e^{-\lambda^3/8}$ by \eqref{eq:out1}. Together these
+terms divided by $U_1$ exceed
+\[
+ -(16/\lambda^4+2/H+36\lambda^2 e^{-\lambda^3/8})/(.9t_1)>-1 .
+\]
+Thus $\Sf[U_1]\ge-6\lambda-1-216/\lambda^2>-\lambda^4/4$.
+By \eqref{eq:ssbase}, $\Sf[Y_c]\le-\lambda^4/2$ here.
+We apply \eqref{eq:meanS} to $U_1$ and the two remaining integrals
+over $[w_*,J]$. There $\omega=(1+(J-w)/d)^{-3/2}$, so the measure
+$\omega\dd w$ is fixed for both integrals. By \eqref{eq:ssbase} and
+\eqref{eq:wdiff} we obtain $N_0(\Sf[N_0]-\Sf[Y_c])>1/2$.
+
+To pass from $N_0$ to $N$ in all cases, evaluate
+$N''-3(N')^2/(2N)-N\Sf[Y_c]$. By \eqref{eq:werror} the change
+in I is below $.001$ using $N_0>1/2$, $|V|\le4096$,
+$|S_-|\le8192$ in row 2. In II it is at most $H^{-60}$ by the
+polynomial bounds above. This proves \eqref{eq:wlcv}.
+
+\step{Counting the lower contacts}
+At fixed $w=J$, $y'=Y_c>0$. By \eqref{eq:chain} applied to
+$N=2dY_c M$, \eqref{eq:wlcv} gives $(M^{-1/2})_{yy}<0$.
+On the upper interval where $R_->0$, Lemma~\ref{lem:convex} gives
+$(R_-^{-1/2})_{yy}>0$. Thus $M^{-1/2}-R_-^{-1/2}$ has negative
+second derivative and has exactly the sign and multiplicity of
+$D$ at its zeros. Outside that positivity interval $D<0$.
+At a multiple zero, $D_{rr}<0$ since $y'=Y_c>0$ and the change
+from $R_--M$ to $M^{-1/2}-R_-^{-1/2}$ has a positive factor at
+equality. There is at most one downward crossing here, counting
+a double maximum of $D$ once in each direction. All earlier lower
+contacts for $b\ge2H/9$ cross upward. The proof also applies on
+$[-A_1,\Lambda]$ for $H/9\le b\le2H/9$.
+
+
+\subsection{Upper contacts near the right root}\label{sec:wup}
+We consider $-A_2\le\lambda\le4$ and $b\ge H/9$. An upper contact
+requires $L>10^{24}$ in I and $L>H^{100}$ in II. In I we take
+$t=1/100$ in \eqref{eq:pressure}. We have $X_e\le2^{-96}$ by row 2
+and $X(t)\ge5e^{-3}$ by comparison with forcing $-5$.
+Indeed $|P|\le5$ initially and $a\ge\sqrt{2t}-5t$ there.
+In II take $t=(8H)^{-2}$ and use $X_e\le H^{-200}$
+by \eqref{eq:wx}, $X(t)\ge e^{-3}/\sqrt{2t}$ by
+$a\ge\sqrt{2t}-2Ht$. These variation estimates follow by the
+integration in Lemma~\ref{lem:remote}. Hence $b>20n$,
+$n=1+r$, and Lemma~\ref{lem:remote} gives $D_b>0$ at all
+these contacts.
+
+We choose $T=r+8n$ at the test point and then hold the section $r-T$
+fixed. Let $D_0=L-T$, $\omega_*=(1+(T-t)/D_0)^{-3/2}$.
+With entrance functions at $T$ we have
+\[
+ \begin{gathered}
+ \sqrt{D_0}D=E-N_* /(2D_0),\quad E=X(T)R_+,\\
+ N_*=\int_0^T\omega_*(X+Y)-2D_0 Y(T)R_- .
+ \end{gathered}
+\]
+Use row 2 at $w=12$, $\tau=\lambda+12$, and set
+\[
+ \alpha_*=\left(\frac{D_0}{D_0+T-\tau}\right)^{3/2},\qquad
+ I=\int_\tau^T\omega_*\en,\qquad \en=Y/Z .
+\]
+Here $\nu=1/(D_0+T-\tau)$, $\alpha_*>.99$ and both quantities
+are independent of the turn in the differentiation. We have
+\begin{align}
+ |\beta[E]-B|+|\Sf[E]-S|&<10^{-8},\notag\\
+ N_*=\alpha_* U+ZI+\xi,\qquad
+ |\xi|+|\xi'|+|\xi''|&<10^{-10} .\label{eq:wwerr}
+\end{align}
+
+To check this, from $w=12$ to $T$ we have $T\le20H$ and
+$1/j\le10^3H$ by constant comparison on the whole preceding
+interval ($|v|\le9H$). In I, \eqref{eq:wdiff} bounds the added
+logarithmic derivative for $X$ by
+$40H(10^3 H)^3 2^{-96}<5\cdot10^{-9}$ and the added Schwarzian
+in modulus by $120H(10^3H)^4 2^{-192}$. The integral of $X$
+and the absolute values of its first two derivatives with weight
+$\omega_*$ have sum at most $20H\cdot2^{-96}\cdot10^5$ by
+\eqref{eq:wcommon}. In II first apply \eqref{eq:wcarry} to $J$,
+then the same estimates with $H^{-200}$ in place of $2^{-96}$.
+For $R_+$ from $T$, $a(r+s)\ge s^2/2$ for $s\ge8n$, giving
+$J_{+,k}\le2^{k+1}/((2k-1)(8n)^{2k-1})$. Thus $R_+\ge.9$ and
+its first two entrance derivatives have absolute values at most one.
+By \eqref{eq:chain} the resulting changes contain the factor
+$X(T)$ or its square. The contribution of the lower endpoint term
+and its first two derivatives follows from \eqref{eq:tinyuniv}.
+This proves \eqref{eq:wwerr}.
+
+\step{An integral bound on the lower branch}
+With $y=f_s$ and $g=(\log\en)_y$,
+\begin{equation}\label{eq:wint}
+ \begin{gathered}
+ I>H/2\ge k_0,\quad
+ \int_\tau^T\omega_*\en g\le e_1 I+16/(5H),\\
+ \int_\tau^T\omega_*\en g^2\le2e_1^2 I+8/3 ,
+ \qquad e_1=.0066,\ .00016\quad\text{in I, II}.
+ \end{gathered}
+\end{equation}
+Indeed on $12\le w\le5H/4$,
+$f\ge w^2/2-w^3/(3H)-A_2^2/2\ge w^2/16$ by checking
+$w^2(7/16-w/(3H))$ at the two ends. In II up to $H/4$ we can
+use $f\ge w^2/4$. Thus $\en\ge\exp(-256/(3\cdot12^3))>.95$,
+and the weight exceeds $.99$. These give $I>H/2$. Also
+$g\le8192/(5\cdot12^5)<.0066$ in I and
+$g\le128/(5\cdot12^5)+8192/(5\cdot32^5)<.00016$ in II on that part.
+
+Thereafter $p=P(v)\ge5H/16$ increases with distance and $1/f\le p$
+by comparison from the starting point. On this segment alone we
+use $\en,g$ for the new entrance data. For the variation measured
+from this entrance, \eqref{eq:restart} gives $\int\en g\le16/(5H)$. Moreover
+$g(s)\le2p(s)(1-\en(s))$ since $\en'=-\en/f^2$ and $p$ is
+nondecreasing. From $(f\en)'=-p\en$ we have
+$\int_s^{s_{\rm end}}\en\le f(s)\en(s)/p(s)$.
+Reversing the order after writing $g^2$ as the integral of its
+derivative gives
+\[
+ \int\en g^2\le\int4g\en^2/(pf^2)
+         \le8\int\en^2(1-\en)/f^2\le4/3 .
+\]
+Transferring back to the original entrance multiplies $\en$ and the
+new increment in $g$ by factors at most one. Use
+$(a+b)^2\le2(a^2+b^2)$ to obtain \eqref{eq:wint}.
+
+\step{Direction of a multiple zero}
+If $D=D_r=0$, then $N_*=2D_0E>0$ and $N_*'-\beta[E]N_*=0$.
+At each fixed spatial point of the long segment
+$\beta[Y]=C+Zg$ and $\Sf[Y]\le S_-$ by \eqref{eq:wdiff}.
+Under the first alternative of \eqref{eq:woptions},
+\begin{align*}
+ N_*'-\beta[E]N_*
+ &\ge\alpha_*[V-(B+\delta)U]+(-\Delta-\delta)ZI-10^{-6}>0 .
+\end{align*}
+In the second alternative, $6(e_1+32/(5H^2))+10^{-8}<\theta_2$
+in both cases, so \eqref{eq:wint} gives
+\[
+ N_*'-\beta[E]N_*
+ \le\alpha_*[V-(B-\delta)U]-(\Delta-\theta_2)ZI+10^{-6}<0 .
+\]
+These exclusions of the first two rows of \eqref{eq:woptions}
+use $I>k_0$ and $.99<\alpha_*\le1$. Thus the third row holds.
+By linearity of \eqref{eq:Q},
+\begin{align*}
+ \Qf_{C,S-\delta}[ZI]
+ &\le Z\left[(-\theta_4+\delta)I+
+             \tfrac32\theta_3^2(2e_1^2 I+8/3)\right]\\
+ &<-ZI/4.
+\end{align*}
+The error from $\xi$ is below $10^{-5}$ by \eqref{eq:wcommon}
+and \eqref{eq:wwerr}. It follows that
+\[
+ \Qf_{C,S-\delta}[N_*]
+       \le\alpha_*(k_0 Z/4-1/8)-ZI/4+10^{-5}<0 .
+\]
+Thus $\Sf[N_*]<S-\delta<\Sf[E]$. Since $D_0$ is fixed when
+differentiating, \eqref{eq:diffscale} with $c=1/(2D_0)$ gives
+$\sqrt{D_0}D_{rr}=E(\Sf[E]-\Sf[N_*])>0$.
+
+\subsection{Matching and counting for large separations}\label{sec:match}
+To connect the two counts, fix $H$ and take $H/9\le b\le2H/9$.
+If a multiple zero satisfies $r\le(H-b)/2$, then
+$r>H/4-b/2\ge3b/13$ by $z>1/2$ in Proposition~\ref{prop:boundary}(1),
+contrary to row U in \eqref{eq:four}. Otherwise $r>H/3>A_1$.
+We apply \eqref{eq:inside}
+up to the respective right neighborhoods and Lemma~\ref{lem:outer}
+beyond them for the upper type. In $-A_2\le\lambda\le4$ upper
+contacts require $L>10^{24}$ in I or $L>H^{100}$ in II, impossible
+here. The lower type is covered on $[-A_1,\Lambda]$ by
+\eqref{eq:rowzero} and \eqref{eq:wlcv}, with no possible contacts
+farther right. To exclude even its double maximum, evaluate at
+$\lambda=-1$. From $J$ to the axis, $w\le4H/3$ and
+\[
+            f\ge w^2/2-w^3/(3H)-1/2\ge w^2/20 .
+\]
+Thus $R_-\ge1-800/(3J^3)>.84$ by \eqref{eq:decrease}.
+But $M<.40$ by \eqref{eq:rowzero}, which did not require a zero.
+The strictly concave comparison starts positive there and can only
+have a simple downward zero to the right. Hence there are no
+multiple zeros in this parameter strip. The four simple zeros at
+$b=H/9$ persist to $2H/9$ by the endpoint signs and compactness.
+
+\step{Counting beyond the strip}
+For $b\ge2H/9$ we count downward crossings, counting a double extremum
+of $D$ once in each direction. The lower type contributes at most
+one downward crossing. At $b=2H/9$ the upper type can also contribute
+at most one. Indeed, all its possible
+downward crossings are to the left of $H-A_2$ and there are no
+upward crossings of this type there. There is no lower contact for
+$r\le A_1$. For $A_1\le r\le H-A_2$ an upper contact requires
+$b>17r$ by the upper-contact estimate in Section~\ref{sec:int}
+($Q\ge4$). A lower contact requires $b<6r/5$ by \eqref{eq:yarea}
+since $r\ge A_1>8$.
+Consequently a lower contact cannot intervene between two upper
+downward crossings.
+
+As $b$ increases, every multiple zero of upper type satisfies
+$D_{rr}>0,D_b>0$, so this count can only decrease. The upper
+type is separate from the lower type at every zero by
+Lemma~\ref{lem:gap}. On compact $b$ intervals the upper contacts
+therefore form a compact subset of the zero set, using endpoint
+positivity. The local continuation and finiteness argument of
+Section~\ref{sec:motion} applies to this subset regardless of changes in
+the lower contacts. At each parameter the two directions have equal
+total counts, because both endpoint signs are positive. All zeros
+are simple or double. Hence the total multiplicity is at most four.
+This proves the large-separation assertion of Proposition~\ref{prop:boundary}(2)
+and completes the proof of Theorem~\ref{thm:sextic}.
+

@@ -1,0 +1,241 @@
+\section{Comparison at a fixed section}\label{sec:entrance}
+At a fixed section we can separate the moving singularity at the
+turn from the endpoint singularity in the time integral. We then use
+the velocity at the section as initial data for a scalar equation on
+the remaining interval. We can thus treat an unbounded range of $b$.
+
+\subsection{The two pieces of the derivative}
+Choose a section fixed in space, reached at $t=T_0$, at distance
+$d=L-T_0>0$ from the axis. In a derivative with respect to $r$ we have
+$T_0'=1$ and $d'=0$. In a derivative with respect to $b$ these rules
+are reversed. Write $X_c,Y_c$ for the variations on the section and put
+\begin{equation}\label{eq:prefix}
+ U=\int_0^{T_0}\left(1+\frac{T_0-t}{d}\right)^{-3/2}(X+Y)\dd t,
+ \qquad V=U_r,\quad W=U_{rr}.
+\end{equation}
+Denote the individual integrals by $U_+$ and $U_-$. From the section,
+write $s$ for distance travelled. For a branch with velocity $j(0)=y$
+and forcing $p_*(s)$, set
+\begin{align}
+ &j'=1/j+p_*,\quad \en=j_y=\exp\left(-\int_0^s j^{-2}\right),
+ \notag\\
+ &g=(\log\en)_y=\int_0^s 2\en/j^3,\quad h=\en/j^2,\notag\\
+ &K_d(s)=(1-s/d)^{-1/2},\qquad
+ R=1-\int_0^d K_d h\dd s
+   =\Phi_d[\en],\label{eq:R}\\
+ &\Phi_d[q]=q(d)-\int_0^d K_d'(s)(q(s)-q(d))\dd s.\notag
+\end{align}
+Here $R$ equals $\sqrt d$ times the entrance function in
+\eqref{eq:entr}. The two terminal functions are denoted by $R_+,R_-$.
+Splitting \eqref{eq:D} gives
+\begin{equation}\label{eq:split}
+ \sqrt d\,D=X_cR_++Y_cR_--U/(2d).
+\end{equation}
+In particular $R_i>0$ whenever $D_i\ge0$. In
+Figure~\ref{fig:cut} the section is $v=0$, so $T_0=r$ and $d=b$.
+At fixed $r,H$, moving the axis leaves $X_c,Y_c$ unchanged but
+changes the weight in \eqref{eq:prefix}.
+\input{tex/cut}
+
+For a differentiable scalar function $m$,
+\begin{equation}\label{eq:order}
+ \Phi_d[\en m]=m(d)R+\int_0^d K_d'\en\big(m(d)-m(s)\big)\dd s.
+\end{equation}
+Thus $R_y\ge g(d)R$, with a strict inequality for $d>0$.
+More quantitatively, when $R>0$,
+\begin{equation}\label{eq:holder}
+ R_y\ge\sqrt{2/d}\,R^{5/8}(1-R)^{3/2}.
+\end{equation}
+To see this, let $m_0=K_d h$. We substitute $g'=2\en/j^3$ in
+\eqref{eq:order} and interchange the integrals. Since $\en$ decreases,
+\[
+ R_y\ge2\int_0^d m_0^{3/2}D_0\dd s,\qquad
+ D_0=\frac{R+(K_d-1)\en}{K_d^{3/2}\sqrt{\en}}.
+\]
+With $v=K_d-1$ one has
+\[
+ \int_0^d D_0^{-2}\dd s=2d\int_0^\infty
+ \frac{\en}{(R+v\en)^2}\dd v
+ \le\frac{2d}{R}\left(1+\frac14\log(1/R)\right)\le2dR^{-5/4}.
+\]
+Indeed $R\le\en\le1$, and the maximizing values are
+$1,R/v,R$ on $[0,R],[R,1],[1,\infty)$, respectively. The result
+follows by H\"older's inequality since $\int m_0=1-R$.
+
+\subsection{Two comparisons for an opposing force}
+The following lemma controls the effect of moving the endpoint and the
+curvature of an integral that continues past a region of rapid contraction.
+In both parts the force is prescribed as a function of distance.
+
+\begin{lemma}\label{lem:tail}
+Let $j'=1/j-p(s)$ on $[0,d]$, $j(0)=y>0$.
+\begin{enumerate}
+\item If $p+2sp'\ge0$ and $R>0$, then
+\begin{equation}\label{eq:motion}
+             -d R_d\ge (y/2)R_y .
+\end{equation}
+\item Suppose $p\ge0$ and $p(s)>0$ for $s>0$. Let $w>0$ be smooth,
+independent of $y$, with $w/p$ nonincreasing on $(0,c]$, $c\le d$.
+For $I(y)=\int_0^c w\en\dd s$ one has $I_y>0$ and $I_{yy}\le0$,
+provided $(w/p)\partial_y^3(j^2/2)\to0$ at zero. This endpoint
+condition holds for $p$ with a simple zero at zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(1)} Change variables to $s/d$ in $\Phi_d$. Then
+$-dR_d=\Phi_d[\en s/j^2]$.
+The function $m=s/j^2-yg/2$ starts at zero and satisfies
+\[
+ m'=\frac{j-2sj'-y\en}{j^3},\qquad
+ \left(\frac{j-2sj'}{\en}\right)'=\frac{p+2sp'}{\en}.
+\]
+The ratio starts at $y$. Hence $m$ is nonnegative and nondecreasing,
+and \eqref{eq:order} proves \eqref{eq:motion}.
+
+\textbf{(2)} Write $Q=j^2/2$ and $E=Q_{yyy}$. Since $Q'=1-pj$,
+\[
+ E'=-p\en_{yy},\qquad E=3\en\en_y+j\en_{yy},\qquad
+ E'+(p/j)E=3(p/j)\en\en_y .
+\]
+Here $\en_y=\en g$ is positive for $s>0$. Thus $E(0)=0$ gives
+$E\ge0$. For a simple zero of $p$, $E=O(s^3)$.
+Integrating $-(w/p)E'$ gives
+\[
+ I_{yy}=-(w/p)(c)E(c)+\int_0^c (w/p)'E\dd s\le0.
+\]
+The argument on truncated intervals followed by a limit also covers
+the stated endpoint assumption.
+\end{proof}
+
+\subsection{Bounds on the two terminal functions}
+We now estimate the terminal functions for the section $v=0$, so
+$d=b$. Until stated otherwise, $a,y,X,Y$ denote $a,f,X,Y$ at this
+section. We restore the argument $t$ inside integrals. The forces
+are $\pm p(s)$ as in Section~\ref{sec:red}. Subscripts $a,y$ denote
+derivatives with respect to the entrance data.
+
+\begin{lemma}\label{lem:plusR}
+For $p=s+s^2/H$,
+\begin{align}
+ &0<R_+\le1,\quad 0<(R_+)_a\le2/a,\quad
+ |(R_+)_{aa}|\le32/a^2,\quad b(R_+)_b\le13/2,\label{eq:plusR}\\
+ &R_+\ge 1/8\quad\text{if } b\ge79,\ a\ge1/2.\label{eq:plus8}
+\end{align}
+For $0<l<b$ with $1>2/[p(l)(a+J(l))]$ we also have
+\begin{equation}\label{eq:shortplus}
+ R_+\ge 1-K_b(l)+e^{-l/a^2}K_b(l)
+       \left(1-\frac2{p(l)(a+J(l))}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $j\ge\sqrt{a^2+2s}$, the ratios $\en(s)/\en(b)$ are bounded
+above by the unforced ratios. For the unforced equation
+$R=a^2/(a^2+2b)$. Positivity follows on dividing the last expression
+in \eqref{eq:R} by $\en(b)$. For any nonnegative decreasing $\varphi$ on
+$[0,\infty)$, the substitution $s=b(1-u^2)$ gives
+\begin{equation*}\tag{6.9a}\label{eq:decrease}
+ \int_0^b K_b\varphi\dd s
+ \le 2b\int_0^1\varphi(b(1-u))\dd u
+ \le 2\int_0^\infty\varphi\dd s .
+\end{equation*}
+Put
+$J_k^*=\int_0^b K_b\en j^{-k}\dd s$.
+We have $J_2^*<1$, $J_3^*\le1/a$ and $J_4^*\le1/a^2$.
+For the middle estimate use the exact integral of
+$K_b(a^2+2s)^{-3/2}$, equal to $2b/[a(a^2+2b)]$.
+Now $0\le g\le2/a$ and $|g_a|\le10/a^2$ by differentiation.
+As $h_a=h(g-2\en/j)$ and
+\[
+ h_{aa}=h(g^2+g_a-6g\en/j+6\en^2/j^2),
+\]
+\eqref{eq:order} and integration give the entrance derivative bounds.
+For $b(R_+)_b$ the integrand against $K_b h$ is
+$3s/j^2+2sp/j-1\le13/2$, since $sp\le3J(s)\le3j$.
+
+The loss up to $l$ is at most $K_b(l)(1-\en(l))$. Beyond $l$ we
+have $j\ge a+J(l)+p(l)(s-l)$. Taking out the factor $K_b(l)\en(l)$
+and applying \eqref{eq:decrease} with length $b-l$, we obtain
+\[
+ R_+\ge 1-K_b(l)+\en(l)K_b(l)
+       \left(1-\frac2{p(l)(a+J(l))}\right).
+\]
+Since $\en(l)\ge e^{-l/a^2}$, we obtain \eqref{eq:shortplus}.
+For \eqref{eq:plus8} we take $l=4$. Then $K_b(l)<1.027$,
+$\en(l)\ge a/\sqrt{a^2+8}\ge1/\sqrt{33}$ and
+$p(l)(a+J(l))\ge34$.
+\end{proof}
+
+For the opposing force, a crude reciprocal speed bound sufficient on a
+finite interval is
+\begin{equation}\label{eq:mmin}
+ m^{-1}=\max\{\min(y,1/p(b)),\,y-J(b)\},\qquad j\ge1/m .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:minusR}
+ \begin{gathered}
+ 1-2bm^2\le R_-\le\en(b)\le Z_*:=\exp\big(-[(J(b)-y)_+]^2/b\big),\\
+ (R_-)_y\le 2m(1-R_-).
+ \end{gathered}
+\end{equation}
+Here $x_+=\max(x,0)$. Use $j(b)=y-J(b)+\int j^{-1}>0$ and
+Cauchy--Schwarz for the exponential. The derivative bound follows from
+$h_y=h(g-2\en/j)$.
+
+We will also need a bound independent of the length of the terminal
+interval. Set
+\begin{equation}\label{eq:mstar}
+ c_*=2\sqrt y+2,\qquad
+ M_*=\min\big\{\max(1/y,p(b)),\,1/y+p(c_*)+1\big\}.
+\end{equation}
+For $H\ge6$,
+\begin{equation}\label{eq:capstar}
+ g(b)\le 2M_*,\qquad h\le M_*^2,\qquad R_-\ge1-2bM_*^2 .
+\end{equation}
+Indeed $1/j(s)\le\max(1/y,p(s))$. Integrating
+$g'=2(-\en')/j$ proves the first estimate with the first choice in
+\eqref{eq:mstar}. For $s\ge c_*$, $J(s)-y\ge s^2/4$ and hence
+$\en(s)\le e^{-s^3/16}$. In fact
+$y=(c_*-2)^2/4$, so $J(s)-y\ge s^2/4+s-1$ and
+\[
+ \en(s)\le\exp(-s^3/16-s^2/4)\quad(s\ge c_*\ge2).
+\]
+It follows that $p(s)\sqrt{\en(s)}\le p(c_*)+1$ for $s\ge c_*$.
+For example, $p(s)/p(c_*)\le(s/c_*)^2$ and
+$(s/2)^2e^{-s^3/32-s^2/8}\le1$ for $s\ge2$.
+To prove the bound on $g$ with the second choice, integrate by parts
+against $-\en'$ using $1/j(s)\le 1/y+p(\max(s,c_*))$.
+The remaining integral is bounded by
+\[
+ \int_2^\infty(1+s/3)e^{-s^3/16-s^2/4}\dd s
+ \le e^{-3/2}\int_0^\infty(5/3+u/3)e^{-7u/4}\dd u<1 .
+\]
+These estimates give \eqref{eq:capstar} also when $b<c_*$.
+
+\subsection{A second derivative comparison}
+At a multiple zero we must compare two terms that agree to first
+order. For a positive function $Z=Z(r)$ let
+\[
+ \beta[Z]=Z'/Z,\qquad \Sf[Z]=Z''/Z-\tfrac32\beta[Z]^2.
+\]
+Thus $\Sf[Z]$ is the Schwarzian derivative of any primitive of $Z$.
+For real numbers $C,S$ use the linear expression
+\begin{equation}\label{eq:Q}
+ \Qf_{C,S}[Z]=Z''-3CZ'+(\tfrac32 C^2-S)Z
+           =Z\{\Sf[Z]-S+\tfrac32(\beta[Z]-C)^2\}.
+\end{equation}
+For $y'=Z>0$ and a positive function $R(y)$,
+\begin{equation}\label{eq:chain}
+ \Sf[ZR(y)]=\Sf[Z]+Z^2
+       \left(\frac{R_{yy}}R-\frac32\frac{R_y^2}{R^2}\right).
+\end{equation}
+These identities follow by differentiation. At a comparison point suppose $E=cN>0$ and $E'=cN'$ for
+a constant $c>0$. The logarithmic derivatives agree there, so
+\begin{equation}\label{eq:diffscale}
+              (E-cN)''=E\big(\Sf[E]-\Sf[N]\big).
+\end{equation}
+On the positive set of an entrance function the last parenthesis in
+\eqref{eq:chain} is strictly negative by Lemma~\ref{lem:convex}.
+We exploit this sign for a lower contact. For an upper contact we
+will bound the same parenthesis from below.

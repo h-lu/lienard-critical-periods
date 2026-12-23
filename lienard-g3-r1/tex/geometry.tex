@@ -1,0 +1,216 @@
+\section{The two branches of the physical time integral}\label{sec:geom}
+To compare the two contributions to the period derivative we use a
+common coordinate on the arcs in $x>0$. Let $u=x^2/2$ and $L=\max u$
+on the orbit. We allow arbitrary $\eps>0$ and differentiate with
+respect to $L$ at fixed $u$ unless stated otherwise.
+
+\subsection{The transverse coordinate and the clock}\label{sec:clock}
+In $x>0$ the coordinate $y$ decreases and
+$du/dy=(F(u)-y)/\eps$. At a stationary point of $u$ the second
+derivative is $-1/\eps$. Starting at $(u,y)=(L,F(L))$, we write
+$y=F(u)+\sigma j_\sigma$ on the two arcs, with $\sigma=+1,-1$.
+At spatial distance $t=L-u$ from the turn we have
+\begin{equation}\label{eq:branches}
+ (j_\sigma)_t=\eps/j_\sigma+\sigma P(L-t),\quad
+ (Z_\sigma)_t=-\eps Z_\sigma/j_\sigma^2,\quad
+ Z_\sigma=\left.\partial_L j_\sigma\right|_u.
+\end{equation}
+Analytic inversion at the nondegenerate maximum gives
+$j_\sigma=\sqrt{2\eps t}+O(t)$ and
+$Z_\sigma\sim\sqrt{\eps/(2t)}$. In particular the variations are
+positive. By comparison with constant upper and lower forcings,
+the velocities remain positive and finite on every finite segment
+after the turn. If the forcing has absolute value at most $M$, then
+\[
+ j_\sigma\le\sqrt{2\eps t}+Mt,\qquad
+ Z_\sigma\le M+\sqrt{\eps/(2t)}.
+\]
+For the latter inequality compare the logarithmic derivatives in
+\eqref{eq:branches}. With constant forcing $M$ the variation is the
+velocity derivative $j_t$ and $j\ge\sqrt{2\eps t}$.
+For constant forcing $-M$, $j_t>0$ satisfies
+$j_{tt}=-(j_t+M)^2j_t/\eps\le-j_t^3/\eps$.
+Consequently for forcing bounded below by $-M$ we have
+$\eps/j\le M+\sqrt{\eps/(2t)}$.
+
+Each arc reaches $u=0$ transversely in the original plane.
+Reversibility under $(x,y,t_{\rm phys})\mapsto(-x,y,-t_{\rm phys})$
+completes the orbit. Conversely, the right half of an orbit surrounding
+the origin has exactly one such maximum. The upper axis intercept has
+derivative $Z_+(0,L)>0$ in the $u$ coordinate. This proves that
+$0<L<\infty$ parametrizes the maximal open period annulus and that
+multiplicities agree with those in the usual intercept coordinate.
+Analyticity of the period follows from analytic flow between transverse
+sections. No assertion that both intercepts are unbounded is needed.
+
+Write $a=j_+$, $f=j_-$ and $X=Z_+$, $Y=Z_-$. Use the notation
+$K(u)=u^{-1/2}$, $w(u)=-K'(u)=1/(2u^{3/2})$ and
+\[
+ \D_L[Z]=K(L)Z(0)-\int_0^L w(u)(Z(u)-Z(0))\dd u
+\]
+in spatial coordinates $u$. The physical time and its derivative satisfy
+\begin{equation}\label{eq:D}
+ T=\sqrt2\int_0^L K(u)(1/a+1/f)\dd u,\qquad
+ D=\frac{\eps T'}{\sqrt2}
+       =\underbrace{\D_L[X]}_{D_+}+\underbrace{\D_L[Y]}_{D_-}.
+\end{equation}
+The first identity follows from $\dot x=\sigma j_\sigma$ and reflection.
+For the second we use $\eps(1/a+1/f)=-(a+f)_u$.
+On either branch we subtract the axis value and integrate by parts to obtain
+\[
+ \int_0^L K(-j_u)\dd u
+ =K(L)j(0)+\int_0^L w(u)(j(0)-j(u))\dd u .
+\]
+When we differentiate at fixed $u$, the two upper endpoint terms cancel.
+Near zero the difference of variations is $O(u)$, and at the turn
+the singularity is of integrable square-root type. Both estimates are
+uniform on compact $L$ intervals, so truncation justifies differentiation.
+On a single arc let $J_\sigma=\int_0^L K(u)/j_\sigma(u)\dd u$.
+Since $-(j_\sigma)_u=\eps/j_\sigma+\sigma P$, we obtain
+\[
+ \eps J_\sigma'=D_\sigma-\sigma K(L)P(L).
+\]
+The two corrections cancel on summing over the arcs.
+
+\subsection{A sign test}
+It suffices to take $\eps=1$ here, since a positive constant change of
+time preserves the sign. Let $q=(a+f)/2$, $R=X/(X+Y)$,
+$h=P+2uP'$, and put
+\[
+ J(u)=\int_u^L q_L(s)s^{-3/2}\dd s,\qquad
+ V(u)=\int_u^L h(s)(1/X(s)+1/Y(s))\dd s.
+\]
+Then
+\begin{equation}\label{eq:scale}
+ \begin{gathered}
+ \frac{q(0)}{q_L(0)}T'(L)=\sqrt2\int_0^L J(-R_u)V\dd u,\\
+ -R_u=\frac{XY(a^2-f^2)}{(X+Y)^2 a^2 f^2},\quad
+ a^2-f^2=4\int_u^L qP .
+ \end{gathered}
+\end{equation}
+To prove these identities we vary $P$ through $\xi P(\xi^2 u)$ and
+use a dot for differentiation at one. Variation of constants gives
+$\dot a/X=\int_u^L h/X$ and $\dot f/Y=-\int_u^L h/Y$.
+Thus $M=\dot q/q_L$ satisfies $M_u=R_uV$. The scaled velocity is
+$\xi^{-1}j(\xi^2u,\xi^2L)$, so
+$\dot T=2LT'$ and $\dot q(0)=2Lq_L(0)-q(0)$.
+We apply the functional in \eqref{eq:D} to
+$\dot q-M(0)q_L$, which vanishes at $u=0$.
+Reversing the order of integration and using $2L-M(0)=q(0)/q_L(0)$,
+we obtain the first identity. The remaining identities follow by direct
+differentiation. The change of order is legitimate since $J=O(u^{-1/2})$
+near zero and near the turn $J=O(\sqrt{L-u})$,
+$R_u=O((L-u)^{-1/2})$, $V=O((L-u)^{3/2})$.
+
+In particular $T'>0$ when $P,h$ have the same weak sign throughout
+the orbit and $P$ is a nonzero polynomial. This holds uniformly
+near $L=0$ under the compactness conditions of Theorem~\ref{thm:small}.
+
+\subsection{Separation of the contributions at a critical orbit}
+To choose the branch for the comparison at a critical orbit, we need
+only compare the variations at the axis. We use $t$ as the coordinate
+and the subscript $e$ for values at $t=L$.
+
+\begin{lemma}\label{lem:gap}
+For $\eps=1$ and a nonzero analytic $P$,
+\[
+ \frac{D_+}{X_e}+\frac{D_-}{Y_e}<0 .
+\]
+If $D=0$, exactly one contribution is positive, and it is the one
+with the larger terminal variation.
+\end{lemma}
+
+\begin{proof}
+Put $k=(a-f)^2/(4af)$, $M=t^{-1}\int_0^t k(s)\dd s$,
+$g_\sigma=\sqrt{t/L}\,Z_\sigma(t)/Z_{\sigma,e}$ and
+\[
+ d\mu=\frac{dt}{\sqrt{t(L-t)}},\qquad
+ d\nu=\sqrt{L/t}\,w(L-t)\dd t,\qquad B(x)=x-1-\log x.
+\]
+Let $\E=-\sqrt L(D_+/X_e+D_-/Y_e)$. Subtracting the unforced
+variation ratios $\sqrt{L/t}$, we obtain
+$\E=\sqrt L\int(g_++g_--2)\dd\nu$.
+By \eqref{eq:branches},
+\[
+ ((a+f)^2/8)'=1+k,\qquad (a+f)^2/8=t(1+M),
+\]
+\[
+ 1/a^2+1/f^2=\frac{(1+k)(1+2k)}{t(1+M)} .
+\]
+Since $\log(g_+g_-)=\int_t^L (1/a^2+1/f^2-1/s)\dd s$,
+integration gives
+\[
+ \sqrt L\int\log(g_+g_-)\dd\nu=\int(3k+2k^2-M)/(1+M)\dd\mu .
+\]
+Here $\int_0^s d\nu=L^{-1/2}\sqrt{s/(L-s)}$.
+Reversing the order of integration once more gives
+$\int M\dd\mu=2\int(1-t/L)k\dd\mu$. Substitution yields
+\begin{align*}
+ \E={}&\sqrt L\int \big(B(g_+)+B(g_-)\big)\dd\nu\\
+ &+\int\left[\left(\frac34+\frac{9t}{4L}\right)k+
+        \frac{M}{8(1+M)}+\frac{2(k-3M/4)^2}{1+M}\right]\dd\mu .
+\end{align*}
+The integrals converge since $k=O(t)$ at zero and $B(g_\sigma)$
+vanishes to at least second order at the axis. Equality would imply
+$a=f$ identically and hence $P=0$ on the segment. At a zero of the
+sum we substitute $D_-=-D_+$ to obtain the last assertion.
+\end{proof}
+
+\subsection{An entrance function}
+We split the integral at a fixed section $0<c<L$. On either branch
+we follow the trajectory through $0\le u\le c$ with entry velocity
+$j(c)=y>0$ and fixed forcing. With the integration variable understood, let
+\begin{equation}\label{eq:entr}
+ \begin{aligned}
+  R(u)&=j_y(u)=\exp\left(-\int_u^c \eps/j^2\right),\\
+  \mathcal L(y)&=K(c)R(0)-\int_0^c w(u)(R(u)-R(0))\dd u\\
+    &=K(c)-\int_0^c K(u)\eps R(u)/j(u)^2\dd u .
+ \end{aligned}
+\end{equation}
+Since $Z(u)=Z(c)R(u)$, one has the exact splitting
+\begin{equation}\label{eq:shortD}
+ \D_L[Z]=Z(c)\mathcal L(j(c))-\int_c^L w(u)Z(u)\dd u .
+\end{equation}
+In this way we retain the contribution from the part of the trajectory
+that may pass other extrema of equal height. We need the following
+properties of the entrance function as the entry velocity varies.
+
+\begin{lemma}\label{lem:convex}
+Where $\mathcal L>0$, one has $\mathcal L'>0$ and
+$(\mathcal L^{-1/2})''>0$. The positivity set is an upper interval.
+If $c$ is fixed, the forcing bounded and $y,\mathcal L,K(c)-\mathcal L$
+bounded below by positive constants, then as $\eps\downarrow0$ one has
+$\mathcal L'\ge C/\sqrt\eps$ for some $C>0$ independent of the data
+subject to these bounds.
+\end{lemma}
+
+\begin{proof}
+Write $\mu=2\eps R/j^3$ and $g=(\log R)_y=\int_u^c\mu$.
+Differentiating the subtracted form of \eqref{eq:entr} gives
+\[
+ \mathcal L'=g(0)\mathcal L+H_1,\qquad
+ H_1=\int_0^c w(u)R(u)\int_0^u\mu(v)\dd v\dd u>0.
+\]
+Thus $\mathcal L/R(0)$ increases. Moreover
+$\mu_y=\mu(g-3R/j)$, so $H_1'\le2g(0)H_1$ and
+$g_y(0)=g(0)^2/2-3\int_0^c\mu R/j<g(0)^2/2$.
+For $l=\mathcal L'/\mathcal L$ this implies
+$l'\le g(0)^2/2+(2g(0)-l)(l-g(0))=l^2/2-3(l-g(0))^2/2<l^2/2$ on the positivity set.
+This is the desired convexity.
+
+For the quantitative estimate, first note that $R(0)\ge\mathcal L/K(c)>0$.
+On a fixed short interval $[c-\delta,c]$, the velocity $j$ stays
+away from zero by the entry bound. By \eqref{eq:entr},
+$\eps\int_0^{c-\delta} K/j^2$ has a positive lower bound. Now
+\[
+ H_1\ge2\eps R(0)^2\int_0^c (K(v)-K(c))j(v)^{-3}\dd v .
+\]
+On $[0,c-\delta]$ use $K-K(c)\ge C_1K$ and H\"older's inequality
+for the finite measure $K\dd v$ to conclude.
+\end{proof}
+
+For later use, if $y$ is at least a fixed multiple of $\eps$ and the
+forcing is bounded, $\mathcal L$ and its first two derivatives grow
+at most polynomially in $1/\eps$. Indeed a constant lower barrier
+gives $j\ge\min(y,\eps/(1+\sup|P|))$, and one can differentiate the
+last integral in \eqref{eq:entr} twice with $R\le1$.

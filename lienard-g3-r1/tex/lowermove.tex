@@ -1,0 +1,115 @@
+\section{Motion of the axis at a lower contact for widely separated roots}
+\label{app:loweraxis}
+To complete the classification in Theorem~\ref{thm:phase} we need one
+further transversality estimate. With $H\ge48$, $b\ge H/9$ and the
+notation of \eqref{eq:wlower}, we prove $D_b<0$ at every multiple
+zero of lower type.
+
+Lemma~\ref{lem:endpoints} gives $b<H/2+13/H$.
+Sections~\ref{sec:wleft} and~\ref{sec:match} exclude a lower
+multiple zero away from the right root. The exponential bound
+in Section~\ref{sec:wtransfer} gives $\lambda<\Lambda$ and
+Section~\ref{sec:wlow} gives $\lambda>-1$.
+We also have $b>H/3$. Indeed, the comparison at $\lambda=-1$ in
+Section~\ref{sec:match} holds whenever $b\le H/3$, since then
+$H+b\le4H/3$. It gives $D(-1)>0$, which by strict concavity excludes
+a later double zero. Here $D(-1)$ means evaluation at $\lambda=-1$
+with the same $H,b$. In particular, at the parameters under consideration
+\begin{equation}\label{eq:atminusone}
+                     R_-(-1)\le M(-1)<.40 .
+\end{equation}
+
+\step{Terminal speed}
+From the section $w=J$ put $s=w-J$, $d=H+b-J$, and use
+\[
+ \en=Y/Y_c,\quad h=\en/f^2,\quad K=K_d,\quad
+ s_*=5H/4-J,\quad l=d-s_*=b-H/4.
+\]
+Thus $H\le d\le3H/2$, $s_*\ge11H/12$, $H/12\le l<.26H$.
+On the last length $l$ the forcing satisfies
+$5H/16\le P\le M_0=.77H$. For any $\lambda\ge-1$ under
+consideration,
+\[
+ f\ge w^2/2-w^3/(3H)-1/2\ge
+ \begin{cases}
+ w^2/7,&J\le w\le H,\\
+ w^2/16,&H\le w\le5H/4 .
+ \end{cases}
+\]
+These bounds use only the integrated forcing on the left of the
+right root. On the two intervals $K\le\sqrt{4.5},\sqrt{18}$,
+respectively. Since $h'=(2P/f-3/f^2)h$, $s\le w$, $|P|\le w$,
+we have $s|h'|\le15h,33h$, respectively. It follows that
+\begin{equation}\label{eq:earlyh}
+ \int_0^{s_*} h<.011,\qquad
+ \int_0^{s_*} K h<.025,\qquad
+ \int_0^{s_*} Ks |h'|<.42 .
+\end{equation}
+For these inequalities use the unweighted upper bounds
+$49/(3\cdot12^3)$ and $256/(3\cdot48^3)$ on the two parts.
+
+Let $f_e(\lambda)$ be the terminal lower speed. We claim
+$f_e(-1)<4$. Otherwise backward comparison on the last length
+gives $f\ge4+.30H(d-s)$, since $P-1/4\ge .30H$. Thus
+\[
+ \int_{s_*}^d Kh\le\sqrt d\int_0^\infty
+ \frac{du}{\sqrt u\,(4+.30Hu)^2}
+ =\frac{\pi}{16}\sqrt{\frac d{.30H}}<.45 .
+\]
+By \eqref{eq:earlyh}, $R_-(-1)>.525$, contrary to
+\eqref{eq:atminusone}. At $w=1$ the solution with $\lambda=-1$
+starts at zero, whereas the speed for $\lambda>-1$ is at most
+$\sqrt{(1+\sqrt2)^2+2}+1/2<3.4$ by the right-root comparison
+in Lemma~\ref{lem:endpoints}. The positive speed difference
+decreases thereafter. Hence $f_e(\lambda)<7.4$.
+
+At the multiple zero $R_-=M>0$, so
+$1-\en(d)=\int_0^d h<.011+\sqrt{l/d}<.55$, by
+$K\ge\sqrt{d/l}$ on the last part. If $f_e(\lambda)\le1/4$ then
+$f\le1/2$ on the final length $1/(4M_0)$, using $f'\ge-M_0$.
+That segment alone contributes at least $.45\cdot4\sqrt{d/M_0}>1$
+to $\int_0^d Kh$, a contradiction. We have proved
+\[
+                        1/4<f_e(\lambda)<7.4 .
+\]
+
+\step{The derivative in $b$}
+By backward comparison $f\ge1/4$ on the last part. Thus
+$Pf\ge15/4$, $h'\ge1.2Ph/f$ and
+$f\le7.4+M_0(d-s)$. Consequently
+\[
+\begin{aligned}
+ \int_{s_*}^d Ks h'\dd s
+ &\ge \frac{11H}{12}\,1.2\cdot .45\,\frac{5H}{16}
+           \sqrt d\int_0^l\frac{du}{\sqrt u\,(7.4+M_0 u)^3}\\
+ &\ge \frac{11H}{12}\,1.2\cdot .45\,\frac{5H}{16}
+                 \frac{\sqrt{d/M_0}}{7.4^{5/2}}>2.5 .
+\end{aligned}
+\]
+For the second inequality we use $M_0l/7.4>1$ and
+$\int_0^1 x^{-1/2}(1+x)^{-3}\dd x=1/2+3\pi/16>1$.
+The numerical comparison holds already at $H=48$.
+
+At fixed $H,r$ the density as a function of $s$ is independent of
+$b$. Substituting $s=dv$ before differentiation and applying
+\eqref{eq:earlyh}, we obtain
+\[
+ d(R_-)_b=-(1-R_-)-\int_0^d Ks h'\dd s<-2.08.
+\]
+The weight in $N_0$ is nondecreasing in $d$, so
+\[
+ d M_b\ge-M-(X_c/Y_c)(R_++d(R_+)_b).
+\]
+By Section~\ref{sec:wlow}, $N_0>1/2$ on $[-1,4]$ and
+$N_0\ge U_1>2$ on $[4,\Lambda]$ in II. Thus $N>1/8$ by
+\eqref{eq:werror}, and $M<1$ gives $1/Y_c<16d$. On the upper branch beyond $w=J$
+we have $1/a\le8H$, $|P|\le H$. Its density satisfies
+$h_+\le64H^2$, $|h_+'|\le208H^2h_+$. Thus
+\[
+ |R_++d(R_+)_b|\le1+(2+208dH^2)2d\cdot64H^2
+                  \le10^6H^6 .
+\]
+With the corresponding choice of section we have $X_c\le2^{-96}$
+for $H\le128$ or $X_c\le H^{-200}$ for $H\ge128$. Hence $dM_b>-1.001$
+and $D_b<0$ by \eqref{eq:wlower}. This proves the last direction
+needed in Theorem~\ref{thm:phase}.

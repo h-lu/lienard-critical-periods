@@ -1,0 +1,349 @@
+\section{The exact quartic count}\label{sec:quartic}
+For quartics we can count the critical orbits at every strength.
+We use \eqref{eq:scale} in the monotone case. In the other case
+an explicit amplitude separates the two critical orbits.
+
+\noindent\textbf{Theorem~\ref{thm:quartic}(1).}
+If $a_2a_4\ge0$, then $P=2a_2+8a_4u$ and $P+2uP'=2a_2+24a_4u$
+have the same weak sign, so $T'>0$ by \eqref{eq:scale}.
+
+\noindent\textbf{Theorem~\ref{thm:quartic}(2).}
+By the time normalization we may take $\eps=1$. Suppose $a_2a_4<0$.
+After reversing the sign if necessary, we scale $(x,y)$ by a common
+positive factor $\xi$. The new polynomial derivative is
+$2a_2\xi+8a_4\xi^3u$, so we can arrange that
+\[
+ P(u)=u-d,\qquad d>0,\qquad \eps=1,\qquad
+ s=L-d,\qquad b_0=d/L .
+\]
+Equation \eqref{eq:scale} excludes zeros for $b_0\ge3$. We show that $D<0$ at
+$b_0=3/4$, and that all zeros with $b_0>3/4$ are simple downward
+crossings and all with $b_0<3/4$ simple upward crossings.
+The two unbounded amplitude ranges admit different comparisons.
+The remaining inequalities use a compact interval certificate.
+
+\subsection{Formulas for the affine forcing}
+We first express the velocities and their variations in the coordinate $t=L-u$.
+\[
+ a_t=1/a+s-t,\quad f_t=1/f-s+t,\quad
+ X=a_t+a_s,\qquad Y=f_t+f_s .
+\]
+The subscript $s$ holds $t$ fixed. Both $a_s$ and $-f_s$ solve
+$q_t=1-q/j^2$ from zero for their respective velocities, so
+$0<q\le t$. Consequently
+\[
+ U=(\log X)_s=\int_0^t 2a_s/a^3,\qquad
+ V=-(\log Y)_s=\int_0^t 2(-f_s)/f^3
+\]
+are increasing in $t$. Write $k(t)=(1-t/L)^{-1/2}$ and
+$W=k^3/(2L)$. For $Z=X,Y$ and corresponding velocity $j$, put
+\begin{align}
+ I_Z&= Z(L)-\int_0^L W(t)(Z(t)-Z(L))\dd t\notag\\
+    &= Z(L)-\int_0^L (k(t)-1) Z(t)/j(t)^2\dd t .\label{eq:qI}
+\end{align}
+The equality follows by changing the order of integration.
+We have $T'=\sqrt{2/L}(I_X+I_Y)$.
+Splitting at distance $T_0$ from the turn with $c=L-T_0$ gives
+\begin{equation}\label{eq:qsplit}
+ I_Z=\sqrt L\,Z(T_0)\mathcal L_j(j(T_0))-\int_0^{T_0}W Z .
+\end{equation}
+If $1/j\le2M$ on the remaining segment, $M\ge1$, then from
+\eqref{eq:entr}, using $R\le1$, $g\le16cM^3$,
+\begin{equation}\label{eq:qentry}
+ |\mathcal L_j|\le c^{-1/2}+8M^2\sqrt c,\qquad
+ |\mathcal L_j'|\le2\sqrt c(64cM^5+16M^3).
+\end{equation}
+A convenient barrier under either force of absolute value at most $M$
+is $j\ge\min(\sqrt t/2,1/(2M))$, verified directly.
+Below primes on functions of $L$ hold $d$ fixed.
+
+\subsection{Large amplitude on the left of the separating orbit}
+We assume $L\ge192$ and $-2L\le s\le L/4$.
+Here the upper variation becomes small before the axis. Put $T_0=3L/4$,
+$M_X=\int_0^{T_0}W X$. We first show
+\begin{equation}\label{eq:qsmall}
+ |I_X+M_X|<L^{-6},\qquad I_X'\le5.5M_X/L+L^{-6}.
+\end{equation}
+For this derivative alone we hold $T_0$ fixed at its value at the
+point of evaluation. The term omitted from \eqref{eq:qsplit} is
+\[
+ k(T_0)X(L)-\int_{T_0}^L W(t)(X(t)-X(L))\dd t .
+\]
+The inequality $a\le\sqrt{2t}+\int_0^t(s-v)_+\dd v$ gives
+$a(L/4)\le\sqrt{L/2}+L^2/32$. At $5L/8$ one has $a\le1$.
+Indeed after $L/4+1$ the barrier one cannot be crossed upwards,
+and integrating $a_t\le1+L/4-t$ while $a\ge1$ gives a contradiction
+if it has not been reached. If $a$ was smaller than one during the
+preceding unit interval its endpoint speed is at most two.
+When $a>8/L$ after $5L/8$, $a_t\le-L/4$. Thus by $2L/3$
+the solution has reached the barrier $8/L$. Consequently
+\[
+ X(t)\le(L+1)e^{-L^3/768},\qquad 1/(6L)\le a(t)\le8/L
+                         \quad(T_0\le t\le L).
+\]
+For $s\le0$ the same estimates hold with $T_0=L/2$, using
+$a(L/4)\le1$ from comparison on $[L/8,L/4]$ and $a(L/3)\le8/L$.
+
+To estimate the derivative we split the integral for $U$ at $1/(9L^2)$. Using $a_s\le t$ and the barrier with
+$M=3L$ gives $U\le300L^5$. By $X_s=XU$ and $X_t=-X/a^2$,
+the absolute values of $X,X_t,X_s,X_{tt},X_{ts}$ on the terminal
+interval are at most $10^6 L^{10}e^{-L^3/768}$.
+In the omitted integral let $t=T_0+(L-T_0)v$.
+The difference of variations and its total derivative are bounded
+by the last estimate times $4L(1-v)$, by the mean value theorem.
+The omitted term and its derivative are therefore each at most
+$10^9L^{13}e^{-L^3/768}<L^{-6}$. On $[0,T_0]$ we have $X_s\ge0$
+and $\partial_L\log W=-1/L-3t/(2L(L-t))\ge-5.5/L$.
+This proves \eqref{eq:qsmall}.
+
+\step{Nonpositive $s$}
+Set $m=-s$. Since $f\ge\max(\sqrt{2t},t^2/2)$,
+\[
+ Y(L)\ge e^{-4/3}Y(1)\ge e^{-4/3}/\sqrt2>0.18,
+       \qquad Y(L)\ge m
+\]
+by $f_s\ge-t$ for the second bound. The loss in \eqref{eq:qI} up
+to one is at most $0.51(m+2)/L$. Indeed $k-1\le0.51t/L$ and
+$\int_0^1 t(-Y_t)\le\int_0^1Y\le m+2$ by
+$Y\le m+t+1/\sqrt{2t}$. On $[1,L]$ we have $Y\le3.8Y(L)$.
+Using $k-1\le t/L$ up to $L/2$ and $\int_0^L k=2L$ for the rest,
+we bound the additional loss by
+$(7.6/L+487/L^3)Y(L)$. Hence $I_Y>0.9Y(L)$.
+For the other branch, \eqref{eq:qsmall} with $T_0=L/2$ and
+$X\le1/\sqrt{2t}$ gives $I_X\ge-1.42/\sqrt L-L^{-6}$. The sum is positive.
+
+\step{Positive $s$ up to $L/4$}
+One has
+\begin{equation}\label{eq:quarticloss}
+ M_X\ge0.43/L,\qquad M_X\ge\sqrt{2s}/(2L)\quad(s\ge1).
+\end{equation}
+Indeed on $[0,1]$ compare with $s=0$ to get
+$a\ge\sqrt{2t}-t^2/2$. Integrating $a^{-2}-(2t)^{-1}$ using
+$(1-r)^{-2}-1\le4r$ for $0\le r\le1/(2\sqrt2)$ gives the upper
+bound $2/(3\sqrt2)$. Thus $X\ge0.62/\sqrt{2t}$. On $[0,s]$ use
+$a\ge\sqrt{2t}$ for the second inequality.
+Also $V(L)>0.24$. On $[0,1/2]$,
+$f\le\sqrt{2t}+t^2/2\le(9/8)\sqrt{2t}\le9/8$.
+Then $q=-f_s$ satisfies $q_t\le1-32q/(81t)$, so $q\le81t/113$ and
+\[
+ V(L)\ge(16/9)\int_0^{1/2}q/f^2
+        =(16/9)(1/2-q(1/2))\ge(8/9)(1-81/113)>0.24 .
+\]
+Differentiating the first expression of \eqref{eq:qI} at fixed
+$t/L$ gives
+\begin{align*}
+ I_Y'={}&(-V(L)-1/f(L)^2)I_Y\\
+ &+\int_0^L W Y
+   \left(V(t)-V(L)+\frac{t}{L f(t)^2}-\frac1{f(L)^2}\right)\dd t .
+\end{align*}
+The bracket vanishes at the axis. Up to $L/2$ the integral is at most
+$1.42L^{-2}\int_0^{L/2}t(-Y_t)\dd t$. The last unweighted moment
+is at most $7.8$ for $s\le1$ and $4.6\sqrt s$ for $s\ge1$.
+To see this, we split the moment as follows.
+\[
+ \int_0^{L/2}t(-Y_t)\dd t\le
+ \int_0^{s+1}Y\dd t+\int_{s+1}^{L/2}(t-s-1)(-Y_t)\dd t .
+\]
+The second term is at most $2Y(s+1)/3$ since
+$f\ge(t-s)^2/2$ there. For $s\le1$ use
+$Y\le t+1/\sqrt{2t}$ until one and then $Y\le1.71$.
+For $s\ge1$ use $Y\le1/\sqrt{2t}$ until $s$ and $Y\le1/\sqrt{2s}$
+thereafter. On $[L/2,L]$ the bound
+$|\partial_t f^{-2}|\le20/(t-s)^5\le20480/L^5$,
+$Y\le1.71$, $V(t)\le V(L)$ and
+$\int_0^L W(t)(L-t)\dd t=L$ give at most $36000/L^4$.
+Together these errors are less than $0.15M_X$ by
+\eqref{eq:quarticloss}. At a zero, $|I_Y-M_X|\le L^{-6}$,
+so \eqref{eq:qsmall} implies $I_X'+I_Y'<0$.
+At $s=L/4$, monotonicity and the initial estimate in
+Section~\ref{sec:qright} give $Y(L)\le Y(L/8)\le3L e^{-7L^3/1536}$.
+Thus $I_X+I_Y<0$ there.
+
+\subsection{Large amplitude on the right of the separating orbit}\label{sec:qright}
+Now suppose $L\ge24$ and $L/4\le s\le L$. At the point of evaluation
+we choose $T_0=L/8$, $c=7L/8$. Here we differentiate at fixed $c$,
+so $T_0'=1$. Removing the common factor $\sqrt L$ in \eqref{eq:qsplit},
+we see that the period derivative has the sign of
+\[
+ D_*=X(T_0)\mathcal L_+(a(T_0))+Y(T_0)\mathcal L_-(f(T_0))-N,
+ \qquad N=\int_0^{T_0}\frac{X+Y}{2(L-t)^{3/2}}\dd t .
+\]
+The increasing supersolution $1/(s-t)$ bounds $f$ up to $T_0$.
+Use $Y(1/s^2)\le s/\sqrt2$ and integrate $(s-t)^2$ from $1/s^2$
+to $T_0$ to obtain $Y(T_0)\le3L e^{-7L^3/1536}$.
+On $[T_0,L]$, $f\ge1/(2L)$, and splitting the integral for $V$
+at $1/L^2$ gives $V(T_0)\le10L^5$.
+By $Y(T_0)'=(-V(T_0)-f(T_0)^{-2})Y(T_0)$, $f(T_0)'=Y(T_0)$
+and \eqref{eq:qentry},
+\[
+ |Y(T_0)\mathcal L_-|+|(Y(T_0)\mathcal L_-)'|
+           \le1000L^9 e^{-7L^3/1536}<10^{-9}.
+\]
+For $t\le T_0\le s/2$, direct integration and comparison give
+$a\ge\max(\sqrt{2t},3st/4)$ and $a_s\ge2t/3$.
+Hence $5s/6\le X\le s+1/\sqrt{2t}$ and $U\le4/s$, by splitting
+the integral at $2/(3s/4)^2$. We get
+\[
+ \frac{5s}{96\sqrt L}\le N\le\frac{sT_0+2\sqrt{2T_0}}{2c^{3/2}}
+      \le\frac{0.10s}{\sqrt L},\qquad
+ N'\le\frac{1.1s}{2c^{3/2}}+\frac{4N}{s}.
+\]
+For the derivative use $X(T_0)+Y(T_0)\le1.1s$ and $Y_s\le0$.
+At $D_*=0$ these inequalities give $0.04\le R=\sqrt c\,\mathcal L_+
+\le0.15$. Apply \eqref{eq:holder} with $d=c$ to this positive
+entrance value. Since $R_y=\sqrt c\,\mathcal L_+'$ and the
+function $R^{5/8}(1-R)^{3/2}$ increases for $0<R<5/17$, we have
+\[
+ c\mathcal L_+'\ge\sqrt2\,R^{5/8}(1-R)^{3/2}>0.16 .
+\]
+Finally $X(T_0)'\ge-X(T_0)/a(T_0)^2$ and $a(T_0)\ge3sT_0/4$ yield
+\[
+ D_*'\ge\frac{0.16}{c}(5s/6)^2-
+ \frac{N+10^{-9}}{(3sT_0/4)^2}-10^{-9}
+       -\frac{1.1s}{2c^{3/2}}-\frac{4N}{s}>0 .
+\]
+After division by $s^2/L$ the positive term exceeds $0.126$.
+The upper bounds for the magnitudes of the negative terms sum to less
+than $0.084$ at $L=24$, $s/L=1/4$ and decrease thereafter.
+
+\subsection{The compact quartic tests}\label{sec:qcompact}
+For the remaining amplitudes we introduce the scaled variables
+$C=\sqrt2 L^{3/2}$, $r=\sqrt{t/L}$,
+$F=j/\sqrt{2t}$, $g=\sqrt{2t}Z$, $p=1-r^2-b_0$ and
+$q=3(1-r^2)/2-b_0/2$. A dot means $L\partial_L$ at fixed $r,d$.
+For either sign $\sigma$,
+\[
+ rF_r=1/F-F+r\sigma C p,\qquad r(\log g)_r=1-1/F^2=:H,
+\]
+with $F(0)=g(0)=1$ and $\dot{(Cp)}=Cq$.
+From \eqref{eq:qI} and integration by parts,
+\begin{equation}\label{eq:Icompact}
+ \mathcal I=\sqrt{2L}(I_X+I_Y)
+ =\sum_\sigma\int_0^1\frac{g(1)-g(r)}{(1-r^2)^{3/2}}\dd r
+ =\sum_\sigma\int_0^1\frac{Hg}{\sqrt{1-r^2}}\dd r .
+\end{equation}
+Here $\int_0^1(1-r)(1-r^2)^{-3/2}\dd r=1$ and $\mathcal I=LT'$.
+For Table~\ref{tab:quartic} define the value $I$ and slope $J$ by
+\[
+ (I,J)=
+ \begin{cases}
+ (\mathcal I/C^2,\dot{\mathcal I}/C^2),&0\le C\le1/2,\\
+ (\mathcal I,\dot{\mathcal I}),&C>1/2 .
+ \end{cases}
+\]
+We differentiate before dividing and use continuous extensions
+at $C=0$. Either normalization gives the same signs at $C=1/2$.
+Every box meeting $b_0=3/4$ passes with $I<0$, including those
+that meet $C=0$.
+
+\begin{table}
+\caption{Quartic boxes by test. For $0\le C\le1/2$ use
+$(I,J)=(\mathcal I,\dot{\mathcal I})/C^2$ extended to zero.}\label{tab:quartic}
+\centering
+\begin{tabular}{@{}cccrr@{}}
+\toprule
+$b_0$&$C$&slope test&$I\ne0$&slope test passed\\ \midrule
+$[0,3/4]$&$[0,192]$&$J>0$&5,028&2,301\\
+$[3/4,3]$&$[0,4096]$&$J<0$&1,765&1,098\\ \bottomrule
+\end{tabular}
+\end{table}
+
+For reproducibility we derive the variables in
+\file{verify/src/quartic.cpp}. Put
+\[
+ u=\frac{F-1}{\sigma Cr},\quad v=\frac{\dot F}{\sigma Cr},\quad
+ m=\frac{\log g}{\sigma C},\qquad n=\frac{\dot{(\log g)}}{\sigma C}.
+\]
+Their initial values are $p(0)/3,q(0)/3,0,0$. They satisfy
+\begin{equation}\label{eq:qvars}
+ \begin{aligned}
+ r u_r&=p-(2+1/F)u,&r v_r&=q-(2+1/F^2)v,\\
+ m_r&=u(1/F+1/F^2),& n_r&=2v/F^3.
+ \end{aligned}
+\end{equation}
+For $C>1/2$ the code stores $\sigma C m,\sigma C n$ in the last
+two variables. It integrates $Hg$ and $g(\dot H+H\sigma C n)$,
+where $H=r\sigma C m_r$ and $\dot H=r\sigma C n_r$.
+The constant-force bound on $Z$ after \eqref{eq:branches} gives
+$g(r)\le1+r\max(0,\sup_{[0,r]}\sigma Cp)$.
+
+For $C\le1/2$ define
+\[
+ E=\frac{u_+-u_-}{2Cr},\quad E_1=\frac{v_+-v_-}{2Cr},\qquad
+ G=\frac{g-1}{\sigma C}=m\operatorname{exprel}(\sigma C m),
+\]
+where $\operatorname{exprel}(x)=(e^x-1)/x$ with value one at zero.
+Subtracting \eqref{eq:qvars} gives
+\[
+ rE_r=\tfrac12\sum_\sigma u^2/F-4E,\qquad
+ r(E_1)_r=\tfrac12\sum_\sigma v m_r-4E_1 .
+\]
+The initial values are a quarter of the respective source at zero.
+After cancellation the two integrands against
+$dr/\sqrt{1-r^2}$ are
+\begin{equation}\label{eq:qpair}
+ \begin{aligned}
+ &4r^2 E+\sum_\sigma\big[-r^2u^2(2/F+1/F^2)+r m_rG\big],\\
+ &4r^2 E_1+\sum_\sigma\big[-2r^2uv(1/F+1/F^2+1/F^3)
+                                   +r(n_r G+m_r g n)\big].
+ \end{aligned}
+\end{equation}
+Indeed $m_r=2u-\sigma Cr u^2(2/F+1/F^2)$ and
+$n_r=2v-2\sigma Cr uv(1/F+1/F^2+1/F^3)$.
+These expressions have continuous limits on both rectangles for $C\le1/2$.
+
+For larger $C$ we also enclose each partial integral by integration
+by parts. For $0<R<1$, $k_1=(1-r^2)^{-3/2}$, the integral in the
+last expression of \eqref{eq:Icompact} for one sign up to $R$ equals
+\[
+ \frac{R g(R)}{\sqrt{1-R^2}}-\int_0^R k_1 g\dd r .
+\]
+The same identity holds for the dot derivative with $g$ replaced
+by $\dot g$. Since $\sigma(\dot g-rg_r/2)\ge0$ by $X_s\ge0$ and
+$Y_s\le0$, integration by parts gives
+\[
+ \sigma\int_0^R k_1\dot g\dd r\ge
+ \frac{\sigma}{2}\left(R k_1(R)g(R)-
+   \int_0^R k_1 g(1+3r^2/(1-r^2))\dd r\right).
+\]
+We intersect the enclosures at intermediate mesh points. At $R=1$
+we use the integrable expression in \eqref{eq:Icompact}.
+
+Sections~\ref{sec:steps} and~\ref{sec:round} give the scalar
+enclosures and arithmetic assumptions. For $C\le1/2$ we intersect with
+$F=1+\sigma Cr u$ after enclosing $u$, using the previous enclosure
+of $F$ each time.
+
+For $N_j=64\cdot2^j$, $j=0,\ldots,6$, we use the nodes
+\[
+ \xi_i=\frac{i}{N_j},\qquad
+ x_i=\begin{cases}
+  1-2\xi_i^2,&0\le\xi_i\le1/2,\\
+  1-\xi_i,&1/2<\xi_i\le1,
+ \end{cases}
+ \qquad r_i=1-x_i^2,\qquad 0\le i\le N_j .
+\]
+As $x_i$ decreases from one to zero, $r_i$ increases from zero to one.
+To enclose the integral of $\dd r/\sqrt{1-r^2}$ over $[r_{i-1},r_i]$,
+we multiply $x_{i-1}-x_i$ by the range of $2/\sqrt{2-x^2}$ on
+$[x_i,x_{i-1}]$. Section~\ref{sec:rows} uses the same nodes.
+
+To enclose
+$\operatorname{exprel}$ we use monotonicity and a Taylor estimate
+near zero. On $|x|<1/8$ we use the polynomial
+$\sum_{j=0}^9 x^j/(j+1)!$, with a remainder less than
+$e^{1/8}8^{-10}/11!$ by the integral $\int_0^1 e^{sx}\dd s$.
+Exact rectangle coverage and strict signs are checked by
+\file{verify/src/check_cover.py}. The saved leaves can be replayed by
+\file{verify/replay.sh} with hardware directed rounding.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:quartic}(2)]
+The compact rectangles overlap the two unbounded ranges since
+$\sqrt2\,24^{3/2}<192$ and $\sqrt2\,192^{3/2}<4096$. At every
+zero the sign of $\dot{\mathcal I}$ is that of $D_L$. Hence the
+three sign assertions at the beginning of this section hold.
+Positivity at both ends (Section~\ref{sec:ends}) gives
+one simple maximum followed by one simple minimum. Returning from
+$L=4d/3$ to the original coordinate gives the separating value in
+the statement.
+\end{proof}

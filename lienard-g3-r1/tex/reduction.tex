@@ -1,0 +1,219 @@
+\section{The sextic problem in two spatial coordinates}\label{sec:red}
+For a sextic center $P$ is quadratic. We set $\eps=1$ and choose the
+sign so that the leading coefficient is positive. We first normalize
+the strength and shape, then vary the position of the axis. This
+reduces Theorem~\ref{thm:sextic} to the study of multiple zeros at
+intermediate separations of two positive roots.
+
+\subsection{Parameter changes and boundary results}
+Write $P(u)=\kappa(u^2+d_1u+d_2)$, with $\kappa>0$.
+If $d_1<0$ and $d_2>0$, put
+\begin{equation}\label{eq:oldshape}
+ d=-d_1/2,\qquad \alpha=d_2/d^2,\qquad
+ \rho=\sqrt2\,\kappa d^{5/2},\qquad z=L/d,\qquad
+ B_0=2^{9/5}.
+\end{equation}
+Here $L$ is the original squared amplitude divided by two.
+In this chart $\rho$ measures the strength and $\alpha$ the shape.
+Replacing the spatial variable $u$ by $u/c$ changes $P$ to
+$\sqrt c\,P(c\,\cdot)$ and the velocities to $j/\sqrt c$.
+This leaves physical time unchanged. In particular $c=d$ gives
+$(\rho/\sqrt2)(u^2-2u+\alpha)$ in the new coordinate. We can also
+take $c=\kappa^{-2/5}$ and translate the vertex to zero. In this
+coordinate the polynomial and the axis are
+\[
+ v^2-A,\qquad v=-B,\qquad
+ B=(\rho/\sqrt2)^{2/5},\qquad A=(1-\alpha)B^2 .
+\]
+For two distinct positive roots let
+\begin{equation}\label{eq:Hb}
+ s=\sqrt A,\quad \ell=(2s)^{-2/3},\quad H=2s/\ell,\quad
+ b=(B-s)/\ell,\quad r=(B(z-1)+s)/\ell .
+\end{equation}
+We shift the smaller root to zero and divide lengths by $\ell$.
+Reusing $v$ for this last coordinate, we obtain
+\begin{equation}\label{eq:finalP}
+ \begin{gathered}
+ P(v)=v(v/H-1),\qquad -b\le v\le r,\qquad L=b+r,\\
+ z=\frac{b+r}{b+H/2},\qquad B=H^{-2/5}(b+H/2).
+ \end{gathered}
+\end{equation}
+All the amplitude changes for one fixed system have positive constant
+derivative. A derivative with respect to $b$ in \eqref{eq:finalP} holds
+$r,H$ fixed. This choice lets us vary the axis without varying the
+solutions from the turning point.
+
+We need initial bounds on $\nu$ before moving the axis.
+In Appendix~\ref{app:legacy} we prove them using the estimates in
+Appendix~\ref{app:support} and finite interval tests.
+
+\begin{proposition}[Boundary estimates]\label{prop:boundary}
+In each parameter range for which (1) or (2) gives a count or
+an upper bound, all zeros of the period derivative are simple or double.
+\begin{enumerate}
+\item If $P$ has fewer than two distinct positive roots, the count is at
+most two. If its only positive root is simple, there are exactly
+two simple zeros. With two distinct positive roots there are four
+simple zeros for $b\le H/9$. In \eqref{eq:oldshape} the count is at
+most four for $0<\rho\le32$. At every multiple zero in the two-root
+case one has $1/2<z<2$.
+\item For $B\ge B_0$ and $0\le A\le9/4$ the count is at most two.
+For $H\ge48$ the count is at most four.
+\item For $H\ge6$, $b\ge1$, there is no multiple zero with
+$0\le r\le H$ and $r(1-r/H)\ge8$. When the positive sign in
+\eqref{eq:branches} gives the larger terminal variation, the same holds
+with $4$ in place of $8$. A zero with $r\ge3b/13$ and
+$2r+b\le H$ is simple.
+\end{enumerate}
+\end{proposition}
+
+Section~\ref{sec:apply} gives the exact counts in (1) by crossing
+directions and separating signs, including the case of a second
+root at zero. Section~\ref{sec:finite} treats the remaining shapes
+at finite strength and excludes zeros for $\alpha\ge1$, $\rho\ge32$.
+The second derivatives at multiple zeros are nonzero by
+\eqref{eq:p3} in (1), by Section~\ref{sec:axis} for close roots
+and by Sections~\ref{sec:wlow}--\ref{sec:match} for large separations
+in (2). These arguments for the bound do not require
+Appendix~\ref{app:loweraxis}.
+
+Section~\ref{sec:int} proves (3). For its last assertion, reverse
+the sign and scale the turn to one. Row U of \eqref{eq:four} applies
+with $s=r/(b+r)\ge3/16$ and $h=-(b+r)/(H-r)\in[-1,0]$.
+
+Figure~\ref{fig:partition} uses the root ratio
+$\vartheta=b/(b+H)$. Its solid curved edge is part of $\rho=32$.
+\input{tex/partition}
+
+\subsection{Counting by motion of the axis}\label{sec:motion}
+To follow zeros as the axis moves, let $D=T_L/\sqrt2$ and denote the
+contributions in \eqref{eq:D} by $D_+,D_-$. We call a zero an
+\emph{upper contact} if $D=0$ with $D_+>0$, and a \emph{lower contact}
+if $D=0$ with $D_->0$. By Lemma~\ref{lem:gap} these cases are mutually
+exclusive and exhaustive. The larger terminal variation determines
+which of the two arcs $y=F\pm j$ contributes positively.
+
+\begin{theorem}[Direction at a multiple zero]\label{thm:fold}
+Suppose that
+\begin{equation}\label{eq:window}
+ 3^{5/3}<H<48,\qquad b\ge\max\{H/9,B_0 H^{2/5}-H/2\}.
+\end{equation}
+If $D=D_r=0$, then
+\[
+ \begin{array}{c|cc}
+ &D_b&D_{rr}\\ \hline
+ \text{upper contact}&>0&>0\\
+ \text{lower contact}&<0&<0 .
+ \end{array}
+\]
+\end{theorem}
+
+The last column gives the order of the zero. Together the two columns
+determine whether a pair of zeros appears or disappears.
+
+\begin{proof}[Deduction of the sextic bound from Theorem~\ref{thm:fold}]
+\textbf{(1) and (2).} Both assertions of Theorem~\ref{thm:sextic}
+follow from Proposition~\ref{prop:boundary}(1).
+
+\step{The remaining parameters}
+For the bound and multiplicities we may now assume two positive roots,
+$b>H/9$ and $\rho>32$. Part (2) leaves $A>9/4$, hence $H>3^{5/3}$,
+and $H<48$. Since $\rho\ge32$ is equivalent to $B\ge B_0$, we
+obtain \eqref{eq:window} on including the initial edge.
+Here $b>2$ since the concave function $B_0H^{2/5}-H/2$ exceeds
+two at both ends of $[3^{5/3},18]$ and $H/9>2$ for $H>18$.
+
+In Figure~\ref{fig:partition} the strip $0<\vartheta\le1/10$
+has four simple zeros. The region
+above this strip and below the solid curve has $\rho<32$. For each
+intermediate $H$, increasing $b$ from the higher of the two edges
+traces a vertical line towards $\vartheta=1$. At the starting point
+the count is at most four by part~(1) of
+Proposition~\ref{prop:boundary}. On each compact $b$ interval no new
+zero can enter through either end of the annulus. Near $r=-b$ the
+sign test in \eqref{eq:scale} applies uniformly since $P(-b)>0$.
+For $r\ge
+2H+8$ we use Lemma~\ref{lem:endpoints} below.
+
+\step{Change in the count}
+Simple zeros continue uniquely. At a multiple zero, the implicit
+function $b=b(r)$ satisfies $b'=0$ and $b''=-D_{rr}/D_b<0$. Thus
+two simple zeros disappear as $b$ increases. At the fold their total
+multiplicity is still two. The Jacobian of $(D,D_r)$ in $(b,r)$ is
+invertible there, so the multiple zeros form a discrete, finite set
+in the compact region under consideration. Several may occur at the same parameter.
+The count therefore never increases and each nonsimple zero is
+double. The four simple zeros at $b=H/9$ give sharpness.
+\end{proof}
+
+\subsection{Localization}
+It remains to locate the possible multiple zeros and determine the
+two signs at each. Write $\lambda=r-H$, $q(v)=v(1-v/H)$ and $t=r-v$.
+Denote the velocities and their variations at fixed $v$ by $a,f$ and
+$X,Y$, respectively. Thus $a_t=1/a+P(r-t)$ and $f_t=1/f-P(r-t)$.
+The comparison at the left root, when $r>0$, uses the forcing
+\[
+ p(s)=s+s^2/H,\qquad J(s)=\int_0^s p(\tau)\dd\tau
+       =s^2/2+s^3/(3H),\qquad s=-v\ge0.
+\]
+Use a subscript $e$ for a terminal value at the axis.
+For either single branch $Z$ with velocity $j$, nonnegativity of
+$\D_L[Z]$ implies
+\begin{equation}\label{eq:pressure}
+ \frac{Z(t)}{Z_e}\le\frac1{1-\sqrt{1-t/L}}\le\frac{2L}t,\qquad
+ \left(\int_0^t\frac{ds}{j(s)}\right)^2\le (t+2L)Z_e/Z(t).
+\end{equation}
+In fact the integral of $(Z/Z_e-1)/(2(L-t)^{3/2})$ is at most
+$L^{-1/2}$. The first inequality follows by monotonicity on the
+initial segment. For the second we combine $\int_0^t Z/Z_e\le t+2L$
+and $(Z_e/Z)'=Z_e/(Zj^2)$ with Cauchy--Schwarz.
+These bounds restrict the possible locations of a multiple zero.
+
+\begin{lemma}\label{lem:window}
+In \eqref{eq:window} a multiple zero satisfies
+\[
+ -4<r<2H+8,\qquad H/4-b/2<r<H+b.
+\]
+If this multiple zero is of lower type it also satisfies
+\begin{gather}
+ b<H/2+13/H,\quad r>\max\{3b/13,(H-b)/2\},
+                  \quad -38<\lambda<3.\label{eq:ywindow}
+\end{gather}
+\end{lemma}
+
+\step{A necessary area bound}
+For any $H,b>0$ and $r>-b$ in \eqref{eq:finalP}, the sole sign
+condition $D_-\ge0$ implies
+\begin{equation}\label{eq:yarea}
+ \frac{b^2-r^2}{2}+\frac{b^3+r^3}{3H}
+ =\int_{-b}^r P(v)\dd v
+ =\int_0^L\frac{\dd t}{f(t)}-f(L)<\sqrt{3L}.
+\end{equation}
+Indeed, integrate $f_t=1/f-P(r-t)$ from the turn, use $f(L)>0$
+and apply \eqref{eq:pressure} at $t=L$. This bound also applies
+to simple lower contacts at arbitrarily large separations.
+
+\begin{proof}[Proof of Lemma~\ref{lem:window}]
+The two bounds for both types follow from Lemma~\ref{lem:endpoints}
+and $1/2<z<2$. At a lower contact $r>0$ by comparison with the
+unforced branch.
+Lemma~\ref{lem:endpoints} gives the bound on $b$ in \eqref{eq:ywindow}.
+If $r\le3b/13$, then by \eqref{eq:yarea}
+$(1-(3/13)^2)b^2/2<\sqrt{3(1+3/13)b}$, whence $b<13/5$.
+Consequently $H<38b/13<38/5$, whereas $b>B_0\cdot2-19/5>13/5$,
+a contradiction. Applying Proposition~\ref{prop:boundary}(3), we
+obtain the lower bound on $r$ and hence $\lambda>-3H/4-13/(2H)>-38$.
+For any lower contact with $\lambda\ge3$, the increasing
+supersolution $1/P(r-t)$ gives
+$f\le1/P(r-t)$ before the right root. Integration from
+$\lambda^{-2}$ to $\lambda$ and \eqref{eq:pressure} yield
+\[
+ e^{\lambda^3/3-1}
+ \le \exp\left(\int_{\lambda^{-2}}^\lambda f^{-2}\dd t\right)
+ \le Y(\lambda^{-2})/Y_e\le2L\lambda^2 .
+\]
+Indeed $P(r-t)\ge\lambda-t$ up to $t=\lambda$.
+In \eqref{eq:window}, $H\le48$ and $b<H/2+13/H$ give
+$2L\lambda^2\le2(75+\lambda)\lambda^2$. But $e^{\lambda^3/3-1}/[2(75+\lambda)\lambda^2]$ exceeds one
+at three and increases thereafter.
+\end{proof}

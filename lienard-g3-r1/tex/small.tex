@@ -1,0 +1,426 @@
+\section{Several turning points at a fixed polynomial profile}\label{sec:small}
+To prove Theorem~\ref{thm:small} we count downward crossings and
+tangencies of the period derivative. A section just to the left of the turn
+separates the local passage from earlier extrema. Both entrance
+functions enter the decomposition. We show that the upper entrance
+term and its first two derivatives are exponentially small. We can
+then compare $\mathcal L_-$ with the local contribution without
+dividing by differences of critical values.
+
+\subsection{A local comparison}\label{sec:local}
+Consider a convergent sequence of coefficient vectors in the compact
+set of Theorem~\ref{thm:small}, with $\eps\downarrow0$ and $L$ tending
+to a finite positive limit. Our local estimates refer to such sequences.
+If the limit is a root, let $d$ denote the corresponding moving root
+and $k$ its multiplicity. At a regular point take $d=\lim L$, $k=0$.
+After an overall change of sign if necessary, we can write on a fixed
+neighborhood
+\begin{equation}\label{eq:localP}
+ P(u)=(-1)^{k+1}(u-d)^k p(u),\qquad
+              0<p_*\le p(u)\le p^* .
+\end{equation}
+Here $p$ has uniformly bounded derivatives of each prescribed order.
+By compactness and the fixed degree and order at zero, the positive
+roots stay bounded and bounded away from zero. Along a convergent
+subsequence of the ordered roots, each limit point has multiplicity at
+least the sum of the multiplicities of the roots converging to it.
+Since the total positive multiplicity is constant, there is no extra
+root. The number of distinct roots is also constant, so no roots
+merge. Polynomial division now gives \eqref{eq:localP}.
+Fix $c$ slightly to the left of the limiting point with $d-c$
+bounded away from zero and $[c,L]$ in this neighborhood.
+The entrance coordinate is $y=f(c,L)$, with $y_L=Y(c,L)>0$.
+Set
+\begin{equation}\label{eq:ratio}
+ C_0=K(c)-K(d),\quad
+ R_*=\frac{\int_c^L w(X+Y)\dd u-X(c)\mathcal L_+(a(c))}{Y(c)}.
+\end{equation}
+By \eqref{eq:shortD},
+$D=Y(c)(\mathcal L_-(y)-R_*)$.
+We hold $c,d,P,\eps$ fixed when differentiating this identity.
+The next lemma gives the estimates needed to compare the two terms.
+
+\begin{lemma}\label{lem:loc}
+We have $y\asymp1$. At a root set $\delta=\eps^{1/(2k+1)}$
+and $h=\max(\delta,|L-d|)$. Pass to a subsequence on which
+$|L-d|/\delta$ has a limit in $[0,\infty]$ and, if it tends to
+infinity, $L-d$ has constant sign. Then the alternatives are as follows.
+\begin{enumerate}
+\item At a regular point, $Y(c)\asymp1$,
+$R_*=C_0+o(1)$ and $(R_*)_L=O(1)$.
+\item At a root, if $|L-d|/\delta$ stays bounded, or if it tends to
+infinity with $P(L)<0$, then
+\[
+ Y(c)\asymp h^k,\qquad R_*=C_0+O(h),\qquad (R_*)_L=O(1).
+\]
+\item If $|L-d|/\delta\to\infty$ with $P(L)>0$, then $k$ is odd
+and $L-d=h>0$. Eventually $R_*>0$ and
+\begin{equation}\label{eq:concave}
+                  \frac{d^2}{dy^2}(R_*^{-1/2})<0 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+At a zero in cases (1) and (2), Lemma~\ref{lem:convex} applies since
+$C_0$ and $K(c)-C_0$ are bounded below by positive constants.
+Thus
+\[
+ D_L/Y(c)=\mathcal L_-'(y)Y(c)-(R_*)_L>0
+\]
+eventually, using $h^k/\sqrt\eps\ge\delta^{-1/2}$ at a root.
+In the third case, on the interval where $\mathcal L_->0$,
+the expression
+\begin{equation}\label{eq:concavecomparison}
+               R_*^{-1/2}-\mathcal L_-^{-1/2}
+\end{equation}
+has the sign and zero multiplicities of $D$.
+Suppose two sequences of zeros with $D_L\le0$ approach the same
+ordered root. On a common subsequence we use the same section for
+both. By the slope estimate both must satisfy (3). If their amplitudes
+are $L_1<L_2$, every intermediate amplitude satisfies
+\[
+ (L-d)/\delta\ge (L_1-d)/\delta\longrightarrow+\infty,\qquad L\le L_2 .
+\]
+It approaches the same limiting root. Thus $R_*>0$ and
+\eqref{eq:concave} hold eventually on the whole interval, since a
+sequence of exceptions would itself satisfy (3). Also $\mathcal L_-$
+stays positive by Lemma~\ref{lem:convex}. Hence \eqref{eq:concavecomparison}
+has negative second derivative in the increasing coordinate $y$.
+It cannot have two zeros with nonpositive slope. The strict second derivative
+bound also rules out multiplicity above two without assuming
+transversality in the coefficients.
+
+\subsection{Uniform estimates near the turn}
+We first derive estimates near the turn and use them to prove
+Lemma~\ref{lem:loc} at regular points. For $k\ge1$ we hold $h$ at
+its current value when differentiating and set
+\begin{equation}\label{eq:blow}
+ \begin{gathered}
+ L=d+h\lambda,\qquad u=d+hs,\qquad t=\lambda-s,\\
+ \eta=\eps/h^{2k+1},\qquad j=h^{k+1}l,\qquad Z=h^k Z_0 .
+ \end{gathered}
+\end{equation}
+Put $Q(s)=\sigma h^{-k}P(d+hs)$. Then $\partial_L=h^{-1}\partial_\lambda$ and
+\begin{equation}\label{eq:lscaled}
+ l_t=\eta/l+Q(\lambda-t),\quad
+ (Z_0)_t=-\eta Z_0/l^2,\quad Z_0=l_t+l_\lambda.
+\end{equation}
+Here the last subscript on $l$ in $l_t+l_\lambda$ holds $t$ fixed.
+The sum is the derivative at fixed $s$. Initially $l=0$ and
+$Z_0\sim\sqrt{\eta/(2t)}$. On bounded $s$ intervals the scaled
+polynomials and their derivatives are uniformly bounded.
+
+\step{The initial layer}
+Put $t=\eta v$, $l=\eta l_1$. On $0<v\le1$,
+\begin{equation}\label{eq:initial}
+ l_1\asymp\sqrt v,\quad Z_0\asymp v^{-1/2},\quad
+ |\partial_\lambda^i l_1|\le C v,\qquad
+ |\partial_\lambda^i Z_0|\le C v^{-1/2}\quad(i=1,2).
+\end{equation}
+Indeed $(l_1)_v=1/l_1+Q(\lambda-\eta v)$.
+Near zero we solve $dv/dl_1=l_1/(1+l_1Q)$ and invert analytically
+in the square root of the independent variable. The leading term
+$\sqrt{2v}$ is independent of $\lambda$. On the rest of $[0,1]$ we
+use continuous dependence on a compact set with a positive lower
+barrier. The estimates are uniform for $0<\eta\le1$. If $\eta$ stays
+away from zero, the argument works on any bounded time interval.
+
+\step{Bounds after the initial layer}
+For $\eta\le t\le T$ with $T$ fixed, constant comparison gives
+$c_1\eta\le l\le C$, $Z_0\le C$. The equation for $l_\lambda$
+has nonpositive linear coefficient $-\eta/l^2$ and bounded source
+$Q'$. Hence $l_\lambda=O(1)$. The additional source for
+$l_{\lambda\lambda}$ is $2\eta l_\lambda^2/l^3$, bounded by
+$(C/\eta)\eta/l^2$, so $l_{\lambda\lambda}=O(1/\eta)$.
+Putting $I(t)=\int_\eta^t\eta/l^2$ and differentiating
+$Z_0(\eta)e^{-I}$ gives
+\begin{equation}\label{eq:scaledjet}
+ |\partial_\lambda^i Z_0|\le C\eta^{-i}(1+I)^i e^{-I},
+                     \qquad 0\le i\le2 .
+\end{equation}
+In particular the same bounds before multiplication by $e^{-I}$
+hold for the corresponding logarithmic derivatives, with the
+constant term $Z_0(\eta)$ bounded away from zero.
+
+If $Q\ge c_1>0$ on an initial segment $0\le t\le t_0$, then
+$l\ge c_1 t$ there. For $\eta\le t\le t_0$,
+$l_\lambda,l_{\lambda\lambda}=O(t)$, $Z_0\asymp1$, and the
+first two $\lambda$ derivatives of $Z_0$ are bounded. For the second
+velocity derivative we use the sharper source estimate $O(\eta/t)$.
+For the variation we use $\int_\eta^{t_0}\eta/t^2\le1$ and the bounded
+ratios of the two velocity derivatives to $l$. The estimates continue
+over fixed intervals where $l$ remains uniformly positive. At times
+bounded away from zero in such intervals,
+\begin{equation}\label{eq:fast}
+ l=\int_0^t Q(\lambda-v)\dd v+O(\eta(1+|\log\eta|)),
+ \qquad Z_0=Q(\lambda)+o(1)\quad(\eta\to0).
+\end{equation}
+For the second formula integrate the equation for $l_\lambda$,
+using $\int_\eta^{t_0}(\eta/l^2)|l_\lambda|=O(\eta|\log\eta|)$,
+and add $l_t$.
+
+If $Q\le-c_1<0$ on an initial segment then
+$l\asymp\eta$ for $\eta\le t\le t_0$.
+The two velocity derivatives there are $O(\eta)$, by the damping
+coefficient of size $1/\eta$ in their equations. Thus
+$|\partial_\lambda^i Z_0|\le C(1+t/\eta)^i e^{-c_2t/\eta}$ for
+$i=0,1,2$. Away from zero, $l_t=O(\eta)$ follows from
+$(l_t)_t=-(\eta/l^2)l_t-Q'$.
+
+\noindent\textbf{Lemma~\ref{lem:loc}(1).} We take $h=1$, $\eta=\eps$ on $[c,L]$.
+The lower branch has positive forcing, so $Y(u)$ tends to
+$-P_{\rm lim}(d)>0$ for $u<d$ fixed, including $c$.
+The integral of the upper variation tends to zero, and
+$X(c)\mathcal L_+$ is exponentially small through two derivatives.
+Indeed, in the estimates for negative forcing, changing from fixed
+$t$ to fixed $c$ introduces at most powers of $1/\eps$ by
+\eqref{eq:branches}. We then use $a(c)\asymp\eps$ and the polynomial
+bound after Lemma~\ref{lem:convex}. To differentiate the integrals
+we use $t=L-u$ and \eqref{eq:initial}. Since the data at the moving
+endpoint $u=c$ are bounded, we obtain the stated bound on $(R_*)_L$.
+
+\subsection{The extended interval}
+For $k\ge1$ we must extend the estimates to the section. We fix a
+sufficiently large $S$ and consider $s_c=(c-d)/h\le s\le-S$. Denote
+the scaled velocities and variations by $l_\pm,Z_\pm^0$. Derivatives
+here hold $s$ fixed. We claim that throughout this interval
+\begin{equation}\label{eq:long}
+ l_-\asymp |s|^{k+1},\qquad l_+\asymp\eta |s|^{-k},\qquad
+ Z_+^0\le C\exp(-c_2|s|^{2k+1}/\eta).
+\end{equation}
+The positive force of order $|s|^k$ gives the first lower bound by
+integration. For the upper bound we add the unforced square-root increment. On the other branch the velocity
+when the force becomes negative is bounded, and thereafter it can
+grow by at most $O(\sqrt{\eta |s|})$. On the segment from
+$-|s|/2$ to $-3|s|/4$, until it falls below $C\eta |s|^{-k}$
+its derivative in the direction of travel is at most $-c_3|s|^k$.
+It reaches this constant upper barrier for large $S$ and stays
+below it. The reverse bound follows by comparison from the turn
+with constant force $-C|s|^k$. Integration of \eqref{eq:lscaled}
+on the last quarter of the segment gives the exponential estimate.
+
+To control derivatives on this growing interval, note that
+\begin{equation}\label{eq:logtransport}
+ \partial_\lambda\log Z_0(s)=\partial_\lambda\log Z_0(s_0)
+             +\int_s^{s_0} 2\eta Z_0(v)/l(v)^3\dd v .
+\end{equation}
+For the next derivative multiply the integrand by
+$\partial_\lambda\log Z_0(v)-3Z_0(v)/l(v)$.
+At $s_0=-S$ the two logarithmic derivatives have polynomial bounds
+in $1/\eta$ by \eqref{eq:initial}--\eqref{eq:scaledjet} and the
+change from fixed $t$ to fixed $s$. Equations \eqref{eq:long}
+and \eqref{eq:logtransport} preserve the exponential bound for the
+first two derivatives of $Z_+^0$ after reducing $c_2$. In particular
+$X(c)$ and its first two $L$ derivatives are $O(e^{-c_4/\eps})$,
+and $a(c)\asymp\eps$. On the lower branch,
+\begin{equation}\label{eq:ratioZ}
+ \frac{Z_-^0(s)}{Z_-^0(s_c)}=
+ \exp\left(\int_{s_c}^s\frac{\eta}{l_-^2}\right)
+      =1+O(\eta |s|^{-2k-1}).
+\end{equation}
+The first two derivatives of the ratio have the same integrable
+decay in $|s|$ with coefficients at most polynomial in $1/\eta$.
+If the first two derivatives of $Z_-^0(-S)$ are bounded, the
+coefficients are $O(\eta)$. Indeed on this branch $l_-$ is bounded
+away from zero on the extended interval, and successive fixed-section
+derivatives of $l_-$ are $Z_-^0,\partial_\lambda Z_-^0$.
+One may use the exponential propagation from $-S$ without dividing
+by $Z_-^0(-S)$ for these absolute bounds. We also obtain $y\asymp1$.
+
+\noindent\textbf{Lemma~\ref{lem:loc}(2).}
+When $\eta$ is bounded away from zero the bounded-interval estimates
+apply directly. If $\eta\to0$ with $P(L)<0$, the lower branch has
+strictly positive forcing on a fixed initial scaled segment, and
+nonnegative forcing thereafter up to $-S$. A zero of even order is
+allowed. The upper variation is already exponentially small after
+the initial segment. In both cases $Z_-^0(s_c)\asymp1$ with bounded
+first derivative. Hence
+\[
+ \int_c^L w(X+Y)\dd u-C_0Y(c)=O(h^{k+1})
+\]
+also after one fixed-$h$ derivative in $\lambda$.
+On $s\le-S$ this follows by integrating \eqref{eq:long} and
+\eqref{eq:ratioZ} after subtracting the constant lower variation.
+On the remaining fixed interval we use $t=\lambda-s$ and subtract
+$Y(c)\int_{d-Sh}^d w$. The estimates follow on dividing by $Y(c)$
+and using $\partial_L=h^{-1}\partial_\lambda$.
+
+\subsection{After a sign change}
+\noindent\textbf{Lemma~\ref{lem:loc}(3).} Here $k$ is odd,
+$\lambda=1$ at the point of evaluation, and $\eta\to0$. We still
+vary $\lambda$ at fixed $h$. Put $b_*=Y(c)$, $\beta=\partial_\lambda\log b_*$, and
+\[
+ M=\int_c^L w(X+Y)\dd u-C_0 b_*-X(c)\mathcal L_+ .
+\]
+We prove
+\begin{align}
+ -C/\eta\le\beta\le-c_5/\eta,\qquad
+ \partial_\lambda\beta=O(1/\eta),\label{eq:betasm}\\
+ M\asymp h^{k+1},\qquad
+ \partial_\lambda^i M=o(h^{k+1}\eta^{-i}),\quad i=1,2 .
+ \label{eq:Msm}
+\end{align}
+\step{The logarithmic derivative}
+From the turn to $s_0=1/2$ the forcing on the lower branch is
+strictly negative. At this fixed section we have
+\[
+ \partial_\lambda\log Z_-^0(s_0)=
+ -\frac{\eta}{l_-(\lambda-s_0)^2}
+ +\int_0^{\lambda-s_0}\frac{2\eta(l_-)_\lambda(t)}{l_-(t)^3}\dd t ,
+\]
+where the integrand is differentiated at fixed $t$. There is no
+boundary constant at zero because the leading variation there is
+independent of $\lambda$. Since $P'>0$ on the indicated segment,
+$(l_-)_\lambda\le0$. The first term has magnitude comparable to
+$1/\eta$, and the integral is $O(1/\eta)$ by the negative-forcing
+bounds. The derivative of the displayed expression is $O(1/\eta)$
+as well. We use $(l_-)_t=O(\eta)$ at the upper endpoint. On
+$t\ge\eta$ we have $(l_-)_\lambda,(l_-)_{\lambda\lambda}=O(\eta)$,
+and on $t<\eta$ we use \eqref{eq:initial}. From $s_0$ to $s_c$ the
+additional terms in \eqref{eq:logtransport} and its derivative are
+exponentially small. Indeed, $Z_-^0\le C e^{-c_6/\eta}$ and
+$l_-\ge c_1\eta$ down to $-S$, after which \eqref{eq:long}
+applies. This proves \eqref{eq:betasm}.
+
+\step{The integral near the turn}
+For \eqref{eq:Msm} we first note that the upper entrance term and
+its first two derivatives are exponentially small in $1/\eps$ and
+that $h\ge\delta$. After subtracting
+the constant on $s\le-S$, the remaining integral divided by $h^{k+1}$
+is exponentially small in $1/\eta$ with both derivatives, by
+\eqref{eq:ratioZ} and the small factor $Z_-^0(s_c)$.
+On the bounded interval the lower variation contributes $O(\eta)$
+with its first two derivatives by the negative initial forcing and
+\eqref{eq:scaledjet}. The only contribution still to be estimated is
+\[
+ \int_0^{\lambda+S} w(d+h(\lambda-t)) Z_+^0(t,\lambda)\dd t .
+\]
+At $\lambda=1$ the limiting upper forcing is
+$p_{\rm lim}(d_{\rm lim})(1-t)^k$. Its integral from zero to $t$ is
+\[
+ \frac{p_{\rm lim}(d_{\rm lim})}{k+1}\big[1-(1-t)^{k+1}\big],
+\]
+positive on $0<t<2$, zero at $2$ and negative for $t>2$. For each fixed
+$0<t<2$, \eqref{eq:fast} gives $Z_+^0\to p_{\rm lim}(d_{\rm lim})$
+with bounded derivatives, using $l_+\ge\int_0^t Q(1-v)\dd v$
+after the initial positive segment. For fixed $t>2$ the variation
+and both derivatives tend to zero. Indeed, at a time sufficiently close
+to two from below, $l_+$ is arbitrarily small by \eqref{eq:fast}.
+The forcing is then strictly negative, so the solution reaches
+$l_+\le C_t\eta$ with a fixed distance still to travel.
+The decay follows from \eqref{eq:scaledjet}. On $t\ge\eta$ the same
+estimate dominates $\eta^i\partial_\lambda^i Z_+^0$ for $i=0,1,2$.
+On $t<\eta$ we use \eqref{eq:initial}. The upper endpoint terms are
+exponentially small by \eqref{eq:long}. Dominated convergence gives the positive
+limit $2w(d_{\rm lim})p_{\rm lim}(d_{\rm lim})$ and the derivative
+bounds in \eqref{eq:Msm}.
+
+\step{Concavity in the entrance coordinate}
+We have $E=M/b_*>0$, $R_*=C_0+E$ and $y_\lambda=hb_*$.
+By \eqref{eq:betasm}--\eqref{eq:Msm},
+\begin{align*}
+ (R_*)_\lambda&=(-\beta+o(|\beta|))E,\\
+ (R_*)_{\lambda\lambda}&=(\beta^2+o(\beta^2))E,\\
+ 2R_*((R_*)_{\lambda\lambda}-\beta(R_*)_\lambda)-3(R_*)_\lambda^2
+ &=\beta^2 E\big((4+o(1))C_0+(1+o(1))E\big)>0 .
+\end{align*}
+The last sign is equivalent to \eqref{eq:concave}. It is uniform
+even if $E$ tends to zero. This completes Lemma~\ref{lem:loc}.
+
+\subsection{Counting and sharpness}\label{sec:ends}
+We complete the proof by controlling the two ends and determining
+which extrema contribute when no running extremum is tied.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+\step{The ends}
+The sign at small $L$ follows uniformly from \eqref{eq:scale}, since
+$P(u)=u^j(c_j+O(u))$ with fixed $j$ and $|c_j|$ bounded away from
+zero. If $L\to\infty$, we replace $u$ by $L s$, the profile by
+$F(Ls)/L^N$, and $\eps$ by $\eps/L^{2N-1}$. This amounts to scaling
+the velocity by $L^{-N}$ in \eqref{eq:branches}. At each amplitude
+we hold the scaling factor fixed during differentiation, so the sign
+is unchanged. The limiting profile is a nonzero monomial. We choose
+its sign so that its derivative at one is negative. Applying the
+regular-point argument of Lemma~\ref{lem:loc} near the rescaled turn
+at one gives $R_*=K(c)-1+o(1)$. On $[0,c]$ the lower velocity is at least
+the scaled difference $F_{\rm sc}(s)-F_{\rm sc}(1)$, uniformly
+positive there. Hence $\mathcal L_-\to K(c)$ and $D>0$.
+The rescaling uses only local regularity at one and the positive
+difference on $[0,c]$. Since $\eps/L^{2N-1}\to0$ also at fixed
+$\eps>0$, both endpoint signs hold uniformly at fixed $\eps$ on
+compact families with fixed degree and order of $P$ at zero,
+even when positive roots coalesce.
+
+\step{Multiplicity}
+Thus along the original sequences all zeros lie in a common compact
+subinterval of $(0,\infty)$, and analyticity gives finiteness for each
+system. By Lemma~\ref{lem:loc} and \eqref{eq:concavecomparison},
+any sequence of zeros with nonpositive derivative of $D$ has a
+subsequence associated with an odd-order root. If $m+1$ such zeros
+existed along a sequence of systems, we could pass to a common
+subsequence for their ordered amplitudes. Two would approach the same
+ordered root, contrary to the comparison in Section~\ref{sec:local}.
+At any nonsimple zero the negative second derivative in
+\eqref{eq:concavecomparison} gives order two. This proves the uniform
+restrictions by contradiction.
+
+Since the signs at both ends are positive, there are as many simple
+upward crossings as simple downward crossings. Counting a double
+zero once in each direction gives at most $2m$ in total.
+
+\step{Strict records}
+Fix a regular point $L_0$ with $P(L_0)<0$. If
+$F(L_0)<F(u)$ for $0\le u<L_0$, choose $c<L_0$ sufficiently close.
+The preceding argument gives $\mathcal L_-\to K(c)$ and $D(L_0)>0$.
+If some $v<c$ has $F(v)<F(L_0)$, then
+$f(c)\to F(c)-F(L_0)$ by \eqref{eq:fast}.
+Integrating the lower velocity equation down to $v$ and using
+$f(v)>0$ shows that $\int_v^c\eps/f$ has positive lower limit.
+Cauchy--Schwarz implies
+\[
+ \int_v^c\eps/f^2\ge\frac{(\int_v^c\eps/f)^2}{\eps(c-v)}
+              \longrightarrow\infty .
+\]
+Thus $\mathcal L_-\le K(c)Y(0)/Y(c)\to0$, where the limit refers to
+the upper bound. Hence $D(L_0)<0$. We reverse the sign of the profile
+when $P(L_0)>0$.
+
+For a strict record minimum at $d$, choose fixed regular points
+$L_-<d<L_+$ sufficiently close to $d$. Then $F(L_-)<F(u)$ for all
+$0\le u<L_-$, by strictness on a compact interval away from $d$
+and monotonicity near $d$. Hence $D(L_-)>0$ for small $\eps$.
+Choose $v<d$ with $F(v)>F(L_+)$ and apply the second test to $-F$
+at $L_+$ to get $D(L_+)<0$. The intervening downward crossing
+approaches $d$ by Lemma~\ref{lem:loc}, since this neighborhood
+contains no other root. It is simple and unique by the multiplicity
+argument. The same reasoning applies to record maxima upon reversing
+the sign.
+
+Suppose an earlier value lies below a minimum at $d$. Choose
+$v<c<d$ with $F(v)<F(d)$ and $c$ close to $d$. For $L\to d$ we still have
+$f(c)\to F(c)-F(d)$. Indeed the segment from $L$ to $d$ when $L>d$
+ends with speed $O(|L-d|^{k+1}+\sqrt{\eps|L-d|})$, and on the
+remaining interval $-P\ge0$. Its integral bounds the speed increment
+from below, and adding the unforced square-root increment bounds
+it from above. For $L<d$ apply this directly from $L$.
+The same Cauchy--Schwarz argument gives $\mathcal L_-\le o(1)$,
+whereas $R_*\ge C_0$ in the only case allowing nonpositive slope.
+Thus no zero with $D_L\le0$ can approach such a minimum. The sign reversal treats
+maxima. With no ties at a running extreme, this accounts for every
+possible nonpositive slope and proves the exact count.
+
+\step{Attainment}
+Starting with $P=1$, we multiply successively by $1-u/R$, choosing $R$
+sufficiently large at each step. On every fixed interval used earlier
+the new primitive converges uniformly to the old one.
+The old critical points are unchanged and their strict record
+inequalities persist by comparison of their finitely many heights.
+If the old leading term is $a_j u^j$, the new extremal value is
+\[
+ \int_0^R P(u)(1-u/R)\dd u
+    =\frac{a_jR^{j+1}}{(j+1)(j+2)}+O(R^j).
+\]
+It extends the range of the earlier values in the required direction.
+After $N-1$ steps all $N-1$ positive roots are simple and all extrema
+are strict records. This proves attainment.
+\end{proof}

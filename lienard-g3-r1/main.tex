@@ -1,0 +1,69 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{15445A}
+\definecolor{accent}{HTML}{9B421F}
+\definecolor{sea}{HTML}{00736C}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Sharp bounds for critical periods of classical Lienard centers},pdfauthor={Haibo Lu}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{tex/mathtext}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Li}{Li\'enard}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Sf}{\mathfrak S}
+\newcommand{\Qf}{\mathcal Q}
+\newcommand{\wgt}{\omega}
+\newcommand{\en}{\mathcal R}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\E}{\mathcal E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\limn}{\lim_{n\to\infty}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title[Critical periods of classical Li\'enard centers]{Sharp bounds for critical periods of classical Li\'enard centers}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\date{December 23, 2026}
+\subjclass[2020]{Primary 34C25, 34C07. Secondary 34E17, 65G30}
+\keywords{Period function, \Li\ center, critical period, turning point, singular perturbation, interval arithmetic}
+\begin{document}
+\input{tex/intro}
+\input{tex/geometry}
+\input{tex/small}
+\input{tex/quartic}
+\input{tex/reduction}
+\input{tex/entrance}
+\input{tex/lower}
+\input{tex/upper}
+\input{tex/outer}
+\input{tex/certificates}
+\input{tex/phase}
+\input{tex/scope}
+\appendix
+\input{tex/support}
+\input{tex/legacy}
+\input{tex/lowermove}
+\input{tex/final}
+\end{document}

@@ -1,0 +1,231 @@
+\section{Enclosing the section data}\label{sec:cert}
+In Lemmas~\ref{lem:negcert}, \ref{lem:left} and~\ref{lem:poscert}
+we use the same flow calculation for different positions of the axis.
+On each outer box we first enclose the flow to a fixed section. We
+then vary the weights, enclosing each weight over a whole integration step.
+
+\subsection{Regularization and differentiation}
+The choice of test determines the origin of the local coordinate $w$
+and the section $w_{\rm cut}$. In these coordinates $P(w)=\eta w+h w^2$,
+$h=1/H$. With turn $x$ and $T_0=x-w_{\rm cut}$ the choices are
+\[
+\begin{array}{lccccc}
+ &w&\eta&x&w_{\rm cut}&T_0\\ \hline
+ \text{Lemma~\ref{lem:left}} &v&-1&r&-c&r+c\\
+ \text{Lemmas~\ref{lem:negcert}, \ref{lem:poscert}}
+     &v-H&1&\lambda&-H&\lambda+H
+\end{array}
+\]
+Set $C=\sqrt{2T_0}$,
+$t=T_0 q^2$, $0\le q\le1$, and $w=x-t$.
+For one sign $\sigma=\pm1$ define
+\[
+ j=CqF,\quad Z=e^m/(Cq),\quad k=\sigma C,\quad
+ V_0=F_x/(kq),\quad H_0=F_{xx}/(kq).
+\]
+Here we differentiate in $x$ at fixed $t$, using $T_0$ only as a
+numerical scale. We recover the derivative at a fixed spatial
+section below. With primes for $q$ derivatives and $p=P(w)$, we get
+\begin{equation}\label{eq:field}
+ \begin{aligned}
+ qF'&=1/F-F+kqp,& qm'&=1-F^{-2},\\
+ qV_0'&=P'(w)-(2+F^{-2})V_0,& m_x'&=2kV_0/F^3,\\
+ qH_0'&=2h+2kqV_0^2/F^3-(2+F^{-2})H_0,&
+ m_{xx}'&=2kH_0/F^3-6k^2qV_0^2/F^4.
+ \end{aligned}
+\end{equation}
+The equations follow by substitution and two differentiations of
+the first row. The initial values of $F,V_0,H_0$ are
+$1,P'(x)/3,2h/3$, while $m,m_x,m_{xx}$ start at zero.
+On the initial step use $D_0=(F-1)/(kq)$, satisfying
+$qD_0'=p-(2+1/F)D_0$ with initial value $P(x)/3$, and
+$m'=k D_0(1/F+1/F^2)$. For the cut at $-H$, $hT_0=1+hx$, so the checker
+intersects the quadratic evaluation with $P(w)=w(1+hx)(1-q^2)$.
+For a general right cut at $-c$, as in Section~\ref{sec:wide},
+the factorization is $P(w)=w[1+hx-h(x+c)q^2]$. In the three contact tests $|p|\le20$, $T_0\le52$ on
+the portions propagated. In the left chart $-8\le w\le8$ and
+in the right chart $-H\le w\le4$. Thus $m\le7$ follows from
+$Z\le20+1/\sqrt{2t}$.
+
+At fixed spatial position write $\beta=Z_x/Z$ and
+$\dot\beta=\partial_x\beta$. Since $dt/dx=1$ at that position,
+\begin{equation}\label{eq:fixed}
+ \beta=m_x-1/j^2,\qquad
+ \dot\beta=m_{xx}+2(kCq^2 V_0+Z)/j^3,\qquad
+ \Sf[Z]=\dot\beta-\beta^2/2 .
+\end{equation}
+For $q\ge1/2$ the checker also uses
+$\beta_t=2Z/j^3$ and $\dot\beta_t=2Z(\beta-3Z/j)/j^3$
+along successive fixed sections. These follow by differentiating
+$Z_t=-Z/j^2$ with respect to the turn at fixed spatial argument.
+
+\subsection{A second expression for the derivatives}
+For quadratic $P$ we can also compute the derivatives from the scalar
+equation for the orbit. Denote $P(x)$ by $p_0$. Then
+\begin{equation}\label{eq:schwform}
+\begin{aligned}
+ \beta={}&-p_0^2+\sigma\int_0^t P'(x-s)Z(s)\dd s
+             +(\sigma p-1/j)Z,\\
+ \Sf[Z]={}&-\tfrac12p_0^4-3p_0P'(x)+
+                   2\sigma h\int_0^t j(s)Z(s)^2\dd s\\
+ &+\big(\tfrac12p^2-\sigma p/j+3/(2j^2)+\sigma jP'(w)\big)Z^2 .
+\end{aligned}
+\end{equation}
+To verify these identities, let $A'=P$ and consider the scalar
+equation $v_Y=A(v)-Y$ with $v(A(x),x)=x$.
+Put $M=v_x$ at fixed $Y$. Then $M_Y=PM$ and at $Y=A(x)$
+\[
+ M=1,\quad M_x=-p_0^2,\quad M_{xx}=p_0^4-3p_0P'(x).
+\]
+These values follow by differentiating the identity at $A(x)$ three
+times. Moreover $(M_x/M)_Y=P'M$ and
+$(\Sf[M])_Y=2hM^2$. For the fixed section $v(e(x),x)=w$ let
+$W_0=A(w)-e=-\sigma j$. We have $M=-W_0e'$, $v_{YY}=PW_0-1$.
+Two further derivatives of the section equation give
+\begin{align*}
+ e''/e'&=M_x/M+(P+1/W_0)e',\\
+ e'''/e'-\tfrac32(e''/e')^2
+   &=\Sf[M]+(P^2/2+P/W_0+3/(2W_0^2)-W_0 P')(e')^2.
+\end{align*}
+Using $e'=\sigma Z$, $M=jZ$ and $dY=\sigma\dd t/j$ gives
+\eqref{eq:schwform}. The two integration measures in the $q$ coordinate
+are $Z\dd t=C e^m\dd q$ and $jZ^2\dd t=C F e^{2m}\dd q$.
+The last integral in \eqref{eq:schwform} accounts for the cubic
+primitive. A fractional linear transfer would omit this source.
+
+\subsection{Integration before the section}\label{sec:jump}
+To differentiate the integral before the section we use a different
+coordinate on each of two subintervals. Let $\nu=1/d$,
+$\wgt=(1+\nu(T_0-t))^{-3/2}$ and $Q=\nu/(1+\nu(T_0-t))$.
+Up to $t_*=T_0/4$ we differentiate \eqref{eq:prefix} at fixed $t$,
+then at fixed $w$. The spatial position of $t_*$ stays fixed. Thus the upper limit of the
+first integral has derivative one. For each branch the integrands
+for $V,W$ are $\wgt Z$ times
+\[
+ \begin{array}{c|cc}
+   &V&W\\ \hline
+  t<t_* & m_x-3Q/2 & m_x^2+m_{xx}-3Qm_x+15Q^2/4\\
+  t>t_* & \beta & \beta^2+\dot\beta .
+ \end{array}
+\]
+In addition the moving upper limit contributes $\wgt Z$ to $V$ and
+$\wgt Z(m_x+\beta-3Q/2)$ to $W$, both at $t_*$. This computation
+allows $\nu=0$ by continuity and accounts for the terms labelled
+\file{jump} in \file{short.hpp}.
+
+\subsection{Validated steps}\label{sec:steps}
+The programs use the same scalar enclosure on each dyadic interval
+$[q_0,q_1]$. For $qv'=a-\ell v$, $\ell\ge1$, let
+$\delta=(q_1-q_0)/q_1$ and
+$E(\ell)=[1-(1-\delta)^\ell]/\ell$.
+Starting at either endpoint $v_0$ of the input interval, we use
+variation of constants to enclose the increment in
+$(a-v_0 \ell)E(\ell)$, with source and coefficient intervals taken
+over the whole step. Indeed, the kernel is positive and its integral
+lies between the values of $E$ at the extreme coefficients.
+Order preservation allows one to use the lower starting value for
+the lower result and the upper one for the upper result. The hull
+with the starting enclosure bounds intermediate values by the same
+comparison, since the maximum possible kernel integral increases with
+the terminal argument. At the singular origin $E=1/\ell$.
+Bernoulli's inequality gives
+\[
+ \frac{\delta}{1+(\ell-1)\delta}\le E(\ell)\le\min(\delta,1/\ell).
+\]
+When $\ell\delta<0.4$, $\delta<0.4$, intersect with the integral Taylor
+bound
+\[
+ E(\ell)\in\delta\left(1-\tfrac12(\ell-1)\delta+
+ \tfrac16(\ell-1)(\ell-2)\delta^2
+ [\max(0,1-\ell\delta),(1-\delta)^{-2}]\right).
+\]
+This uses the range of $(1-\theta)^{\ell-3}$ for $0\le\theta\le\delta$.
+For $F$ the signed factor $k=\sigma C$ in \eqref{eq:field} occurs
+in the forcing. We enclose the positive equilibrium of $1/F-F+kqp=0$
+over the forcing interval and take the hull with each starting value
+$F_0$. Subtracting $F_0$ gives the linear coefficient $1+1/(F_0F)$,
+so the enclosure requires no implicit interval iteration.
+The nonsingular equations and integrals use ranges on each entire step.
+At $q=0$ the bounded solution of the linear equation is understood by
+passing to the limit in the integral formula.
+
+\subsection{Outer and inner subdivisions}
+In the right chart we initially divide $\lambda$ into intervals of
+length $1/2$ and take $H\in[99/16,48]$. The upper test uses 24 such
+intervals and the lower test 82. In the left chart we subdivide the
+rows of Lemma~\ref{lem:left} in $r$ in increments of $1/2$ with a
+possible shortened last interval. In each tree the letters
+\file{x}, \file{h} require subdivision in the turn coordinate or $H$
+at the common midpoint. A digit $j$ requests a proof on the whole box
+using $64\cdot2^j$ equal steps in $q$.
+
+We use one weight interval per step. On a step $J$ of width
+$\Delta q$ we enclose each unweighted contribution by multiplying
+the range of its density by $\Delta q$. We may add the two signs
+at the same $q$. We apply the enclosures of $\omega,Q$ for $q\in J$
+to these contributions, including the derivative factors, before
+summing over steps. Thus for a signed density $F$ we use
+$\sum_J \Delta q\,\omega(J)F(J)$.
+Multiplying an integral accumulated over several cells by the range
+of a weight on their union would require extra control of cancellation.
+The trees specify subdivisions and mesh sizes. The checker recomputes
+each sign.
+
+In the two right-root tests let $b_{\min}$ be the larger of the
+lower endpoint of $H/9$ and the first applicable entry of the table
+\[
+ \begin{array}{c|rrrrrr}
+  H_{\rm high}\text{ at most}&7.5&10&13&16&18&48\\\hline
+  \text{lower bound}&4&29/8&25/8&5/2&2&1 .
+ \end{array}
+\]
+Here $H_{\rm high}$ is the upper endpoint of the box. The bounds
+follow from concavity of $B_0 H^{2/5}-H/2$ and $b>2$ on
+\eqref{eq:window}. Write $\sup$ for an upper interval endpoint in
+the following list of inner subdivisions.
+
+\begin{itemize}
+\item In Lemma~\ref{lem:negcert} we bisect
+$b\in[b_{\min},\sup(H/2+13/H)]$ to depth at most seven. Before
+propagation and on each subinterval we test the necessary conditions
+$r>0$, $r>3b/13$, $2r+b>H$, \eqref{eq:yarea} and, for $r\le H$,
+$q(r)<8$. A failed condition excludes the box.
+The remaining tests use \eqref{eq:lowerconstraint} and
+\eqref{eq:negtest}.
+\item In Lemma~\ref{lem:poscert} the initial exclusions are $r\le4$,
+$r+b/2\le H/4$ or $r\le H$ with $q(r)\ge4$. For this preliminary
+test the upper endpoint $\sup(20(5+H))$ of the finite range suffices
+since $r\le H+4$ and at this endpoint $r+b/2>H/4$ for $r>4$.
+We check (2) in one interval $1/b\in[0,\sup(1/(20n))]$, $n=1+r$.
+For (1) we bisect $[b_{\min},\sup(20n)]$ in $b$ to depth at most
+ten, repeating the geometric exclusions on each subinterval.
+\item In Lemma~\ref{lem:left} we first restrict the turns as in
+its proof. Let $M$ denote the last entry of the applicable row.
+For $c=0$ the endpoint comparison covers $2\le b\le M$ directly.
+For $c>0$ we check $m^2>6/c$ and $L_0>0$ first, then bisect
+$1/(b-c)\in[0,M]$ to depth at most eleven for \eqref{eq:leftcheck}.
+\end{itemize}
+Each split of an undecided interval covers both closed halves.
+The leaf totals count outer boxes, including exclusions. The three
+checkers in \file{proof/} implement the inner rules for their respective
+trees. Any finer cover with the same enclosures and strict tests
+also suffices for the proof.
+
+\subsection{Arithmetic assumptions}\label{sec:round}
+The checkers require IEEE binary64 operations with gradual underflow,
+correctly rounded square root, active assertions, no reassociation and
+no fused multiply-add contraction. The standard implementation widens
+each endpoint by one representable number after rounding to nearest.
+A second implementation sets upward rounding and computes lower
+bounds by negation, with a downward adjustment for square roots.
+The scalar exponential for $|x|\le128$ encloses the degree-nine
+Taylor polynomial at $x/1024$, adds an interval of radius
+$5\cdot10^{-16}$ and squares ten times. The Taylor remainder is at most
+$e^{1/8}8^{-10}/10!$.
+For $x\le-128$ it suffices to use $[0,2^{-128}]$.
+Invalid operations, division by zero, overflow, unfinished trees,
+unproved leaves and disjoint enclosures of the same quantity known
+to exist cause failure. If necessary conditions for a contact give
+disjoint ranges, they rule out that contact. Both
+\file{bash rerun.sh standard} and \file{bash rerun.sh directed}
+replay the three tests with the same proof and subdivision.

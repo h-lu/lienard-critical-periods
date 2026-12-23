@@ -1,0 +1,34 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.178cm,y=4.9cm,font=\small,>=Latex]
+\pgfmathsetmacro{\Ho}{3^(5/3)}
+\pgfmathsetmacro{\Hc}{(2^(9/5)*18/11)^(5/3)}
+\fill[ink!7] (0,0) rectangle (59,1);
+\fill[sea!12] (\Ho,.1) -- plot[domain=\Ho:\Hc,samples=80]
+  (\x,{1-1/(0.5+2^(9/5)*\x^(-.6))}) -- (\Hc,.1) -- cycle;
+\fill[accent!10] (\Ho,1) -- (\Ho,{1-1/(.5+2^(9/5)*\Ho^(-.6))})
+  -- plot[domain=\Ho:\Hc,samples=80]
+  (\x,{1-1/(.5+2^(9/5)*\x^(-.6))}) -- (48,.1) -- (48,1) -- cycle;
+\draw[ink,line width=.65pt,dashed] (0,1) -- (59,1);
+\draw[ink,line width=.65pt] (0,.1) -- (59,.1);
+\draw[ink,densely dashed] (\Ho,.1) -- (\Ho,1) (48,.1) -- (48,1);
+\draw[accent,very thick] plot[domain=\Ho:\Hc,samples=80]
+ (\x,{1-1/(.5+2^(9/5)*\x^(-.6))});
+\draw[->] (0,0) -- (61,0) node[right] {$H$};
+\draw[->] (0,0) -- (0,1.12) node[above] {$\vartheta$};
+\foreach \xx/\lab in {0/0,\Ho/3^{5/3},48/48}
+ {\draw (\xx,0) -- ++(0,-.015) node[below] {$\lab$};}
+\foreach \y/\lab in {.1/{1/10},1/1}
+ {\draw (0,\y) -- ++(-.45,0) node[left] {$\lab$};}
+\node[rotate=90] at (3.1,.56) {Close roots};
+\node at (53.5,.58) {Large};
+\node at (53.5,.49) {separation};
+\node[accent] at (27,.69) {Theorem~\ref{thm:fold}};
+\node at (27,.57) {$D_bD_{rr}>0$ at $D=D_r=0$};
+\draw[->,ink,thick] (32,.19) -- (32,.45) node[midway,right] {increasing $b$};
+\node at (33,.05) {\footnotesize Four simple zeros};
+\draw[sea,->] (16,.37) node[above right] {$\rho=32$} -- (11,{1-1/(.5+2^(9/5)*11^(-.6))});
+\end{tikzpicture}
+\caption{Parameter ranges for two positive roots. The right strip
+extends to $H=\infty$.}\label{fig:partition}
+\end{figure}

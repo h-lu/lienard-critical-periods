@@ -1,0 +1,687 @@
+\section{Proof of the boundary estimates}\label{app:legacy}
+We prove Proposition~\ref{prop:boundary}. In Sections~\ref{sec:dir}--\ref{sec:finite}
+we combine crossing directions, separating signs and continuation of
+double zeros to prove (1). For (2) we treat close roots in
+Section~\ref{sec:axis}. The argument for widely separated roots needs
+(3), which we prove in Section~\ref{sec:int} before completing (2)
+in Sections~\ref{sec:wide}--\ref{sec:match}.
+
+We denote the companion collections \file{prior/sextic-round}
+and \file{prior/analytic-round} by S and A, respectively.
+The tests from S use its own \file{verify.sh}. For the material
+from A the proofs below use \file{boundary.sh}, the checkers
+in \file{proof/boundary} and the section trees specified below.
+
+\subsection{One-turn direction tests}\label{sec:dir}
+\noindent\textbf{(1)} We rescale the turn under
+consideration to $L=1$, holding the resulting polynomial fixed
+during differentiation. Write $P(1-t)=k p(t)$, $k>0$, allowing
+an overall change of sign. For each of the closed sets U, D, L, R,
+the last column gives the sign of $D'$ at \emph{every} zero of $D$.
+\begin{equation}\label{eq:four}
+\begin{array}{ccccc}
+ &p(t)&s&h&\sgn D'\\ \hline
+ {\rm U}&(s-t)(1-ht)&[3/16,1]&[-1,9/8]&+\\
+ {\rm D}&(s-t)(1-ht)&[-3,3/16]&[-5/32,5/4]&-\\
+ {\rm L}&s-t-ht^2&[-2,1/4]&[0,1/2]&-\\
+ {\rm R}&s-t+ht^2&[5/64,1/2]&[1/2,1]&+
+\end{array}
+\end{equation}
+The finite tests below cover $0\le\sqrt2 k\le 1024,65536,65536,4096$,
+respectively. We first prove the estimates at the unbounded ends.
+
+\step{Fixed-section identities}
+At $0<c<1$ put $\tau=1-c$, $W(t)=1/(2(1-t)^{3/2})$.
+Use $Z=X,Y$ with $j=a,f$. For the associated entrance function
+$\mathcal L$ in \eqref{eq:entr}, if $1/j\le M$ along the remaining
+interval, then
+\begin{align}
+ &-2M\le\mathcal L\le K(c),\qquad
+ g(0)\le2M,\qquad g(0)\mathcal L\le\mathcal L'\le4M^2,\notag\\
+ &\mathcal L\ge K(c)-2\sqrt c\,M^2,\qquad
+ \mathcal L'\le4\sqrt c\,M^3.\label{eq:lrough}
+\end{align}
+Here $g=(\log j_y)_y$ in the spatial coordinate. The density
+$(j_y)_u=j_y/j^2$ has mass at most one and is bounded by $M^2$.
+Against $K$ its integral is at most $M^2\int_0^{1/M^2}K=2M$.
+For the upper bounds we differentiate the integral and use $g\ge0$.
+The lower derivative bound follows from the proof of
+Lemma~\ref{lem:convex} even when $\mathcal L\le0$.
+In addition, by \eqref{eq:holder}, for $0<l=\sqrt c\,\mathcal L<1$,
+\begin{equation}\label{eq:holderold}
+                  c\mathcal L'\ge\sqrt2 l^{5/8}(1-l)^{3/2}.
+\end{equation}
+Let $q=\partial_L j|_t$, $U_Z=\partial_L\log Z|_t$. In this subsection
+a subscript $c$ denotes evaluation at $\tau$.
+Then $q_t=\sigma P'(1-t)-q/j^2$, $q(0)=0$, and
+$U_Z=\int_0^t 2q/j^3$. Define
+\[
+ N_Z=\int_0^\tau W Z,\quad N=N_X+N_Y,\quad
+ \beta_Z=U_Z(\tau)-1/j_c^2 .
+\]
+By differentiating \eqref{eq:shortD} with $c$ fixed we obtain
+\begin{align}
+ D&=X_c\mathcal L_+ +Y_c\mathcal L_- -N,\notag\\
+ N'&=W(\tau)(X_c+Y_c)+
+        \sum_Z\int_0^\tau W Z\left(U_Z-\frac3{2(1-t)}\right).\label{eq:oldN}
+\end{align}
+At $D=0$, choosing $H_1$ equal to one variation and $O$ to the other,
+\begin{equation}\label{eq:odir}
+ D'=H_{1,c}^2\mathcal L_{H_1}'+O_c^2\mathcal L_O'
+    +(\beta_O-\beta_{H_1})O_c\mathcal L_O+\beta_{H_1}N-N'.
+\end{equation}
+If $P'(1-t)\ge0$ up to $\tau$, $U_X$ increases from zero
+and $U_Y$ decreases from zero. Therefore
+\[
+ \beta_X N-N'\ge-W(\tau)(X_c+Y_c)+(3/2-1/a_c^2)N .
+\]
+In each row $|P|,|P'|\le8k$. For $k\ge512$ we have $|q|\le8kt$
+and $j\ge\min(\sqrt t/2,1/(16k))$ by comparison.
+Hence $|U_Z|\le4\cdot10^4 k^4$ and $|\beta_Z|\le5\cdot10^4 k^4$
+at the sections used below. If $O_c\le k^{-24}$, the explicit terms
+containing this factor in $D$ and \eqref{eq:odir} together have
+absolute value less than $k^{-10}$ by \eqref{eq:lrough} with $M=16k$.
+We retain both variations inside $N,N'$.
+
+\step{Upward directions}
+For U and R choose respectively
+\[
+ (k_{\min},\tau,m)=(512,1/16,.11),\qquad (2048,1/32,3/64).
+\]
+On $[0,\tau]$, $s\ge p\ge .6s\ge m$ and $P'\ge0$. Hence
+$f\le1/(mk)$ and integrating the variation from $(mk)^{-2}$
+gives
+\[
+ Y_c\le k\exp(1-m^2 k^2\tau)<k^{-24},\quad
+ a_c\ge mk\tau,\quad X_c=a_t(\tau)+q_+(\tau)\ge .6ks .
+\]
+By monotonicity and comparison with constant forcing,
+\[
+ (K(c)-1)X_c\le N\le W(\tau)(ks\tau+2\sqrt{2\tau}).
+\]
+At a zero it follows that $\sqrt c\,\mathcal L_+$ belongs to
+$(.03,.08)$ in U and $(.014,.05)$ in R.
+Equation~\eqref{eq:holderold} gives $\mathcal L_+'>.12,.08$,
+respectively, and $D'\ge X_c^2\mathcal L_+'-W(\tau)(X_c+Y_c)-k^{-10}>0$.
+
+\step{Downward directions for $s\le0$}
+For D and L take $k\ge32768$, $\tau=3/5$, $\delta=k^{-2/3}\le1/1024$
+and $m=-s$. On $[0,\tau]$, $-p\ge(m+t)/4$, so
+$Y\ge1/\sqrt{2t}$ and $f\ge kt^2/8$. On $[\tau,1]$,
+\[
+ f(t)\ge k\int_0^t(m+v)(1-5v/4)\dd v\ge k/25
+\]
+by the two endpoints. On $[1/4,1/2]$, $p\le-3/32$ and
+$a(1/4)\le1$, so $a\le32/k$ by $t=.3$ and up to $\tau$.
+This gives $X_c\le2e^{-.2k^2/1024}<k^{-24}$ and
+$N_X\le W(\tau)\sqrt{2\tau}<2.2$.
+At $d=4\delta$ we compare $Y$ with the variation for constant forcing
+$km/4$. The integral of $1/f^2$ from $d$ to $\tau$ is at most
+$64/(3k^2 d^3)=1/3$. Thus $Y_c\ge\max(.17km,.24k^{1/3})$.
+In
+\[
+ N_Y=(K(c)-1)Y_c+\int_0^\tau(K(1-t)-1)(-Y_t)\dd t
+\]
+use $K(1-t)-1\le t$. Up to $d$ the error is at most
+$\int_0^d Y\le1.16k(m+d)d+\sqrt{2d}<.3Y_c$,
+since $-p\le1.16(m+t)$ there. From $d$ on it is at most
+$e^{1/3}Y_c\,32/(k^2d^2)<.01Y_c$. Equations~\eqref{eq:lrough}
+and~\eqref{eq:oldN} give $D>.6Y_c-2.2-k^{-10}>0$.
+
+\step{Downward directions for $s>0$}
+We retain $k,\tau,\delta$ and let $r$ be the first root of $p$.
+It equals $s$ in D and satisfies $r+hr^2=s$ in L.
+We take $t_0=2/5+s/2$ in D and $.55$ in L, with $t_1=t_0-1/40$.
+Then $P'(1-t)\ge0$ up to $t_0$ and $\int_0^{t_1}p<0$.
+In D the last expression is
+$st_1-(1+hs)t_1^2/2+ht_1^3/3$. At both endpoints of the $h$
+interval it increases with $s$ and is negative even at $3/16$.
+In L use $t_1/4-t_1^2/2$. As $p$ changes sign only once up to $t_1$,
+$a(t_1)\le\sqrt{2t_1}$. Indeed $\sqrt{2t}+k\max_{0\le v\le t}
+\int_v^t p$ is a supersolution. On $[t_1,\tau]$ one has $-p\ge.07$.
+While $a\ge32/k$, $a_t\le-.038 k$. By $t_1+.005$ we obtain
+$a\le32/k$, whence $X\le9k\exp(-.02 k^2/1024)< k^{-24}$ from
+$t_0$ to $\tau$. In particular $\int_0^\tau W X U_X\ge-k^{-10}$.
+
+We have $f\ge .01k$ on $[t_0,1]$. In D the minimum of
+$k\int_s^t (v-s)(1-5v/4)\dd v$ occurs at an endpoint.
+In L we use $k(t-r)^2/2$. Consequently the oscillation of $U_Y$
+from $t_0$ to $\tau$ is at most $16\cdot10^6/k^2<.2$. Before that
+it decreases. For $v=-q_-$, $v'=P'(1-t)-v/f^2$. Up to $\delta$ we have
+$f\le\sqrt{2t}+.58kt^2\le2\sqrt t$. There $P'/k$ has minimum
+$m_0\ge.96$ and oscillation at most $2.5\delta$. It follows that
+$v(\delta)\le.8(m_0+2.5\delta)k\delta$ by the coefficient $1/(4t)$,
+and $\int_0^\delta v/f^2\ge.18k\delta$. Multiplying the integrand by
+$2/f\ge1/\sqrt\delta$ proves
+\[
+ U_Y(t)\ge U_Y(\tau)-.2\quad(0\le t\le\tau),\qquad
+ U_Y(\tau)\le-.17 k^{2/3}.
+\]
+
+\step{Comparison at a zero}
+At $D=0$ we claim $N\le30N_X$. First, $N_X\ge\sqrt{2r}/2$ by
+positivity of $p$ up to its first root. We also have $N_X\ge .38 k^{-1/3}$. Indeed for
+$t\le\delta/2$ we have $a\ge\sqrt{2t}-.58kt^2$ by subtracting the
+unforced solution. Use $(1-x)^{-2}\le1+4x$ for
+$x=.58kt^{3/2}/\sqrt2<.15$. The integral of
+$(1/a^2-1/(2t))_+$ there is less than $.2$, so $X\ge.8/\sqrt{2t}$.
+
+Split $N_Y$ at $d=r+4\delta$. If $r\ge\delta$,
+$\int_0^d Y\le\sqrt{2r}+4\delta/\sqrt{2r}$ and $W(d)<.8$,
+giving at most $4.8N_X$ up to $d$. Otherwise use
+$Y\le1/\sqrt{2t}+1.16k(t-r)_+$ up to $r+\delta$, then
+$Y\le1.87 k^{1/3}$. This gives at most
+$.51(2+.58+3\cdot1.87)k^{-1/3}\le11 N_X$.
+For $d\le t\le\tau$ we have $f\ge k(t-r)^2/8$, so
+$Y\le e^{1/3}Y_c$. At a zero,
+\[
+ Y_c\le\frac{N+k^{-10}}{K(c)-2\sqrt c/(.01k)^2}<.64N .
+\]
+The last part thus contributes at most $(K(c)-1)e^{1/3}Y_c<.53N$.
+This proves the claim. Finally
+\[
+ \beta_Y N-N'\le3.75N+.2N_Y-.17 k^{2/3}N_X+k^{-10},
+\]
+\[
+ Y_c^2\mathcal L_-'\le .64N\cdot9k\cdot4/(.01k)^3<.03N .
+\]
+Equation~\eqref{eq:odir} with $H_1=Y$ gives $D'<0$, completing the
+unbounded parts of \eqref{eq:four}.
+
+
+\subsection{Proofs on the finite intervals in the four rows}\label{sec:rows}
+To complete \eqref{eq:four} we use the regularization
+\eqref{eq:Icompact}--\eqref{eq:qpair}, now taking
+\[
+ C p=\sqrt{2L}P(L(1-r^2)),\quad
+ Cq=\dot{(Cp)},\qquad Cq_2=\ddot{(Cp)} .
+\]
+The factor $C$ outside the differentiated expressions is frozen at
+the test point. In the four rows $C=\sqrt2 k$ and the argument of
+the tabulated $p$ is $r^2$. Then $q=p/2-(1-r^2)p'(r^2)$,
+where $p'$ denotes differentiation in the table argument.
+The formula for $\mathcal I=LT'(L)$ and its divided version apply
+unchanged. We use the sharper bound on the partial integral containing
+$\dot g$ only after checking $P'\ge0$ throughout the preceding
+interval. In S the mesh uses
+$r=1-x^2$, where $x=1-2\xi^2$ on $0\le\xi\le1/2$ and
+$x=1-\xi$ on $1/2\le\xi\le1$, $\xi=i/(64\cdot2^j)$, $0\le j\le6$.
+Sections~\ref{sec:steps} and~\ref{sec:round} give the scalar
+enclosures and arithmetic assumptions. The cap
+$\log g\le24$ used in S follows from $g\le1+8\cdot65536$ by
+constant comparison. The same cap applies in the subsequent
+finite strength tests since $C\le8192$, $|p|\le10$.
+For stability, some boxes away from zero are evaluated with the
+divided formulas as well. Either representation gives the same
+strict tests after multiplication by a positive constant.
+
+There is also an early stopping test at any interior mesh value $R$.
+Let $c=1-R^2$, $\widehat Z=g(R)/R=\sqrt2 Z_c$ and
+$A_\Sigma=\sum\int_0^R (1-r^2)^{-3/2}g\dd r$.
+The chain rule at $L=1$ gives
+\begin{align*}
+ \beta_Z&=\dot{(\log g)}(R)-\tfrac12-c/(2R^2 F(R)^2),\\
+ \sqrt2(\beta_{H_1}N-N')&=(1+\beta_{H_1})A_\Sigma-\dot A_\Sigma
+                  -\tfrac12 K(c)(\widehat X+\widehat Y).
+\end{align*}
+Indeed, for variable $L$ the integral $N$ equals $A_\Sigma/(\sqrt2 L)$
+with upper endpoint $\sqrt{1-c/L}$. At a zero we solve
+$A_\Sigma=\widehat H_1\mathcal L_{H_1}+\widehat O\mathcal L_O$
+for the first entrance function subject to \eqref{eq:lrough}.
+
+For an upward test we take $H_1=X$ and apply \eqref{eq:holderold}
+when admissible. We combine the other two terms in \eqref{eq:odir}
+using $\mathcal L_O'\ge g_O(0)\mathcal L_O$ in entrance notation.
+For a downward test we take $H_1=Y$ and require $c\le1-s$.
+In D, on the remaining interval
+\[
+ f\ge f_c-k(1-s)(h-1)^2/(2h)
+\]
+if $h>1$, by integrating the possible loss from $1/h$ to one.
+For $h\le1$ or in L use $f\ge f_c$. A positive lower bound supplies
+the second line of \eqref{eq:lrough}. These tests can exclude a zero
+by the value or prove the required direction at any zero.
+
+The following table reports the finite cover. Value and slope refer
+to the full integral. The section column uses the stopping test just
+described. The files in S are \file{direction.gz} for the first two
+rows and \file{left.gz}, \file{right.gz} for the others.
+\[
+\begin{array}{crrrr}
+ &\max C&\text{value}&\text{slope}&\text{section}\\ \hline
+ {\rm U}&1024&42275&20635&37279\\
+ {\rm D}&65536&93638&26956&10708\\
+ {\rm L}&65536&28759&15605&4454\\
+ {\rm R}&4096&40159&19121&14439
+\end{array}
+\]
+The cover checker in S rescales the dyadic coordinates to integers
+and recovers midpoint subdivisions of each initial rectangular box.
+The replay uses the differential equations on the full box. In
+particular the domain extends down to zero in the divided formulas.
+This completes \eqref{eq:four}.
+
+\subsection{Applications of the four rows}\label{sec:apply}
+To prove Proposition~\ref{prop:boundary}(1) we first find the crossing
+directions and then the signs between successive ranges. Suppose
+$P=\kappa(u-d)(u+q)$, $d>0$, $q\ge0$, with turn $z$.
+Then $1-s=d/z$, $h=z/(z+q)$. For $1-s\ge4$,
+\eqref{eq:scale} is positive since for the scaled polynomial
+$P(v)=k(v-b_1)(1-h+hv)$, $b_1=1-s$, we have
+\[
+ (P+2vP')/k=(3v-b_1)(1-h+hv)+2hv(v-b_1)\le0 .
+\]
+The other amplitudes lie first in D and then in U, with overlap at
+$z=16d/13$. No zero occurs on the overlap. Thus there are at most two.
+
+\step{Two separated roots}
+Suppose $P=\kappa(u-d_-)(u-d_+)$ with $0<d_-\le d_+/10$. For
+$z\le d_+/2$ we reverse the sign and take $b_1=d_-/z$,
+$h=-z/(d_+-z)$. For $b_1\ge4$ we have $|h|\le1/39$ and the
+polynomial $(P+2vP')/k$ is bounded above by $3-b_1+2b_1/39<0$.
+In the D range $|h|\le1/(10b_1-1)\le8/57$ and in the U range
+$h\ge-1$. For $z\ge d_+/2$ keep the sign and take $b_1=d_+/z$,
+$h=1/(1-d_-/z)$. Then $b_1\le2$ and $h\le5/4$, with
+$h\le160/147$ in U. The four successive directions are
+$-,+,-,+$, with overlaps at $16d_-/13,d_+/2,16d_+/13$.
+Thus each open interval has at most one zero.
+
+\step{Separating signs}
+To compute the signs let $P=\kappa(A_1+B_1u+u^2)$. For bounded
+amplitudes the limit as $\kappa\to0$ is
+\begin{equation}\label{eq:weak}
+ \begin{aligned}
+ W(z)&=\lim T'(z)/(4\pi\kappa^2)\\
+ &=A_1^2/24+A_1B_1z/12+(21B_1^2/640+5A_1/64)z^2\\
+ &{}+9B_1z^3/160+165z^4/7168 .
+ \end{aligned}
+\end{equation}
+To derive this limit we set $\psi=xP(x^2/2)$,
+$J=x^{-2}\int_0^x s\psi(s)\dd s$, $V=\dot x+xJ$.
+From $xJ'=\psi-2J$ we get $\dot V=-x(1-J^2)-VJ$.
+The clockwise angular speed in $(x,V)$ is $1-J^2\cos^2\theta$.
+At second order substitute $x=\sqrt{2z}\cos\theta$ on the circle,
+using the average $4^{-j}\binom{2j}{j}$ of $\cos^{2j}\theta$.
+Differentiating the resulting polynomial gives \eqref{eq:weak}.
+Analytic flow and evenness in $\kappa$ justify this limit also
+with fixed-order derivatives on compact subintervals of $z>0$.
+With $d=1,q=0$ the separating value of $W$ is negative.
+With $d_+=1,d_-=1/10$ its three signs are $-,+,-$.
+The separating signs persist by connectedness, since any zero
+on an overlap would have opposite strict directions. Together with
+the endpoint signs of Section~\ref{sec:ends} this gives exactly two
+simple zeros for a unique positive simple root, and four simple
+zeros for $0<d_-\le d_+/10$. When both nonleading
+coefficients of $P$ are nonnegative, use \eqref{eq:scale} directly.
+
+It remains to consider $P=(\rho/\sqrt2)(u^2-2u+\alpha)$, $\alpha>0$.
+For $0<\alpha<1$ we have $d_\pm=1\pm\sqrt{1-\alpha}$, so
+$d_-/d_+\le1/10$ is equivalent to $\alpha\le40/121$.
+For $\alpha\ge9/5$, $5u^2-6u+\alpha\ge0$ and $T'>0$.
+We work on the slightly larger closed range $21/64\le\alpha\le29/16$.
+When $z\le1/2$ we reverse the sign and divide by the positive factor
+$(\rho/\sqrt2)\sqrt z\,2z(1-z)$. This gives row L with
+\[
+       s=(2z-z^2-\alpha)/(2z(1-z)),\qquad h=z/(2(1-z)).
+\]
+If $s<-2$, use $p+2(1-t)(1+2ht)\le s+2<0$ and \eqref{eq:scale}.
+If $s>1/4$, there are two positive roots with $d_-<z<1<d_+$ and
+$r=1-d_-/z$ solves $r+hr^2=s$. Hence $r>3/16$ and row U applies
+with $h$ replaced by $-z/(d_+-z)\ge-1$. For $z\ge2$ keep the sign
+and remove $(\rho/\sqrt2)\sqrt z\,2z(z-1)$. We get row R with
+\[
+ s=(z^2-2z+\alpha)/(2z(z-1)),\qquad h=z/(2(z-1)).
+\]
+Here $21/256\le s<1/2$ by minimizing at $\alpha=21/64,z=2$.
+We have proved $1/2<z<2$ at every multiple zero.
+
+\subsection{The finite strength interval and nonnegative quadratics}\label{sec:finite}
+We locate all double zeros for $0<\rho\le32$ by continuing them
+from zero strength. Write $\mathcal I=zT'(z)$ and use dots for
+$z\partial_z$ at fixed $\rho,\alpha$. With $C^2=\rho^2z$ let
+$\Phi=\mathcal I/C^2$. By \eqref{eq:weak} and evenness, $\Phi$
+extends analytically to $\rho=0$, where $\Phi=2\pi W(z)$ for
+$A_1=\alpha$, $B_1=-2$. The four normalized tests are
+\[
+ \frac{(\mathcal I,\dot{\mathcal I},\mathcal I_\alpha,
+               \ddot{\mathcal I})}{C^2}
+ =\big(\Phi,\ \Phi+z\Phi_z,\ \Phi_\alpha,\
+             \Phi+3z\Phi_z+z^2\Phi_{zz}\big).
+\]
+The right side defines the tests on the zero face. In particular,
+at $\Phi=\Phi_z=0$ the last two entries are $\Phi_\alpha$ and
+$z^2\Phi_{zz}$.
+
+On $[21/64,29/16]\times[1/2,2]$ in $(\alpha,z)$ the certificates
+give, for $0\le\rho\le32$,
+\begin{equation}\label{eq:p3}
+ \Phi=\Phi_z=0\Longrightarrow
+ \begin{cases}
+ \Phi_\alpha<0,\ \Phi_{zz}<0,\ \alpha<7/8,\quad\text{or}\\
+ \Phi_\alpha>0,\ \Phi_{zz}>0,\ \alpha>7/8 .
+ \end{cases}
+\end{equation}
+For $\rho>0$ these are precisely the signs of $\mathcal I_\alpha$
+and $\ddot{\mathcal I}$ at $\mathcal I=\dot{\mathcal I}=0$.
+For $32\le\rho\le4096$, $1\le\alpha\le29/16$, $1/2\le z\le2$,
+the tests exclude $\mathcal I=\dot{\mathcal I}=0$.
+
+\step{Equations for the finite tests}
+We set $x=z(1-r^2)$, $B_1=\sigma C$ in \eqref{eq:qvars}.
+The sources for the equation and its first two derivatives
+with respect to log amplitude are
+\[
+ p=(x-1)^2+\alpha-1,\quad q=\alpha/2+5x^2/2-3x,\quad
+ q_2=\alpha/4+25x^2/4-9x/2.
+\]
+As before, we hold the numerical normalization $C$ fixed and
+differentiate the full forcing. Let
+$v_2=\ddot F/(B_1r)$, $v_\alpha=F_\alpha/(B_1r)$,
+$n_2=\ddot{(\log g)}/B_1$, $n_\alpha=(\log g)_\alpha/B_1$.
+Twice differentiating the equations gives
+\begin{align*}
+ r(v_2)_r&=q_2+2B_1rv^2/F^3-(2+1/F^2)v_2,&
+ (n_2)_r&=2v_2/F^3-6B_1rv^2/F^4,\\
+ r(v_\alpha)_r&=1-(2+1/F^2)v_\alpha,&
+ (n_\alpha)_r&=2v_\alpha/F^3 .
+\end{align*}
+The initial values are $q_2(0)/3,1/3,0,0$ in the order of definition.
+With all outside divisors frozen, take
+$E_2=\dot E_1$, $E_\alpha=\partial_\alpha E$ in \eqref{eq:qpair}.
+They satisfy
+\[
+ r(E_2)_r+4E_2=\tfrac12\sum(v_2m_r+v n_r),\qquad
+ r(E_\alpha)_r+4E_\alpha=\tfrac12\sum v_\alpha m_r .
+\]
+For $\ddot{\mathcal I}/C^2$, apply the product rule to the
+second integrand of \eqref{eq:qpair} using
+\[
+ (\dot u,\dot v,\dot m,\dot n,\dot G,\dot g)
+      =(v,v_2,n,n_2,gn,B_1gn).
+\]
+For $\mathcal I_\alpha/C^2$ use that same integrand with
+$v,n,E_1$ replaced by $v_\alpha,n_\alpha,E_\alpha$.
+As in Section~\ref{sec:rows}, away from $C=0$ one may equivalently
+use the undivided tests.
+
+The files \file{core.gz} and \file{mid.gz} in S cover respectively
+$\rho\in[0,4]$, $z\in[1/32,4]$ and $\rho\in[4,32]$,
+$z\in[1/2,2]$. Their counts by strict test are
+\[
+ \begin{array}{crrrr}
+ &\Phi\ne0&\Phi+z\Phi_z\ne0&
+   \text{first row of \eqref{eq:p3}}&\text{second row}\\ \hline
+{[0,4]}&150456&108691&2039&40355\\
+{[4,32]}&289836&204610&14917&9746
+ \end{array}
+\]
+On all 11,973 boxes meeting $\rho=0$ the checker uses the divided
+formulas. The four counts on these boxes are $5272,4421,188,2092$.
+It tests the two derivative signs together only when neither of the
+first two exclusions succeeds. Thus the strict signs at a common
+zero on this face are checked on closed boxes containing it.
+The file \file{high.gz} gives 362 value and four derivative
+exclusions for $32\le\rho\le4096$.
+In S see \file{src/folds.cpp} and \file{src/core_replay.cpp}.
+
+\step{Count for $0<\rho\le32$}
+For $A_1=\alpha,B_1=-2$ in \eqref{eq:weak}, after removing a
+positive constant and $\alpha^2$ the discriminant in $z$ is
+\[
+ 2178515625\alpha^4-8334725000\alpha^3+11654725320\alpha^2
+       -7110966240\alpha+1604597904 .
+\]
+There are exactly two real roots in $\alpha$. For each one,
+$W=W_z=0$ determines a unique $z$. The isolating intervals are
+\[
+\begin{array}{cc}
+\alpha&z\\ \hline
+(.767747,.767748)&(1.34,1.35)\\
+(1.419122,1.419123)&(.97,.98)
+\end{array}
+\]
+The script \file{src/algebra.py} in S verifies the Sturm counts
+and the nonvanishing of the leading coefficient of the linear
+subresultant. Substitution of the root of this subresultant into
+$W_\alpha,W_{zz}$ gives signs $-,-$ at the first point and $+,+$ at
+the second. The script \file{proof/zero_face.py} also checks these signs.
+
+Thus no common zero is on the rectangle boundary at $\rho=0$.
+At positive strength Section~\ref{sec:apply} excludes multiple
+zeros at $z=1/2,2$ and at $\alpha=21/64,29/16$.
+The Jacobian determinant of $(\Phi,\Phi_z)$ in $(\alpha,z)$ is
+$\Phi_\alpha\Phi_{zz}>0$ at every common zero by \eqref{eq:p3}.
+By the implicit function theorem and compactness the number of
+common zeros is constant over $[0,32]$. Indeed, any sequence of
+additional zeros outside the implicit neighborhoods would have a
+subsequence converging to another common zero. There is one on
+each side of $\alpha=7/8$.
+Denote their shapes in increasing order by $\alpha_-(\rho)$ and
+$\alpha_+(\rho)$.
+
+For fixed positive $\rho\le32$ the signs at both ends of the annulus
+are uniformly positive on the shape interval by Section~\ref{sec:ends}.
+At each threshold $\alpha'(z)=0$ and
+$\alpha''(z)=-\Phi_{zz}/\Phi_\alpha<0$ on the zero curve.
+Thus, starting with four simple zeros at $\alpha=21/64$, we lose
+a pair at each threshold, still counting the double zero twice
+at equality. The negative curvature $\Phi_{zz}$ at the first
+identifies the middle pair. In particular the count is at most
+two for $\alpha\ge1$.
+
+For fixed $32\le\rho\le4096$ we decrease $\alpha$ from $29/16$ to
+one. Strict positivity persists by the sign at the starting shape,
+the endpoint signs and the exclusion of $\mathcal I=\dot{\mathcal I}=0$.
+
+\step{Higher strength for $\alpha\ge1$}
+By \eqref{eq:scale} we need only $1\le\alpha\le29/16$.
+For $\rho\ge4096$ and $1/2\le z\le2$ the scaled forcing is
+\[
+ k[(t-\beta)^2+\mu],\qquad k=\rho z^{5/2}/\sqrt2\ge512,\quad
+ \beta=1-1/z,\quad \mu=(\alpha-1)/z^2 .
+\]
+Since $|\beta|\le1$ and $0\le\mu\le13/4$, the forcing lies
+between zero and $8k$ for $0\le t\le1$. Its integral is at least $kl^3/12$
+on every interval of length $l$. Take $\tau=c=1/2$, $\delta=17/64$.
+Then $a\ge\max(\sqrt{2t},kt^3/12)$ and
+$\int_\delta^\infty144/(k^2t^6)\dd t<1/10$.
+Thus $X_c\ge e^{-1/10}/\sqrt{2\delta}>1$,
+$X/X_c\le(10/9)\max(1,\sqrt{\delta/t})$ and
+$Y/X_c\le(10/9)\sqrt{\delta/t}$ up to $\tau$.
+Integrating these bounds gives
+\[
+ N/X_c\le(10/9)
+ \left[\sqrt\delta\left(\sqrt{\delta/(1-\delta)}+1\right)
+               +\sqrt2-1/\sqrt{1-\delta}\right]<1.2.
+\]
+Since $a\ge k/96$ afterwards,
+$\mathcal L_+\ge\sqrt2(1-(96/k)^2)>1.36$.
+From $t_1=.01$ to $\tau$, integrate the equation for $f$ and use
+Cauchy--Schwarz to obtain
+\[
+ \int_{t_1}^\tau f^{-2}\dd t
+ \ge(k(.49)^3/12-\sqrt{2t_1})^2/.49>45(k/512)^2 .
+\]
+Consequently $Y_c<8\exp(-45(k/512)^2)$ and
+$|Y_c\mathcal L_-|<.01$ by \eqref{eq:lrough}. This gives $D>0$
+on the central amplitudes and excludes all multiple zeros by
+localization. Continuing from $\alpha=29/16$ as before proves
+positivity. This completes Proposition~\ref{prop:boundary}(1).
+
+
+\subsection{Close roots in the vertex coordinate}\label{sec:axis}
+\noindent\textbf{(2)} Consider $P(v)=v^2-A$,
+$B\ge B_0$, $0\le A\le9/4$ with axis $-B$, turn $x$ and $L=B+x$.
+By localization, a multiple zero must satisfy $-B/2<x<B$. We claim
+that $X_e>Y_e$ at every zero. For $x<-B/2$ the forcing is positive,
+so $D_-<0$. Otherwise, if $D_-\ge0$, \eqref{eq:pressure} would give
+\[
+ \int_0^L P(x-t)\dd t
+ =L\big[(x-B/2)^2/3+B^2/4-A\big]<\sqrt{3L}.
+\]
+This is impossible. With $q=x/B\ge-1/2$ and $b_0=87/25<B_0$,
+\[
+ b_0(1+q)\big[b_0^2((q-1/2)^2/3+1/4)-9/4\big]^2>3 .
+\]
+The polynomial difference is positive at $-1/2$ and has no root
+to its right by the Sturm test in A, \file{src/algebra.py}.
+
+To bound the initial count at $B=B_0$ we exclude $\alpha\le\alpha_-(32)$
+in this vertex range by determining the types of the four zeros.
+At $\alpha=40/121$ and small $\xi=\rho/\sqrt2$, the first variation
+of $j_\pm$ about $\sqrt{2t}$ is
+\[
+ \pm t^{-1/2}\int_0^t\sqrt s\,[(z-s)^2-2(z-s)+\alpha]\dd s
+\]
+in the original $z$ coordinate. Integrating
+$(\log(X/Y))'=f^{-2}-a^{-2}$ gives
+\[
+ \log(X_e/Y_e)=\xi\sqrt2\,\frac{4\sqrt z}3
+       \big(\alpha-8z/5+24z^2/35\big)+O(\xi^2).
+\]
+The expansion is uniform near each of the four positive roots of
+$W$ by regularization at the turn. The bracket has signs
+$+,-,-,+$ there by rational isolation in A, \file{src/algebra.py}.
+By Lemma~\ref{lem:gap} the middle pair keeps its lower type while
+$\rho$ goes to 32 at this shape and then $\alpha$ increases to the
+first threshold $\alpha_-(32)$. Its double zero there has the
+same type. Simplicity for $0<\alpha\le40/121$ also preserves the
+types towards smaller shapes. Since the vertex range admits only
+upper contacts, the initial count is at most two.
+
+\step{Exclusion of the two outer ranges}
+Take $T_0=1$, and use $(m,m_1)=(x^2-9/4,x^2-9/4)$ if
+$x\le-5/2$, $L\ge5/2$, and $((x-1)^2-9/4,7/4)$ if $x\ge4$.
+The force is at least $m$ initially up to one, and $a(t)\ge m_1t$
+throughout. In the right range this follows by averaging the quadratic
+to get $(t-3x/2)^2/3+x^2/4-A$.
+The variation for constant forcing $m$ is the speed derivative.
+Comparison gives $X_1=X(1)\ge m$ and, up to one,
+$X(t)/X_1\le1+1/(m\sqrt{2t})$, $Y(t)\le1/\sqrt{2t}$.
+On the rest,
+\[
+ t^2Y/(f^2 X_1)<1/1000 .
+\]
+Indeed $f\le1/m$ initially, so $Y(1)\le m e^{1-m^2}$.
+For $t\ge1$ we have $1/f\le(|x|+t)^2+2$ by constant comparison.
+On the left the exponential gains $e^{-m^2(t-1)}$ throughout,
+giving the upper bound $[(|x|+1)^2+2]^2e^{1-m^2}$.
+On the right use $f\le\sqrt{2t}+4(3/2)^3/3$ by bounding the
+negative area of $P$. While $f\ge1$ on $[4x,5x]$ its derivative
+is at most $1+9/4-9x^2$, so $f\le1$ by $K_0=5x+2$ and thereafter.
+Extend the trajectory if necessary. The bound is now
+$K_0^2[(x+K_0)^2+2]^2e^{1-m^2}$ since $6/K_0<1$.
+Both bounds decrease with $|x|$ and suffice at the stated endpoints.
+
+Using $\int_1^L K_L(t)t^{-2}\dd t
+=q+(1-q^2)\operatorname{arctanh} q<2$, $q=\sqrt{1-1/L}$,
+the section formula gives
+\[
+ \sqrt L D/X_1\ge1-\sqrt2/(m\sqrt{L(L-1)})
+                          -2(m_1^{-2}+10^{-3})>0 .
+\]
+On the right $L>7$. The first two terms follow by integrating the
+constant and inverse square root bounds up to one.
+
+\step{Finite tests for the vertex}
+The file \file{proof/boundary/axis.tree} covers the following sets. All rows
+use $-5/2\le x\le4$, with a split at $5/2$ in the penultimate row.
+\[
+ \begin{array}{ccc}
+ A&c&B\\ \hline
+{[0,1]}&3&[111/32,\infty)\\
+{[1,7/4]}&13/4&[111/32,\infty)\\
+{[7/4,2]}&27/8&[111/32,\infty)\\
+{[2,9/4]}&55/16&[111/32,8]\\
+{[2,9/4]}&5&[8,\infty)
+ \end{array}
+\]
+For the section $-c$, put $\tau=x+c$, $d=B-c$, $\nu=1/d$.
+Use \eqref{eq:prefix}--\eqref{eq:split} with $T_0=\tau$.
+The first test is $(c^2-A)f_c\le83/64$, $(c^2+6)f_c\ge1$.
+It implies on the remaining interval, at $v=-c-s$,
+\begin{equation}\label{eq:axbar}
+ \frac{1}{v^2+6}\le f\le\frac{1.3}{v^2-A},\qquad
+ a\ge a_c+(c^2-A)s.
+\end{equation}
+The upper barrier requires $2.6|v|\le(3/13)(v^2-A)^3$, valid for
+$|v|\ge3$. For $h_i=Z_i/j_i^2$,
+$(t h_i)'=h_i[1-t(3+2\sigma_i P j_i)/j_i^2]$.
+This is negative for the lower branch by \eqref{eq:axbar} and
+$t\ge1/2$. For the upper branch use $a\le\sqrt{2t}+t v^2<2t P(v)$,
+since $v\le x\le-2v$ bounds the average of the square on $[v,x]$
+by $v^2$ and $\sqrt{2/t}\le2<v^2-2A$.
+
+Let $m=c^2-A$, $h=(10m/13)^2$, $q=c^2+6$. Upper bounds for
+$\int_0^d K_d\en_i j_i^{-k}$, $k=2,3,4$, are
+\begin{equation*}\tag{B.8a}\label{eq:axmom}
+ J_{+,k}=\frac{2}{(k-1)m a_c^{k-1}},\qquad
+ J_{-,k}=\frac{2q^k}{h-2k/c}.
+\end{equation*}
+These follow by \eqref{eq:decrease} applied to the majorants from
+\eqref{eq:axbar}, $\en_-\le e^{-hs}$ and $v^2+6\le q e^{2s/c}$.
+For each branch take $C=2J_3$, $E=C^2+6J_4$.
+The bounds $g\le C$ and $|g_y|\le E$ imply
+\begin{equation*}\tag{B.8b}\label{eq:axjets}
+ \begin{aligned}
+ &1-J_2\le R\le1,\qquad -CJ_2\le R_y\le C,\\
+ &|R_{yy}|\le(C^2+E)J_2+6CJ_3+6J_4
+ \end{aligned}
+\end{equation*}
+by differentiating the integral for $R$ twice.
+
+Write $z_i=Z_i(\tau)$, $G_*=\sqrt d\,D$. The remaining tests
+either exclude $G_*=0$ or $(G_*)_x=0$, or verify both
+\[
+ (G_*)_{xx}>0,\qquad
+ \sqrt{1+\nu\tau}\sum_i z_i(J_{i,2}+\tau/j_{i,c}^2)<\sum_i z_i .
+\]
+The last inequality implies $D_B>0$ by \eqref{eq:endtrans}.
+In this last case the checker also requires the computed upper
+endpoint for $(G_*)_A$ at fixed $x,B$ to be negative. Since we vary
+$B$ at fixed $A$, only the signs of $D_{xx}$ and $D_B$ at a multiple
+zero enter the count.
+The differentiation uses \eqref{eq:field} with $p=(x-t)^2-A$,
+$P'=2(x-t)$ and $h=1$ in the second derivative source,
+then \eqref{eq:fixed} and \eqref{eq:schwform}. On these intervals
+$|p|\le25$, $\tau\le9$ and $m$ in \eqref{eq:field} is less than six.
+The second derivative of $z_iR_i$ is
+\[
+ z_i\big[R_i(\beta_i^2+\dot\beta_i)+3z_i\beta_i(R_i)_y+
+                                      z_i^2(R_i)_{yy}\big].
+\]
+
+In \eqref{eq:prefix} the checker subtracts a constant on the segment
+$t\ge t_*=\tau/4$. Let $\widetilde U$ use $Z_i-z_i$ there, and let
+$\Delta=3\tau/4$ at the point of evaluation. Then
+\begin{equation*}\tag{B.8c}\label{eq:axsplit}
+ G_*=\sum_i z_i[(R_i-1)+(1+\nu\Delta)^{-1/2}]
+                                     -\nu\widetilde U/2 .
+\end{equation*}
+Since the splitting position in space is fixed during differentiation,
+$\Delta$ is constant. We differentiate as in Section~\ref{sec:cert}.
+On each cell we use the pointwise factor $2\tau q$ for $dt/dq$,
+with $t=\tau q^2$. In particular, we subtract the constant times
+this factor using its range over the cell before weighting.
+The additional enclosure uses $Z_i(t)-z_i=\int_t^\tau h_i$ with
+first and second derivative factors
+$\beta_i-2Z_i/j_i$ and
+$\beta_i^2+\dot\beta_i-6\beta_i Z_i/j_i+6(Z_i/j_i)^2$
+at fixed position. Both representations are intersected.
+The tree bisects $x,A$ and specifies $64\cdot2^j$ steps at each
+leaf. The inner test bisects the interval of $\nu$ including zero,
+intersecting it at a possible zero with the equation for $\nu$ from
+\eqref{eq:axsplit} with $G_*=0$, since $\widetilde U>0$.
+The checker for all six pieces is \file{proof/boundary/axis.cpp}.
+
+Thus at a multiple zero $D_{xx},D_B>0$. On compact $B$ intervals
+no new zeros can enter through the ends, by $B^2>A$ and the estimate
+on the right. At fixed $A$ the argument in
+Section~\ref{sec:motion} applies to $(D,D_x)$ in $(B,x)$,
+since $D_BD_{xx}>0$ at a multiple zero. Thus the count cannot
+increase with $B$. This proves the first assertion of
+Proposition~\ref{prop:boundary}(2).
+
+
+\input{tex/interior}
+\input{tex/wide}

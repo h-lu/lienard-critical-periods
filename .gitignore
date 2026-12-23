@@ -1,0 +1,5 @@
+lienard-g3-r1/work/
+lienard-g3-r1/verify/work/
+lienard-g3-r1/prior/sextic-round/.proof-*/
+*.log
+__pycache__/

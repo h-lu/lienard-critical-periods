@@ -1,0 +1,191 @@
+\begin{abstract}
+How many critical periods can a classical \Li\ center have?
+We count zeros of the period derivative with multiplicity on the maximal
+period annulus of $\dot x=y-G(x)$, $\dot y=-\eps x$, where $\eps>0$
+and $G$ is even. For a quartic $G=a_2x^2+a_4x^4$ we prove there
+are two simple zeros if $a_2a_4<0$ and none otherwise. For sextics
+we prove the sharp bound four and classify the counts by two
+analytic curves of double zeros in the normalized parameter plane.
+Both results hold for every $\eps>0$ and rely on interval certificates.
+For each fixed polynomial $G$ of degree $2N$ we prove analytically
+that, for all sufficiently small positive $\eps$, the count is at most
+twice the number of local extrema of $G$ on $(0,\infty)$, even when
+critical values coincide. The bound $2N-2$ is sharp.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{sec:intro}
+We seek a sharp bound in terms of the degree for the number of
+critical periods of the reversible system
+\begin{equation}\label{eq:sys}
+ \dot x=y-G(x),\qquad \dot y=-\eps x,\qquad
+ G(x)=F(x^2/2),\qquad \eps>0 ,
+\end{equation}
+where $F$ is a real polynomial of degree $N\ge1$ with $F(0)=0$.
+Write $P=F'$. We denote the amplitude parameter and the number of
+critical periods counted with multiplicity by
+\[
+ L=\tfrac12\max x^2,\qquad
+ \nu(F,\eps)=\sum_{\substack{0<L<\infty\\T'(L)=0}}
+                      \operatorname{ord}_{L}T'.
+\]
+Here $T$ denotes the least period measured in the time of \eqref{eq:sys}.
+In Section~\ref{sec:clock} we prove that $L$ is an analytic transverse
+coordinate. We count distinct critical orbits separately even if their
+periods agree, and exclude the center and the outer boundary.
+The substitution
+$Y=y/\sqrt\eps$, $\tau=\sqrt\eps\,t_{\rm phys}$ replaces $F$ by
+$F/\sqrt\eps$ and sets the restoring coefficient to one. Reflection
+in $y$ followed by time reversal replaces $F$ by $-F$.
+Neither operation changes $\nu$. Thus varying $\eps>0$ at fixed $F$
+amounts to varying the positive multiplier of $F$ at $\eps=1$.
+
+For each odd damping degree $n=\deg G'=2N-1$, De Maesschalck
+and Dumortier~\cite[abstract, p.~380]{DD} give slow--fast examples
+with $n-1$ critical periods. Equivalently, for some even polynomial
+of degree $2N$ at $\eps=1$ the period function has at least $2N-2$
+critical points \cite[p.~7, (2.7)]{Li}. The conjectured upper bound
+is the same number \cite[Conjecture~2]{Li}. With our multiplicity
+convention, a bound for $\nu$ must account for degenerate critical
+points at positive amplitudes as the coefficients vary. For quartics
+the signs of the two coefficients suffice to determine the count.
+
+\begin{theorem}[Quartic classification]\label{thm:quartic}
+Let $G(x)=a_2x^2+a_4x^4$ with $a_4\ne0$. For every $\eps>0$ the
+following alternatives hold.
+\begin{enumerate}
+\item If $a_2a_4\ge0$, then $T'(L)>0$ for every $L>0$.
+\item If $a_2a_4<0$, there are exactly two critical periods. Both
+are simple. The maximum precedes the minimum, and the orbit with
+$\max x^2=-2a_2/(3a_4)$ lies strictly between them.
+\end{enumerate}
+\end{theorem}
+
+For sextics the number and relative positions of the positive roots
+of $P$ already determine the count in several regions.
+\begin{theorem}[Sextic bound]\label{thm:sextic}
+Let $G(x)=a_2x^2+a_4x^4+a_6x^6$ with $a_6\ne0$. For every $\eps>0$
+one has $\nu(F,\eps)\le4$. Each critical period is simple or double.
+\begin{enumerate}
+\item If $P$ has fewer than two distinct positive roots, the upper
+bound is two. If its only positive root is simple, there are exactly
+two simple critical periods.
+\item If the two positive roots $d_-<d_+$ satisfy
+$d_-\le d_+/10$, there are four simple critical periods.
+\end{enumerate}
+In particular four is sharp. Theorem~\ref{thm:phase} gives the
+classification by two curves of double critical periods in the
+plane of strength and shape defined in \eqref{eq:oldshape}.
+\end{theorem}
+
+In the proofs of Theorems~\ref{thm:quartic} and~\ref{thm:sextic}
+we verify finitely many inequalities by interval arithmetic. For
+general degree we give an analytic proof in the small-parameter
+regime. We call a local maximum $d$ of $F$ with $d>0$ a
+\emph{strict record} if $F(d)>F(u)$ for all $0\le u<d$. It is a
+\emph{tie} if $F(d)$ is the maximum on $[0,d]$ and was attained
+earlier. For minima we reverse the inequalities. Both comparisons
+include $u=0$.
+
+\begin{theorem}[Fixed profiles and compact families]\label{thm:small}
+For a fixed $F$ let $m$ be the number of distinct positive roots of
+$P$ of odd multiplicity. There exists $\eps_0(F)>0$ such that for
+$0<\eps<\eps_0(F)$
+\[
+                  \nu(F,\eps)\le2m\le 2N-2
+\]
+and all critical periods are simple or double. The first conclusion,
+including the multiplicity restriction, is uniform on any compact
+set in coefficient space with constant degree, constant order of
+$P$ at zero and constant ordered list of multiplicities of the
+distinct positive roots of $P$.
+
+If a fixed profile has no ties, then for all sufficiently small
+$\eps>0$ it has exactly $2k$ simple critical periods, where $k$ is the
+number of strict records. For every $N$ there are fixed profiles for
+which $k=N-1$.
+\end{theorem}
+
+Where $P$ is nonzero, its order is zero.
+Passage near a root of even multiplicity can be very slow, although
+such a root contributes nothing to $m$. Within the stated families,
+the critical \emph{values} may change order. The threshold may depend
+on the family, so the theorem gives no common threshold on a sphere
+of coefficients across root collisions. By the time change above,
+a threshold valid for unrestricted coefficients would settle the
+problem for every strength in the corresponding degrees.
+
+\subsection{Related results}
+The reduction in \cite[Theorem~5]{DD}, as stated in
+\cite[p.~3]{HR}, concerns a degree-dependent finite bound. It
+requires a common small-parameter range on the sphere of lower
+coefficients of a monic polynomial. On compact subsets where
+$G'(x)/x>0$ and the quadratic coefficient has a fixed positive
+lower bound, Huzak and Rojas~\cite[Theorem~1.2]{HR} prove monotonicity
+for small $\eps$. In their discussion following that theorem they
+recall the conjectured bound two for $G=x^4-x^2$.
+Theorem~\ref{thm:quartic} covers this polynomial for every $\eps>0$.
+Theorem~\ref{thm:small} allows $P$ to change sign and distinct
+extrema to have equal heights.
+
+Shao and A~\cite{SA} and Wang, Li and Wu~\cite{WLW} study local
+bifurcations of critical periods near a center. Our count must also
+exclude additional pairs away from the center. De Maesschalck and
+Torregrosa~\cite[Theorem~2]{DT} construct critical periods in a
+different slow--fast family. A position-dependent change of speed
+can change the critical periods. In the coordinate $u=x^2/2$ we
+therefore retain the physical time weight $u^{-1/2}$ throughout
+each passage.
+
+Two ideas from other counting problems enter the comparisons.
+The common projective coordinate used for isolated limit cycles
+in \cite[Section~4]{OQ} suggests comparing transitions at a fixed
+section. Here $du/dy=(F(u)-y)/\eps$ is cubic in $u$ for a sextic.
+The Schwarzian derivative of the map from the turn to the ordinate
+at a fixed section then contains an integral of the third derivative
+of the cubic, as in \eqref{eq:schwform}. Like
+Zhu~\cite[Lemma~4, (4.1), Proposition~7]{Zhu}, we count zeros of
+$T'$ by crossing direction. In \eqref{eq:out4} we eliminate a term
+using $T'=0$ before bounding the slope.
+
+\subsection{How the count is obtained}
+On each of the two arcs in $x>0$ we differentiate $|y-F(u)|=|\dot x|$
+with respect to $L$ at fixed $u$. Both variations are positive.
+In \eqref{eq:D} we express the period derivative in terms of a linear
+functional of each variation. In the integral we subtract the value
+of the variation at the axis. At a critical orbit exactly one contribution
+is positive. By Lemma~\ref{lem:gap} it comes from the arc with the
+larger variation at the axis. On that arc we use the velocity at a
+fixed section as a coordinate to compare derivatives.
+
+In the sextic case with two positive roots we translate and rescale
+the roots to $0,H$ with slopes $-1,1$. The axis is then at $-b$.
+As $b$ increases, a trajectory from a fixed turn stays the same up to
+its former endpoint, but both the length and the weight of the time
+integral change. For intermediate $H$ we prove that $D_b,D_{rr}$ have
+the same strict sign whenever $D=D_r=0$, where $r$ is the turn and
+$D$ is a positive multiple of the period derivative. Two zeros
+disappear at each such fold as the axis moves to the left. We can
+thus treat a noncompact parameter range by combining comparisons on
+short intervals with sign estimates valid over arbitrarily long ones.
+
+\noindent\textbf{Organization.}
+In Section~\ref{sec:clock} we derive the time identities in the
+amplitude coordinate. We use them in Sections~\ref{sec:small}
+and~\ref{sec:quartic} to prove the small-parameter and quartic
+results. In Section~\ref{sec:red} we reduce the sextic count
+to Theorem~\ref{thm:fold}. Sections~\ref{sec:entrance}--\ref{sec:outer}
+prove the comparisons and Section~\ref{sec:cert} specifies their
+finite tests. Section~\ref{sec:phase} gives the resulting classification.
+Section~\ref{sec:scope} illustrates the dependence on the fixed
+polynomial. Appendices~\ref{app:support} and~\ref{app:legacy} supply
+the endpoint and boundary estimates. Appendix~\ref{app:loweraxis}
+proves the additional transversality used in the classification.
+
+\noindent\textbf{Conventions and notation.}
+Subscripts denote partial derivatives. In a spatial integral we often
+write just the spatial argument, suppressing the parameter of the
+orbit. A prime on the period denotes differentiation in the increasing
+amplitude coordinate currently in use. We write $g\asymp h$ for
+two positive quantities whose ratio and reciprocal ratio are bounded.
+All terminating decimals used in inequalities denote exact rationals.
+

@@ -1,0 +1,80 @@
+\section{The lower contact}\label{sec:lower}
+We prove $D_b<0$ and $D_{rr}<0$ at a lower multiple zero in
+\eqref{eq:window}. Since $r>0$, we use the section $v=0$.
+Denote the logarithmic derivatives and Schwarzians
+of the two variations at the section by
+\[
+ B_1=\beta[X],\quad C_1=\beta[Y],\quad S_1=\Sf[X],\quad S_2=\Sf[Y].
+\]
+At this fixed section $a_r=X$ and $y_r=Y$.
+Set $N=U-2bX R_+$ and $M=N/(2bY)$.
+From \eqref{eq:split},
+\[
+ \sqrt b\,D=Y(R_- - M).
+\]
+At $D=D_r=0$ of lower type, write $\gamma=(R_-)_y$. Then
+\begin{equation}\label{eq:lowerconstraint}
+ \begin{gathered}
+ 0<M=R_-<1,\qquad 0<\gamma=\frac{N_r-C_1N}{2bY^2},\\
+ N_r-C_1N=V-C_1U-2bX\big((B_1-C_1)R_++X(R_+)_a\big).
+ \end{gathered}
+\end{equation}
+In particular $N>0$. It suffices to verify the next two inequalities
+on any set containing the possible contacts. We use
+\eqref{eq:lowerconstraint} and the entrance bounds to restrict that set.
+
+\begin{lemma}[Lower contact test]\label{lem:negcert}
+Assume \eqref{eq:window}, \eqref{eq:ywindow}, \eqref{eq:yarea} and
+$r(1-r/H)<8$ when $r\le H$. For any lower multiple zero,
+\begin{equation}\label{eq:negtest}
+ \frac12 y\gamma>M+\frac{15X}{2Y},\qquad
+ N\,\Qf_{C_0,S_2}[N]>\tfrac32 (N_r-C_0N)^2
+\end{equation}
+for a real $C_0$ which may be chosen separately on each enclosing
+interval.
+\end{lemma}
+
+\begin{proof}[Finite verification]
+We use \file{proof/negative.cpp} and the propagation described in
+Section~\ref{sec:cert}. The outer ranges are $99/16\le H\le48$ and
+$-38\le\lambda\le3$. On each leaf we first exclude parameters
+that violate the hypotheses. By \eqref{eq:minusR} and
+\eqref{eq:lowerconstraint} all remaining candidates must satisfy
+\begin{align*}
+ &Y>Xa/\sqrt{a^2+2b},\qquad U<2b(X+Y),\\
+ & M\in[1-2bm^2,1]\cap(0,1),\qquad
+ \sqrt{2/b}\, M^{5/8}(1-M)^{3/2}\le\gamma\le2m(1-M).
+\end{align*}
+The first inequality uses $Y_e>X_e$ and the unforced comparison
+for the upper branch. The lower bound for $\gamma$ is \eqref{eq:holder}.
+We use $0\le R_+\le1$, $0\le X(R_+)_a\le e_0=2X/a$ in
+\eqref{eq:lowerconstraint} and intersect the enclosure of $N$ with
+that of $2bYM$. Taking $C_0$ to be the midpoint of the interval
+computed for $C_1$, we evaluate the second test using
+\begin{align*}
+ \Qf_{C_0,S_2}[N]
+ &=W-3C_0 V+(\tfrac32C_0^2-S_2)U\\
+ &\quad-2bX\big[(S_1+\tfrac32(B_1-C_0)^2-S_2)R_+\\
+ &\qquad\quad+3(B_1-C_0)X(R_+)_a+X^2(R_+)_{aa}\big].
+\end{align*}
+The last term inside brackets belongs to $[-8e_0^2,8e_0^2]$.
+To enclose $N_r-C_0N$, intersect the enclosure of $N_r-C_1N$
+in \eqref{eq:lowerconstraint} with that of $2bY^2\gamma$ before
+adding $(C_1-C_0)N$.
+The 97,666 outer leaves of \file{negative.tree} all discard the
+candidate or verify both tests. Subdivision in $b$ concerns algebraic
+bounds and the weights in \eqref{eq:prefix} only.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fold} for the lower contact]
+Since $U_b\ge0$, we have $bM_b\ge-M-15X/(2Y)$ by \eqref{eq:plusR}.
+By Lemma~\ref{lem:tail}(1) and the first test,
+$b(R_-)_b\le-y\gamma/2<bM_b$. Thus $D_b<0$.
+
+For the curvature, the second test in \eqref{eq:negtest} is equivalent
+to $\Sf[N]>S_2$, while $\Sf[Y R_-]<S_2$ by \eqref{eq:chain}. At a multiple zero
+$Y R_-$ and $N/(2b)$ have the same value and first derivative.
+Since $b$ is fixed in these derivatives, \eqref{eq:diffscale}
+with $c=1/(2b)$ gives
+$\sqrt b\,D_{rr}=YR_-(\Sf[YR_-]-\Sf[N])<0$.
+\end{proof}
