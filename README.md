@@ -2,6 +2,8 @@
 
 **Haibo Lu · Shanghai Institute of Technology · December 23, 2026**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554638.svg)](https://doi.org/10.5281/zenodo.25554638) · [Zenodo record](https://zenodo.org/records/25554638)
+
 [Read the 53-page paper (PDF)](Lienard-critical-periods-53p.pdf) · [Download the reproducibility archive](lienard-g3-r1.zip) · [Reproduction guide](lienard-g3-r1/CHECKS.md)
 
 ## Research question
